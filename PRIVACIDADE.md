@@ -6,6 +6,8 @@ Para mostrar gemas em reais, a extensão consulta a cotação pública do dólar
 
 Para avisar de versão nova, a extensão instalada por arquivo pergunta ao GitHub qual é a última, no máximo uma vez por dia. Também não leva nada sobre você: o GitHub vê apenas o seu IP. Ela só avisa, não baixa nem troca nada sozinha. A instalada pela loja não faz essa pergunta: quem atualiza é o navegador.
 
+Para desenhar a cena nova, a extensão lê o arquivo do mapa no próprio pokeidle.io, o mesmo que o jogo já carrega. Ela só lê, e o pedido não leva nada sobre você.
+
 ## Envio de dados (opcional)
 
 São duas opções separadas. As duas vêm desmarcadas, e nada é enviado enquanto você não marcar.

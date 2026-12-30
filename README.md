@@ -28,8 +28,11 @@ Extensão gratuita e aberta que deixa o [pokeidle.io](https://pokeidle.io) do se
 | 🎯 **Onde caçar** | As melhores caças para o seu nível, e quando trocar. |
 | 🏁 **Quanto falta** | Metas de nível e de ouro, com previsão de data. |
 | 📈 **Seu ritmo** | XP e lucro por hora, e quanto tempo dura o estoque. |
+| 🧮 **Vou sair** | Diga quantas horas vai ficar fora e veja quanto levar de bola, poção e revive. Para contas sem VIP. |
+| 🛡️ **Sua equipe** | Quem nasceu forte, médio ou fraco. Quem joga PvP vê também o PR, as vitórias e as últimas lutas. |
 | 📖 **Cada pokémon explicado** | Força, fraqueza, o que ele deixa cair e a chance de shiny. |
 | 🎨 **Temas** | Claro, escuro e outros, com cores para ajustar. Dá para copiar o seu e trocar com outras pessoas. |
+| 🌳 **Cena nova, de extra** | A caça redesenhada em pixel art na tela toda. É só visual. |
 
 **Visão geral**
 
@@ -48,6 +51,25 @@ Extensão gratuita e aberta que deixa o [pokeidle.io](https://pokeidle.io) do se
 ![O mesmo painel no tema claro](imagens/tema-claro.png)
 
 </details>
+
+## 🌳 A cena nova
+
+![A cena nova da caça: árvores, trilha e capim em pixel art, com os menus por cima](imagens/cena.png)
+
+A cena é um **extra**. Mudamos o visual da caça e acrescentamos estas modificações por cima:
+
+- chão, árvores, capim, pedras e neve redesenhados, seguindo o mapa do jogo
+- a caça ocupa a tela toda, com os menus flutuando
+- números de dano, com destaque nos golpes fortes
+- vida e nome do alvo, bem legíveis
+- tremer a tela, neve caindo e bordas desfocadas, que você liga ou desliga
+- menus opacos ou transparentes
+
+**É só visual: não muda nada no combate.** Os pokémon e os golpes são os do próprio jogo.
+
+Ela aparece quando a cena do jogo está ligada, no computador. Prefere a antiga? Clique em **Cena original**, perto do zoom. Centro, casa, torre, safari e arenas continuam com a cena do jogo.
+
+As opções ficam em **Configurações**, nas abas **Tema** e **Desempenho**.
 
 ## 🤝 Nosso compromisso
 
@@ -102,11 +124,12 @@ Os números de caça e as datas são estimativas. Se o jogo mudar, parte do pain
 | Pasta | O que tem |
 |---|---|
 | `fonte/painel.js` | telas, temas e dicas |
+| `fonte/cena.js` | a cena nova da caça |
 | `fonte/calculo.js`, `contas.js` | conta das melhores caças e das previsões |
 | `fonte/leitura.js`, `tela.js` | leitura da tela do jogo |
 | `fonte/guia.js` | o destaque do "Mostrar onde" |
 | `fonte/fichas.js` | leitura da ficha aberta e da equipe |
-| `extensao/` | a extensão e a permissão de envio |
+| `extensao/` | a extensão, a leitura do mapa e a permissão de envio |
 | `servidor/fichas.sql` | tabelas que recebem os dados |
 
 Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede.

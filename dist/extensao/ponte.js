@@ -23,6 +23,21 @@ const limpaEquipe = e => {
   const certo = Array.isArray(t) && t.length > 0 && t.length <= 5 && t.every(x => Array.isArray(x) && x.length === 2 && inteiro(x[0], 1, 1e12) && inteiro(x[1], 0, 29));
   return {pokemon, ...(certo ? {tabuleiro: t.map(x => [x[0], x[1]])} : {})};
 };
+// Mapa da caça, para a cena nova saber onde há árvore, pedra e água. Lê só os arquivos de mapa do próprio pokeidle.io, os mesmos que o jogo já carrega, e não envia nada.
+const lista = async u => { const r = await fetch(new URL(u, location.origin), {credentials: 'omit'}); if (!r.ok) throw Error('mapa'); return r.json(); };
+let trava;
+addEventListener('message', async e => {
+  const mapa = e.data?.mapa;
+  if (e.source !== window || e.origin !== location.origin || e.data?.pokeidleHud !== 'mapa' || typeof mapa !== 'string' || !/^[a-z0-9_-]{1,80}$/i.test(mapa)) return;
+  const diz = (pokeidleHud, blocos) => window.postMessage({pokeidleHud, mapa, blocos}, location.origin);
+  diz('mapa-ouvi');
+  try {
+    const [bloqueia, {tiles}] = await Promise.all([trava ??= lista('/assets/world/collision.json').then(c => new Set(c.blocking)), lista(`/assets/world/maps/${mapa}.json`)]);
+    // Por bloco: x, y, andar e se bloqueia (0 livre, 1 objeto, 2 o próprio chão).
+    diz('mapa-pronto', Int32Array.from(tiles.flatMap(t => [t[0], t[1], t[2], bloqueia.has(t[3]) ? 2 : t[4].some(o => bloqueia.has(o[0])) ? 1 : 0])));
+  } catch { trava = undefined; diz('mapa-pronto', null); }
+});
+
 // O nome lido aqui vai só até a própria extensão, que o troca por um código. Ele nunca sai do computador.
 const nome = () => (document.querySelector('#tr-nick')?.textContent || '').trim().slice(0, 60);
 addEventListener('message', async e => {

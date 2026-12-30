@@ -1,7 +1,7 @@
 AMB.__pkp?.desligar?.();
 AMB.__pkp = (() => {
   const AV = AMB.__avulso;
-  const q = (s, r = document) => r.querySelector(s),
+  const q = (s, r = document) => r?.querySelector(s) ?? null, // o lugar pode ter fechado antes de um temporizador rodar
     T = e => e?.textContent.replace(/\s+/g, ' ').trim() || '',
     N = s => Number(String(s || '').replace(/[^\d]/g, '')) || 0,
     vis = e => !!e?.getClientRects().length,
@@ -572,7 +572,7 @@ ${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-lado{grid-area:1/1/6/2;pos
 ${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-arte{position:absolute;inset:0;box-sizing:border-box;width:auto;height:auto;min-height:0;margin:0;padding:6px;border:0;background:none;box-shadow:none}${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-arte::before,${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-arte::after{content:none}${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-arte canvas{display:block;width:100%!important;height:100%!important;object-fit:contain;margin:0}
 ${K}:not(.arrastando-equipe) #time>#ativo-card :is(.ativo-setas,.ativo-sub,.pl-colecao-marca,.barra>span,.btn-mega){display:none!important}${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-info{display:contents}
 ${K}:not(.arrastando-equipe) #time>#ativo-card .pl-vaga{grid-area:1/1/6/2;place-self:end start;margin:0 0 4px 4px}
-${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-nome{grid-area:1/2;display:block;position:relative;min-width:0;margin:0;padding-right:58px;font-size:15px;line-height:20px;font-weight:700;color:var(--p-txt);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-nv{display:contents}
+${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-nome{grid-area:1/2;display:block;position:relative;min-width:0;margin:0;padding-right:58px;font-size:var(--pkp-nf,15px);line-height:20px;font-weight:700;color:var(--p-txt);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}${K}:not(.arrastando-equipe) #time>#ativo-card .ativo-nv{display:contents}
 ${K}:not(.arrastando-equipe) #time>#ativo-card .pl-lv{position:absolute;right:0;top:1px;padding:1px 6px;border-radius:7px;background:var(--p-alto);color:var(--p-xp);font-size:12px;line-height:16px;font-weight:700}
 ${K}:not(.arrastando-equipe) #time>#ativo-card :is(.barra.hp,.barra.xp){position:relative;overflow:visible;align-self:center;height:8px;min-height:0;margin:0 0 0 24px;border:0;border-radius:5px}${K}:not(.arrastando-equipe) #time>#ativo-card .barra.hp{grid-area:2/2}${K}:not(.arrastando-equipe) #time>#ativo-card .barra.xp{grid-area:4/2}
 ${K}:not(.arrastando-equipe) #time>#ativo-card .barra .fill{height:100%;border-radius:5px;background:var(--p-xp)}${K}:not(.arrastando-equipe) #time>#ativo-card .barra.hp .fill{background:var(--p-ok)}${K}:not(.arrastando-equipe) #time>#ativo-card .barra.hp.baixo .fill{background:var(--p-ruim)}
@@ -694,13 +694,13 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 #pkp .ax-h .n{font-size:26px;line-height:1.05}#pkp .ax-h .qd{font-size:12px;color:var(--p-dim)}
 #pkp .ax .ef{font-size:12px;line-height:1.2;color:var(--p-dim)}#pkp .ax .ef i{font-style:normal;font-size:9px;margin-right:4px;vertical-align:1px}#pkp .ax .pe{color:var(--p-ruim)}#pkp .ax .ga{color:var(--p-ok)}
 #pkp .ax .fz{padding:1px 7px;border-radius:7px;font-size:11px;font-weight:600;line-height:1.45;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--p-ouro);border:1px solid color-mix(in srgb,var(--p-ouro) 45%,transparent)}
-#pkp .ax-l{min-width:0;min-height:0;display:grid;grid-template-columns:auto 36px 14px auto minmax(0,1fr) auto;grid-auto-rows:minmax(20px,1fr);column-gap:8px}#pkp .ax-l .ef{padding-left:6px}
+#pkp .ax-l{min-width:0;min-height:0;display:grid;grid-template-columns:auto 42px 14px auto minmax(0,1fr) auto;grid-auto-rows:minmax(20px,1fr);column-gap:8px}#pkp .ax-l .ef{padding-left:6px}
 #pkp .ax-l>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:12.5px;border-top:1px solid transparent}
 #pkp .ax-l>.nd{border-top-color:var(--p-linha)}#pkp .ax-l .dl{font-size:12px;white-space:nowrap}#pkp .ax-l .hr{font-variant-numeric:tabular-nums;color:var(--p-dim)}#pkp .ax-l .ic{width:14px;height:14px;color:var(--p-dim)}#pkp .ax-l .ti{font-weight:600}#pkp .ax-l .ef{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pkp .ax-l .hr i{font-style:normal}#pkp .ax-l .hr .ap{display:none}#pkp .g3.tem-agd>.achado .rr-u b{white-space:normal;line-height:1.2}#pkp .ax-h.ur{background:var(--p-avf);box-shadow:inset 0 0 0 2px var(--p-av)}#pkp .ax-h.ur .bl{background:var(--p-av)}#pkp .ax .ur :is(.n,.hr){color:var(--p-av);font-weight:700}
 @container pkp (min-width:1041px) and (max-width:1300px){#pkp .g.g3{grid-template-columns:var(--cols2)}#pkp .g.g3>.passos{order:0}#pkp .g3 .ld{flex-direction:column;align-items:flex-start;justify-content:space-evenly;gap:4px}#pkp .g3 .ld>div{gap:7px}#pkp .g3 .anel{width:36px;height:36px}#pkp .g3 .anel svg.cv{width:100%;height:100%}#pkp .g3 .ld>div:nth-last-child(n+3):first-child .q+.q,#pkp .g3 .ld>div:nth-last-child(n+3):first-child~div .q+.q{display:none}#pkp .g3 .dia .co img{width:32px;height:32px}#pkp .g3 .dia .n{font-size:16px}#pkp .g3 .c,#pkp .g3 .dia{padding-left:9px;padding-right:9px}}
 @container pkp (max-width:1300px){#pkp .ax{grid-template-columns:150px minmax(0,1fr);gap:10px}#pkp .ax-l{column-gap:6px}}
-@container pkp (max-width:560px){#pkp .ax{grid-template-columns:1fr}#pkp .ax-l{grid-template-columns:auto 36px 14px minmax(0,1fr) auto;grid-auto-rows:auto}#pkp .ax-l .ef{padding-left:0}#pkp .ax-l>div{padding:4px 0}#pkp .ax-l .ef{grid-row:2;grid-column:4/-1;white-space:normal}#pkp .ax-l .ef+*{grid-row:1;grid-column:5}}
+@container pkp (max-width:560px){#pkp .ax{grid-template-columns:1fr}#pkp .ax-l{grid-template-columns:auto 42px 14px minmax(0,1fr) auto;grid-auto-rows:auto}#pkp .ax-l .ef{padding-left:0}#pkp .ax-l>div{padding:4px 0}#pkp .ax-l .ef{grid-row:2;grid-column:4/-1;white-space:normal}#pkp .ax-l .ef+*{grid-row:1;grid-column:5}}
 #pkp .agd{container:agx/inline-size}
 @container agx (min-width:521px) and (max-width:680px){#pkp .ax:not(.po,.so){grid-template-columns:150px minmax(0,1fr);gap:9px}#pkp .ax:not(.po,.so) .ax-h{padding-left:7px;padding-right:5px}#pkp .ax:not(.po,.so) .ax-h .tt{gap:5px;font-size:13px}#pkp .ax:not(.po,.so) .ax-h .bl{width:20px;height:20px}#pkp .ax-l{column-gap:6px}#pkp .ax-l .ef{white-space:normal;line-height:1.1}#pkp .ax-l .fz{display:none}#pkp .ax-l .ef.sz{grid-column:5/-1;padding-left:0;text-align:right}}
 @container agx (max-width:520px){#pkp .ax:not(.po,.so){grid-template-columns:150px minmax(0,1fr);gap:9px}#pkp .ax-l{grid-template-columns:auto auto minmax(0,1fr);column-gap:6px}#pkp .ax-l .hr .ap{display:block;font-size:10.5px;line-height:1}#pkp .ax-l .hr{line-height:1.05}#pkp .ax-l .hr .ex{display:none}#pkp .ax-l :is(.ic,.ef,.est,.fz){display:none}#pkp .ax-l>div>span:empty{display:none}#pkp .ax-l .ti{white-space:normal;line-height:1.15}#pkp .ax-l .hr:empty{display:block!important}}
@@ -724,7 +724,7 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 @media (min-resolution:1dppx){@container pkptc (min-width:94px) and (max-width:105px) and (min-height:96px) and (max-height:124px){#pkp .eqp:not(.eqv) .tm .ros:not(.rvz) .pk>*{--u:calc(min(1cqw,.6px)*100/var(--c));left:calc(50cqw - var(--l)*var(--u));top:calc(4px - var(--t)*var(--u))}}}
 @container pkp (max-width:1040px){#pkp .eqp .tm{flex:none;height:92px}#pkp .eqv .tm{height:110px}#pkp .eqv{grid-template-rows:auto auto}}
 #pkp .eqp .tm .slf br{display:none}#pkp .eqp .tm .e{letter-spacing:-.3px}#pkp .eqp:not(.eqv) .tm .e{font-size:10.5px}@container pkp (max-width:1040px){#pkp .eqv .tm .e{font-size:10.5px}#pkp .eqv p{font-size:11px;letter-spacing:-.2px}#pkp .g.tem-eqv.tem-ritmo>.eqv{grid-column:1/-1}#pkp .g.tem-eqv.tem-ritmo>.ritmo{grid-column:auto}}#pkp .eqp .n small{margin:0}#pkp .eqp .tm .n{font-size:14px}#pkp .eqv{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 12px}#pkp .eqv h4{grid-column:1}#pkp .eq-a{grid-column:1;grid-row:2;min-height:0;display:flex;flex-direction:column}#pkp .eq-b{grid-column:2;grid-row:1/3;min-width:0;min-height:0;display:flex;flex-direction:column}#pkp .eq-r{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#pkp .eq-r img{height:52px;width:auto}#pkp .eq-r .n{font-size:26px}#pkp .eq-r .n small{margin-left:3px}#pkp .eq-v .t{font-size:12px;color:var(--p-dim)}#pkp .eq-v p{display:flex;align-items:center;justify-content:space-between;margin:2px 0 4px;font-size:11px;line-height:1.2;text-align:right;color:var(--p-dim)}#pkp .eq-v .n{font-size:22px}#pkp .eqv .bar{display:block;height:6px}#pkp .eq-h{display:flex;justify-content:space-between;margin:0;font-size:12px;color:var(--p-dim)}#pkp .eq-m{margin-top:7px;font-size:12px}#pkp .eq-m p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin:0 0 4px;color:var(--p-dim);white-space:nowrap}#pkp .eq-m b{color:var(--p-txt)}#pkp .eq-m b.o{color:var(--p-ouro)}#pkp .eq-b>.d{margin-top:7px}#pkp .eq-u u{width:22px;height:1px;background:currentColor;opacity:.6;align-self:center}#pkp .eq-u{margin-top:5px;font-size:11px;color:var(--p-dim)}#pkp .eq-u p{display:flex;gap:7px;margin:0 0 3px}#pkp .eq-u p b{color:var(--p-txt);margin-right:auto}#pkp .eq-u>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}#pkp .eq-u i{font:700 10.5px/18px Barlow,"Segoe UI",sans-serif;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--p-ok) 24%,var(--p-card));color:var(--p-ok)}#pkp .eq-u i.d{background:color-mix(in srgb,var(--p-ruim) 24%,var(--p-card));color:var(--p-ruim)}
-#pkp .g3>.dura{container:pkpdu/inline-size}@container pkpdu (min-width:320px){#pkp .g3 .dura .noi~.ld{flex-direction:row;align-items:center;justify-content:space-between;gap:4px 8px}#pkp .g3 .dura .noi~.ld>div{gap:6px}#pkp .g3 .dura .noi~.ld .anel{width:32px;height:32px}#pkp .g3 .dura .noi~.ld .n{font-size:15px}#pkp .g3 .dura .noi~.ld .q{font-size:11.5px;letter-spacing:-.2px}}@container pkpdu (min-width:220px) and (max-width:319.9px){#pkp .g3 .dura .noi~.ld{flex-direction:row;align-items:center;justify-content:space-evenly;gap:4px}#pkp .g3 .dura .noi~.ld>div{flex:1 1 0;flex-direction:column;gap:2px;text-align:center}#pkp .g3 .dura .noi~.ld .anel{width:30px;height:30px}#pkp .g3 .dura .noi~.ld .n{font-size:14px;line-height:15px}#pkp .g3 .dura .noi~.ld .q{font-size:11px;line-height:13px;letter-spacing:-.2px}}@media (max-height:900px){@container pkp (min-width:1041px) and (max-width:1330px){#pkp .g>.c{padding-top:6px;padding-bottom:6px}#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l{grid-auto-rows:minmax(18px,max-content)}#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l>div{padding:1px 0}#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l .ti{padding:0}}}#pkp .eqv.eqp .tm .ros:not(.rvz) .pk>*{--f:min(2px,(var(--fw) - 2px)/var(--w),(var(--fh) - 2px)/(var(--b) - var(--t)));--u:max(min(var(--f),1px),round(down,var(--f),.25px));left:calc(var(--fw)/2 - var(--x)*var(--u));top:calc(max(2px,(var(--fh) - (var(--b) - var(--t))*var(--u))/2) - var(--t)*var(--u))}@media (max-height:900px) and (min-width:1381px) and (max-width:1500px){#pkp{gap:5px;padding-top:4px;padding-bottom:4px}}#pkp .eqv{container:pkpev/inline-size}@container pkp (min-width:1041px) and (max-width:1330px){#pkp .g.tem-eqv.tem-lucro>.ritmo :is(h4 .oq,.nvs p .e){display:none}}@container pkpev (max-width:600px){#pkp .eqv .eq-a{grid-column:2;grid-row:1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}#pkp .eqv .eq-b{grid-column:1/-1;grid-row:2}#pkp .eqv .eq-r{flex:none;display:grid;grid-template-columns:auto auto;gap:0 8px;justify-items:start}#pkp .eqv .eq-r img{grid-row:1/3;height:30px}#pkp .eqv .eq-r .n{font-size:18px;line-height:18px}#pkp .eqv .eq-r .d{font-size:11.5px;line-height:13px}#pkp .eqv .eq-v{display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:center}#pkp .eqv .eq-v .t{grid-column:1/-1;display:none}#pkp .eqv .eq-v p{grid-column:1/-1;margin:0 0 3px;gap:8px}#pkp .eqv .eq-v .n{font-size:18px}#pkp .eqv .eq-v .bar{grid-column:1/-1;height:4px}#pkp .eqv h4{align-self:center;margin:0}}
+#pkp .g3>.dura{container:pkpdu/inline-size}@container pkpdu (min-width:320px){#pkp .g3 .dura .noi~.ld{flex-direction:row;align-items:center;justify-content:space-between;gap:4px 8px}#pkp .g3 .dura .noi~.ld>div{gap:6px}#pkp .g3 .dura .noi~.ld .anel{width:32px;height:32px}#pkp .g3 .dura .noi~.ld .n{font-size:15px}#pkp .g3 .dura .noi~.ld .q{font-size:11.5px;letter-spacing:-.2px}}@container pkpdu (min-width:220px) and (max-width:319.9px){#pkp .g3 .dura .noi~.ld{flex-direction:row;align-items:center;justify-content:space-evenly;gap:4px}#pkp .g3 .dura .noi~.ld>div{flex:1 1 0;flex-direction:column;gap:2px;text-align:center}#pkp .g3 .dura .noi~.ld .anel{width:30px;height:30px}#pkp .g3 .dura .noi~.ld .n{font-size:14px;line-height:15px}#pkp .g3 .dura .noi~.ld .q{font-size:11px;line-height:13px;letter-spacing:-.2px}}@media (max-height:900px){@container pkp (min-width:1041px) and (max-width:1330px){#pkp .g>.c{padding-top:6px;padding-bottom:6px}#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l{grid-auto-rows:minmax(18px,max-content)}#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l>div{padding:1px 0}#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l .ti{padding:0}}}#pkp .eqv.eqp .tm .ros:not(.rvz) .pk>*{--f:min(2px,(var(--fw) - 2px)/var(--w),(var(--fh) - 2px)/(var(--b) - var(--t)));--u:max(min(var(--f),1px),round(down,var(--f),.25px));left:calc(var(--fw)/2 - var(--x)*var(--u));top:calc(max(2px,(var(--fh) - (var(--b) - var(--t))*var(--u))/2) - var(--t)*var(--u))}@media (max-height:900px) and (min-width:1381px) and (max-width:1500px){#pkp{gap:5px;padding-top:4px;padding-bottom:4px}}#pkp .eqv{container:pkpev/inline-size}@container pkp (min-width:1041px) and (max-width:1330px){#pkp .g.tem-eqv.tem-lucro>.ritmo :is(h4 .oq,.nvs p .e){display:none}}@container pkpev (max-width:600px){#pkp .eqv .eq-a{grid-column:2;grid-row:1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}#pkp .eqv .eq-b{grid-column:1/-1;grid-row:2}#pkp .eqv .eq-r{flex:none;display:grid;grid-template-columns:auto auto;gap:0 8px;justify-items:start}#pkp .eqv .eq-r img{grid-row:1/3;height:30px}#pkp .eqv .eq-r .n{font-size:18px;line-height:18px}#pkp .eqv .eq-r .d{font-size:11.5px;line-height:13px}#pkp .eqv .eq-v{display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:center}#pkp .eqv .eq-v .t{grid-column:1/-1;display:none}#pkp .eqv .eq-v p{grid-column:1/-1;margin:0 0 3px;gap:8px}#pkp .eqv .eq-v .n{font-size:18px}#pkp .eqv .eq-v .bar{grid-column:1/-1;height:4px}#pkp .eqv h4{align-self:center;margin:0}}@container pkp (min-width:1041px){#pkp .g.g3 .agd .ax.ax:not(.po,.so) .ax-l .hr{text-align:right}}#pkp .agd .ax-l .hr{white-space:nowrap}#pkp.nm2 .pod .nm{flex-direction:column;flex-wrap:nowrap;gap:0;line-height:1.2}#pkp.justa{padding-bottom:2px}#pkp.justa .og{grid-template-rows:auto minmax(30px,1fr);row-gap:2px}#pkp.justa .og-g{min-height:0}#pkp.justa .og-g>div{min-height:14px;margin-top:8px}
 #pkp .ge1,#pkp .ge4{flex:0 0 auto}#pkp .ge4 h4 .tri{margin-left:auto}#pkp .ge2{flex:1.12 0 240px}#pkp .ge3{flex:1.2 0 238px}
 #pkp .oqs{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;margin-top:6px}#pkp .oqs>div{flex:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:36px;padding:2px 8px;border-radius:9px;background:var(--p-alto)}#pkp .num{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--p-linha);color:var(--p-txt)}#pkp .oqs .tr{display:flex;gap:2px}#pkp .nmo{flex:1;font-size:14px}#pkp .oqs .n{font-size:17px;white-space:nowrap;margin-left:8px}#pkp .oqs .n small{margin:0 0 0 3px;font-size:11px}#pkp .oqs .tod{background:color-mix(in srgb,var(--p-ok) 13%,var(--p-card))}
 #pkp .cam{flex:1;display:flex;flex-direction:column;gap:7px;margin-top:5px;min-height:0}#pkp .cam small{margin:0}#pkp .cam b.av1{color:var(--p-av)}
@@ -2776,7 +2776,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
         }),
         cada = it.map(a => `${a.n}: tem ${pt(a.q)}, gasta ${a.g < 10 ? dec(r1(a.g)) : pt(a.g)} por hora${a.q / a.g > 48 ? ', sobra' : `, até perto das ${hr(ag + a.q / a.g * 36e5)}`}`).join('\n'),
         pe = `\n@nao É estimativa\nMedido na última hora de caça. Se trocar de caça ou desmaiar, muda.${res ? `\nSeu ouro mínimo de ${g(res)} fica guardado.` : ''}`,
-        cb = `Dura até ${am}?\n${[cada, J.length ? `O Repor itens do jogo compra: ${J.join(', ')}` : ''].filter(Boolean).join('\n') || 'Quase não gasta bola, poção nem revive.'}`;
+        cb = `Dura até ${am}?\n${[cada, J.length ? `O Repor itens do jogo compra: ${J.join(', ')}` : repT() ? 'O Repor itens do jogo está ligado, mas a lista dele não aparece aqui.' : ''].filter(Boolean).join('\n') || 'Quase não gasta bola, poção nem revive.'}`;
       const co = a => a.map(b => `${pt(b.qt)} ${b.i && (a.length > 1 || !r.cabe) ? `<img class="ni" src="${x(b.i)}" alt="${x(b.n)}">` : x(b.n)}`).join(' + '),
         z = r.C[0];
       if (z) {
@@ -2785,7 +2785,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
           pas = z.h >= r.H,
           t = ja ? `${s} acabaram` : pas ? `${s} podem faltar perto das 9h` : `${s} ${v} às ${hr(ag + z.h * 36e5)}`,
           A = r.cabe ? r.C : r.P;
-        return L(z.i, 'av', t, r.C.every(a => pI.includes(a.n)) ? 'a compra está em O que melhorar agora' : !A.length ? z.preco ? 'seu ouro livre não paga mais' : `compre ${co(r.C)}` : `compre ${co(A)}: <i>${g(r.tot)}${oI}</i>${r.cabe ? '' : ` · dura até ${hr(r.ate)}`}`, `${cb}\n${A.length ? `Comprar: ${A.map(b => `${pt(b.qt)} ${b.n}`).join(', ')} = ${pt(r.tot)} de ouro\n${r.cabe ? 'Com um quarto a mais, por segurança.' : 'É o que o seu ouro livre paga.'}${A.some(b => b.qt > 9999) ? '\nA loja vende até 9.999 por vez.' : ''}\n` : ''}A compra é sua: o painel não compra isto.${pe}`);
+        return L(z.i, 'av', t, r.C.every(a => pI.includes(a.n)) ? 'a compra está em O que melhorar agora' : repT() ? 'veja se o Repor itens do jogo compra' : !A.length ? z.preco ? 'seu ouro livre não paga mais' : `compre ${co(r.C)}` : `compre ${co(A)}: <i>${g(r.tot)}${oI}</i>${r.cabe ? '' : ` · dura até ${hr(r.ate)}`}`, `${cb}\n${A.length ? `Comprar: ${A.map(b => `${pt(b.qt)} ${b.n}`).join(', ')} = ${pt(r.tot)} de ouro\n${r.cabe ? 'Com um quarto a mais, por segurança.' : 'É o que o seu ouro livre paga.'}${A.some(b => b.qt > 9999) ? '\nA loja vende até 9.999 por vez.' : ''}\n` : ''}A compra é sua: o painel não compra isto.${pe}`);
       }
       const m = r.M.filter(a => a.h < 48).sort((a, b) => a.h - b.h)[0],
         s = m || it[0];
@@ -3662,6 +3662,39 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     evento: /evento/i
   };
   let AGL = [];
+  // Quantas linhas da Agenda cabem sem rolagem; "just" encurta o gráfico do Lucro. Tenta do mais completo ao menor.
+  const AGT = [[5, 0], [4, 0], [5, 1], [4, 1], [3, 1], [2, 1], [1, 1]],
+    AGQ = { k: '', i: 0, fim: 0 },
+    agN = () => AGT[AGQ.i][0],
+    // Melhores caças: se o nível de uma não cabe ao lado do nome, ele desce em todas, para ficarem alinhadas.
+    nomesC = () => {
+      const L = [...host.querySelectorAll('.pod .nm')];
+      host.classList.toggle('nm2', L.some(e => {
+        const d = e.parentElement,
+          k = d.querySelector('.pk'),
+          lado = k && k.offsetTop + k.offsetHeight > e.offsetTop + 4;
+        return e.firstElementChild.scrollWidth + e.lastElementChild.offsetWidth + 5 > d.clientWidth - 16 - (lado ? k.offsetWidth + 8 : 0);
+      }));
+    },
+    cabe = v => {
+      nomesC();
+      const k = [host.offsetWidth, host.offsetHeight, AGL.length, v, Math.floor(Date.now() / 6e5)].join(),
+        poe = i => {
+          const m = AGQ.i !== i;
+          AGQ.i = i;
+          host.classList.toggle('justa', !!AGT[i][1]);
+          return m;
+        };
+      if (k !== AGQ.k) {
+        AGQ.k = k;
+        AGQ.fim = 0;
+        if (poe(0)) return true;
+      }
+      if (v !== 'geral' || AGQ.fim || host.scrollHeight <= host.clientHeight) return false;
+      if (AGQ.i < AGT.length - 1) return poe(AGQ.i + 1);
+      AGQ.fim = 1; // nem assim cabe: a tela rola, então mostra tudo
+      return poe(0);
+    };
   const agenda = (d, p, ag) => {
     AGL = [];
     const ou = ouroF(),
@@ -3761,14 +3794,14 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     }
     AGL = L;
     const [h, ...R] = L,
-      V = R.slice(0, 5),
+      V = R.slice(0, agN()),
       EST = '<span class="est">estimado</span>';
     let ud = h.quando ? diaL(h.quando) : '';
-    return card('agd', L.length > 3 ? 7 : 5.6, 'agenda', 'Agenda', (L.some(a => a.nivel) ? chipV(d) : '') + (R.length > 5 ? `<span class="est" ${dc(R.slice(5).map(a => a.titulo + (a.quando ? ', ' + (a.lg ? dm(a.quando) : a.nivel ? dia(a.quando) + ', perto de ' + hm(a.quando) : hora(a.quando)) : '')).join('\n'))}>mais ${R.length - 5}</span>` : ''), `<div class="ax ${V.length ? '' : 'so'}"><div class="ax-h ${h.u ? 'ur' : ''}" ${h.dc}><div class="tt"><span class="bl">${ic(AGI[h.icone] || 'agenda')}</span>${oqT(h.titulo)}</div>${h.ef}<div class="n">${h.quando ? emD(h) : semD(d)?.[1] || 'sem data'}</div><p class="qd">${h.quando ? `${x(diaL(h.quando))}${hmA(h)}` : ''}${h.nivel ? ' ' + EST : ''}</p>${h.acao ? `<span class="fz">${x(h.acao)}</span>` : ''}</div>${V.length ? `<div class="ax-l">${V.map((a, i) => {
+    return card('agd', L.length > 3 ? 7 : 5.6, 'agenda', 'Agenda', (L.some(a => a.nivel) ? chipV(d) : '') + (R.length > V.length ? `<span class="est" ${dc(R.slice(V.length).map(a => a.titulo + (a.quando ? ', ' + (a.lg ? dm(a.quando) : a.nivel ? dia(a.quando) + ', perto de ' + hm(a.quando) : hora(a.quando)) : '')).join('\n'))}>mais ${R.length - V.length}</span>` : ''), `<div class="ax ${V.length ? '' : 'so'}"><div class="ax-h ${h.u ? 'ur' : ''}" ${h.dc}><div class="tt"><span class="bl">${ic(AGI[h.icone] || 'agenda')}</span>${oqT(h.titulo)}</div>${h.ef}<div class="n">${h.quando ? emD(h) : semD(d)?.[1] || 'sem data'}</div><p class="qd">${h.quando ? `${x(diaL(h.quando))}${hmA(h)}` : ''}${h.nivel ? ' ' + EST : ''}</p>${h.acao ? `<span class="fz">${x(h.acao)}</span>` : ''}</div>${V.length ? `<div class="ax-l">${V.map((a, i) => {
       const g = a.quando ? diaL(a.quando) : 'Sem data',
         m = g !== (i ? ud : '');
       ud = g;
-      return `<div class="${m && i ? 'nd' : ''} ${a.u ? 'ur' : ''}" ${a.dc}><b class="dl">${m ? x(g) : ''}</b><span class="hr">${!a.quando ? '' : !a.nivel ? hm(a.quando) : a.quando - ag < 864e5 ? `<i class="ap">perto de </i>${hm(a.quando)}` : a.lg ? '<i class="ap">previsto</i>' : `<i class="ap">previsto</i><i class="ex">${hm(a.quando)}</i>`}</span>${ic(AGI[a.icone] || 'agenda')}<span class="ti e">${x(a.titulo)}</span>${a.ef || '<span></span>'}${a.acao ? `<span class="fz">${x(a.acao.split(' ')[0])}</span>` : a.nivel ? EST : ''}</div>`;
+      return `<div class="${m && i ? 'nd' : ''} ${a.u ? 'ur' : ''}" ${a.dc}><b class="dl">${m ? x(g) : ''}</b><span class="hr">${!a.quando ? '' : !a.nivel ? hm(a.quando) : a.quando - ag < 864e5 ? '~' + hm(a.quando) : a.lg ? '<i class="ap">previsto</i>' : `<i class="ap">previsto</i><i class="ex">${hm(a.quando)}</i>`}</span>${ic(AGI[a.icone] || 'agenda')}<span class="ti e">${x(a.titulo)}</span>${a.ef || '<span></span>'}${a.acao ? `<span class="fz">${x(a.acao.split(' ')[0])}</span>` : a.nivel ? EST : ''}</div>`;
     }).join('')}</div>` : ''}</div>`, 'passos');
   };
   const subida = (p, m, L, w, h) => {
@@ -4098,6 +4131,8 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
   };
   const autoW = () => le('pkp-w-estado:' + quem(), null)?.automation;
   const huntJ = () => !!q('.tr-ativo.vip') && q('[data-am-abrir="melhorHunt"]')?.dataset.luz === 'on' && (G().foco || 'xp') === ((autoW()?.huntAuto?.por || 'xp') === 'xp' ? 'xp' : 'ouro');
+  // Repor itens ligado, mas a lista e os limites dele não aparecem na página: não dá para dizer se este item será comprado.
+  const repT = () => q('[data-am-abrir="compras"]')?.dataset.luz === 'on' && !autoW()?.reposicao?.on;
   const doJogo = (p, nome, tem) => {
     if (q('[data-am-abrir="compras"]')?.dataset.luz !== 'on') return;
     const R = autoW()?.reposicao;
@@ -4160,6 +4195,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       const ouro = N(T(q('#tr-gold'))),
         disp = Math.max(0, ouro - (+G().reserva || 0)),
         F = [],
+        DV = [],
         SEM = [];
       for (const grupo of ['pocoes', 'revives', 'bolas']) {
         const pa = parou[grupo];
@@ -4180,6 +4216,10 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
           continue;
         }
         if (!pa && doJogo(p, it.n, ch.find(c => c.n === it.n)?.q)) continue;
+        if (!pa && repT()) {
+          if (h < 2) DV.push([it.n, h]);
+          continue;
+        }
         if (pa || h < 2) F.push({
           grupo,
           nome: it.n,
@@ -4204,6 +4244,12 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
           revives: 'revives',
           bolas: 'bolas'
         };
+      if (DV.length) {
+        const h = Math.min(...DV.map(a => a[1]));
+        add('estoque:repor:' + DV.map(a => a[0]).join(), 95 - h * 10, `${jun(DV.map(a => a[0]))} ${h < 1 / 60 ? DV.length > 1 ? 'acabaram' : 'acabou' : `${DV.length > 1 ? 'acabam' : 'acaba'} em ${dur(h * 36e5)}`}`, 'veja se o Repor itens do jogo compra', '', '', '', {
+          dica: 'O Repor itens do jogo está ligado, mas a lista dele não aparece nesta tela.\nConfira em Automações > Repor itens se este item está marcado.'
+        });
+      }
       if (motivo || I.length) {
         const h = I.length ? Math.min(...F.map(a => a.h)) : 0,
           depois = I.length ? Math.min(...F.map(a => (a.tem + qt(a, H)) / a.taxa)) : 0;
@@ -6497,6 +6543,18 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
       ligaMd();
       janAt();
     };
+  // Nome comprido ao lado do nível, na Equipe: diminui a letra só até caber inteiro.
+  let nomeV = '';
+  const nomeA = () => {
+    const e = q('#ativo-card .ativo-nome'),
+      k = e && [T(e), e.clientWidth].join();
+    if (!e?.clientWidth || k === nomeV) return;
+    nomeV = k;
+    for (const n of ['', '14px', '13px', '12px', '11px']) {
+      poeV(q('#p-equipe'), '--pkp-nf', n);
+      if (e.scrollWidth <= e.clientWidth) break;
+    }
+  };
   const vida = () => {
     const z = q('#p-equipe'),
       n = c => T(q('#ativo-card .barra.' + c + ' span')).replace(/\s*xp$/i, '').replace(/[\d.]*\d/g, a => {
@@ -6509,6 +6567,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
       const v = n(c);
       poeV(z, k, v ? JSON.stringify(v) : '');
     }
+    nomeA();
     recorta();
     {
       const l = q('#time :is(.eq-linha.ativo,#ativo-card)');
@@ -7590,6 +7649,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
   let morto = false;
   const passo = () => {
     js(leSlots);
+    js(nomeA);
     if (morto) return;
     veAni();
     pulso();
@@ -7668,16 +7728,22 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
         {
           host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();
           host.classList.toggle('aperta', ar.h - fx < (m.av.length ? 605 : 570));
-          for (let i = 0; i < 2; i++) {
+          for (let i = 0, z = 0; i < 2 && z < 12; i++, z++) {
             const c = vA === 'cacas' ? cacas(m) : geral(m, fora),
               h = (Object.keys(ERC).length ? '<div data-k="erro" role="alert" style="flex:none;font-size:12.5px;line-height:1.3;text-align:center;color:var(--p-av)"><b>Uma parte desta aba deu erro.</b> O resto continua funcionando.</div>' : '') + rs(grade(c));
-            if (h === ant.h) break;
+            if (h === ant.h) {
+              if (cabe(vA)) {
+                i = -1;
+                continue;
+              }
+              break;
+            }
             const novo = !ant.h;
             ant.h = h;
             const t = document.createElement('template');
             t.innerHTML = h;
             morfa(host, t.content);
-            if (!novo) break;
+            if (cabe(vA)) i = -1;else if (!novo) break;
           }
           if (vA === 'cacas') lista(1);
         }

@@ -1,42 +1,90 @@
-# Guia PokeIdle
+<p align="center"><img src="imagens/capa.jpg" alt="Guia PokeIdle: saiba onde caçar, o que fazer agora e quanto falta para a sua meta" width="100%"></p>
 
-Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://pokeidle.io) e não quer ficar perdido.
+<p align="center">
+  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-69e39b?style=flat-square"></a>
+  <img alt="Grátis" src="https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-ffcf6b?style=flat-square">
+  <img alt="Chrome, Edge e Brave" src="https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave-6cc5ff?style=flat-square">
+  <img alt="Sem automação" src="https://img.shields.io/badge/automa%C3%A7%C3%A3o-nenhuma-b9a2ff?style=flat-square">
+</p>
 
-- **O que fazer agora:** próximos passos, com um botão que destaca na tela onde clicar.
-- **Onde caçar:** as melhores caças para o seu nível, e quando trocar.
-- **Quanto falta:** metas de nível e de ouro, com previsão de data.
-- **Seu ritmo:** XP e lucro por hora, e quanto tempo dura o estoque.
-- **Temas:** claro, escuro e outros, com cores para ajustar.
+<p align="center">
+  <a href="#-instalar">Instalar</a> ·
+  <a href="#-o-que-ele-mostra">O que ele mostra</a> ·
+  <a href="#-nosso-compromisso">Compromisso</a> ·
+  <a href="https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose">Fazer um pedido</a> ·
+  <a href="CONTRIBUINDO.md">Contribuir</a>
+</p>
 
-## Nosso compromisso
+Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://pokeidle.io) e não quer ficar perdido. O painel aparece dentro do próprio jogo.
 
-**Este projeto sempre vai seguir as regras do jogo.**
+## 🧭 O que ele mostra
+
+| | |
+|---|---|
+| 👉 **O que fazer agora** | O próximo passo, com um botão que destaca na tela onde clicar. |
+| 🎯 **Onde caçar** | As melhores caças para o seu nível, e quando trocar. |
+| 🏁 **Quanto falta** | Metas de nível e de ouro, com previsão de data. |
+| 📈 **Seu ritmo** | XP e lucro por hora, e quanto tempo dura o estoque. |
+| 📖 **Cada pokémon explicado** | Força, fraqueza, o que ele deixa cair e a chance de shiny. |
+| 🎨 **Temas** | Claro, escuro e outros, com cores para ajustar. |
+
+**Visão geral**
+
+![Visão geral do painel: meta, XP, melhores caças, lucro e agenda](imagens/visao-geral.png)
+
+<details>
+<summary><b>Ver mais fotos</b></summary>
+<br>
+
+**Caças**
+
+![Tela de caças: a melhor agora, as próximas e a lista de mapas](imagens/cacas.png)
+
+**Tema claro**
+
+![O mesmo painel no tema claro](imagens/tema-claro.png)
+
+</details>
+
+## 🤝 Nosso compromisso
+
+> **Este projeto sempre vai seguir as regras do jogo.**
 
 - **Sem automação, de nenhum tipo.** Não clica, não compra, não captura e não joga por você.
 - **Só lê a tela** e mostra dicas. Quem decide e joga é sempre você.
 - **Se uma regra do jogo mudar**, o projeto muda junto. O que deixar de ser permitido sai.
 - **Pedidos e códigos que quebrem as regras são recusados**, sem exceção.
 
-## Instalar (Chrome, Edge ou Brave no computador)
+## 📥 Instalar
 
-1. Baixe o projeto (**Code > Download ZIP**) e extraia.
+<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-guia/releases/latest/download/guia-pokeidle.zip"><img alt="Baixar a extensão" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20A%20EXTENS%C3%83O-2ea86b?style=for-the-badge" height="44"></a></p>
+
+No computador, com Chrome, Edge ou Brave:
+
+1. **Baixe** no botão acima e **extraia** o arquivo.
 2. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor**.
-3. Clique em **Carregar sem compactação** e escolha a pasta `dist/extensao`.
+3. Clique em **Carregar sem compactação** e escolha a pasta `guia-pokeidle`.
 4. Abra o jogo e ligue o **Modo Economia**. O painel aparece no lugar da cena.
 
-Para tirar, remova a extensão em `chrome://extensions`.
+Ficou com dúvida? Veja o **[passo a passo detalhado](INSTALAR.md)**, com solução para os problemas mais comuns.
 
-## Enviar fichas (opcional)
+Todas as versões estão em [Versões](https://github.com/VtVasconcelos/pokeidle-guia/releases).
+
+## 📤 Enviar fichas (opcional)
 
 Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir. A opção vem **desmarcada**. Para ligar ou desligar, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
 
-## Pedir algo ou ajudar
+## 💬 Pedir algo ou ajudar
 
 - **Tem uma ideia ou achou um problema?** [Abra um pedido](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose).
 - **Quer mandar código?** PRs são bem-vindos. Leia antes as [regras](CONTRIBUINDO.md).
 - **Quer falar comigo?** No jogo, procure por **`_victor`**.
 
-## Para quem quer mexer
+Os números de caça e as datas são estimativas. Se o jogo mudar, parte do painel pode falhar: avise com uma foto, sem mostrar seu nick.
+
+<details>
+<summary><b>🛠️ Para quem quer mexer no código</b></summary>
+<br>
 
 | Pasta | O que tem |
 |---|---|
@@ -50,9 +98,9 @@ Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas
 
 Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede.
 
-Os números de caça e as datas são estimativas. Se o jogo mudar, parte do painel pode falhar: [avise aqui](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose) com uma foto, sem mostrar seu nick.
+</details>
 
-## Aviso
+## ⚖️ Aviso
 
 Projeto de fã, sem ligação com o pokeidle.io, Nintendo, Game Freak, Creatures ou The Pokémon Company. Nomes e imagens são dos seus donos; o painel usa as imagens que o próprio jogo carrega. As regras do jogo podem mudar: confira antes de usar.
 

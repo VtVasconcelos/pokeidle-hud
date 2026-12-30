@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Guia PokeIdle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Temas e dicas para quem está começando no pokeidle.io. Só lê a tela: não joga por você.",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],
+  "host_permissions": ["https://sleymiaozxcueotdcigc.supabase.co/*"],
   "background": {"service_worker": "fundo.js", "type": "module"},
   "action": {"default_popup": "permissao.html", "default_title": "Guia PokeIdle"},
   "content_scripts": [

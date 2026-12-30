@@ -19,4 +19,4 @@ A opção vem desmarcada. Ligada, a extensão envia cada ficha de pokémon que v
 
 **Parar:** desligue no ícone da extensão. Para apagar uma ficha já enviada, abra uma *issue* com o número # do pokémon.
 
-Na versão atual nenhum banco está configurado (`extensao/config.js` vazio): **nada é enviado**, mesmo com a opção ligada.
+**Onde fica:** num banco do projeto no Supabase, em São Paulo. A extensão só consegue gravar fichas: não lê nem apaga as de ninguém.

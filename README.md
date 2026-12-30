@@ -29,7 +29,7 @@ Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://
 | 🏁 **Quanto falta** | Metas de nível e de ouro, com previsão de data. |
 | 📈 **Seu ritmo** | XP e lucro por hora, e quanto tempo dura o estoque. |
 | 📖 **Cada pokémon explicado** | Força, fraqueza, o que ele deixa cair e a chance de shiny. |
-| 🎨 **Temas** | Claro, escuro e outros, com cores para ajustar. |
+| 🎨 **Temas** | Claro, escuro e outros, com cores para ajustar. Dá para copiar o seu e trocar com outras pessoas. |
 
 **Visão geral**
 

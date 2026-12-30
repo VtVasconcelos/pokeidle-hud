@@ -57,19 +57,24 @@ addEventListener('message', async e => {
 });
 
 // Dólar do dia para mostrar gemas em reais: fica no navegador, e o painel só lê.
+// No Multi, o jogo guarda tudo com multi:N: na frente. A ponte roda fora da página e precisa pôr isso sozinha.
+const vaga = /^\/app/.test(location.pathname) && window !== top ? new URLSearchParams(location.search).get('conta') : null;
+const chave = k => /^[1-4]$/.test(vaga || '') ? `multi:${vaga}:${k}` : k;
 const cotacao = async () => {
   try {
     const d = await chrome.runtime.sendMessage({dolar: 1});
-    if (d?.v > 1 && d.v < 50) { localStorage.setItem('pkp-dolar', String(d.v)); localStorage.setItem('pkp-dolar-t', String(d.t)); }
+    if (d?.v > 1 && d.v < 50) { localStorage.setItem(chave('pkp-dolar'), String(d.v)); localStorage.setItem(chave('pkp-dolar-t'), String(d.t)); }
   } catch {}
 };
 cotacao(); setInterval(cotacao, 36e5);
 
 // Aviso de versão nova, dentro do jogo. Fechado no ×, só volta na versão seguinte.
 const avisa = async () => {
+  if (window !== top && document.documentElement.classList.contains('mobile')) return;
   try {
     const nova = await chrome.runtime.sendMessage({versao: 1});
     const {versaoFechada} = await chrome.storage.local.get('versaoFechada');
+    if (window !== top && document.documentElement.classList.contains('mobile')) return;
     if (!nova || versaoFechada === nova || document.querySelector('#guia-versao')) return;
     const caixa = document.createElement('div'); caixa.id = 'guia-versao';
     const raiz = caixa.attachShadow({mode: 'closed'});
@@ -82,3 +87,38 @@ const avisa = async () => {
   } catch {}
 };
 setTimeout(avisa, 8000); setInterval(avisa, 36e5);
+// No Multi: a conta encolheu, o aviso sai dela; cresceu, aparece nela.
+if (window !== top) { let p = null; new MutationObserver(() => { const m = document.documentElement.classList.contains('mobile'); if (m === p) return; p = m; if (m) document.querySelector('#guia-versao')?.remove(); else setTimeout(avisa, 1500); }).observe(document.documentElement, {attributes: true, attributeFilter: ['class']}); }
+
+// Primeira vez no jogo: pergunta sobre o envio de dados, uma vez só. Começa tudo desmarcado e nada sai sem a pessoa marcar e confirmar.
+// Fica numa raiz fechada e só aceita clique de verdade: a página do jogo não consegue responder pela pessoa.
+const perguntou = d => d.perguntou === true || typeof d.enviar === 'boolean' || typeof d.ligar === 'boolean';
+let caixaP = null;
+const tiraP = () => { caixaP?.remove(); caixaP = null; };
+const pergunta = async () => {
+  try {
+    const pequena = document.documentElement.classList.contains('mobile') && window !== top;
+    if (pequena) return tiraP();
+    if (caixaP || document.hidden || !nome() || document.querySelector('.rcp-v')) return;
+    if (perguntou(await chrome.storage.local.get(['perguntou', 'enviar', 'ligar']))) return clearInterval(relP);
+    if (caixaP) return;
+    caixaP = document.createElement('div'); caixaP.id = 'guia-permissao';
+    const raiz = caixaP.attachShadow({mode: 'closed'});
+    raiz.innerHTML = `<style>.v{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:#060a14b8;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:#eef2fb}.c{box-sizing:border-box;width:min(520px,100%);max-height:100%;overflow:auto;padding:20px 22px;border-radius:14px;background:#161d2e;border:1px solid #46557a;box-shadow:0 18px 60px #000b}h2{margin:0 0 4px;font-size:20px}p{margin:0 0 14px;color:#c6d0e6}label{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:12px 14px;border:1px solid #46557a;border-radius:10px;background:#1d2539;cursor:pointer}label b{display:block;color:#fff}small{color:#c0cae0;font-size:13.5px}input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#5fd39a}.r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}button{font:600 15px "Segoe UI",system-ui,sans-serif;min-height:42px;border-radius:9px;border:1px solid #5a6b94;background:#26314c;color:#fff;cursor:pointer}.sim:not(:disabled){background:#2ea86b;border-color:#2ea86b;color:#04170c}button:disabled{opacity:.55;cursor:default}a{color:#8fd0ff}:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+<div class="v"><div class="c" role="dialog" aria-modal="true" aria-labelledby="t"><h2 id="t" tabindex="-1">Quer ajudar enviando dados?</h2><p>É opcional. O painel funciona igual se você não enviar nada.</p>
+<label><input type="checkbox" class="e"><span><b>Enviar as fichas de pokémon que eu abrir</b><small>Vai: identidade (#), espécie, nível, IVs, qualidade, potência, se é shiny e um código sorteado, que serve para você poder apagar depois.</small></span></label>
+<label><input type="checkbox" class="l"><span><b>Enviar minha equipe e marcar quais pokémon são meus</b><small>Vai: os pokémon da sua equipe (os mesmos dados das fichas, tipos, mega, golpe especial e refino), o lugar de cada um no tabuleiro e um código feito com o seu nome no jogo. Não enviamos o nome, mas quem já sabe o nome consegue conferir o código.</small></span></label>
+<small>Serve para melhorar ferramentas sobre o jogo. Vale para todas as contas abertas neste navegador. Para mudar ou apagar depois, clique no ícone da extensão. <a href="https://github.com/VtVasconcelos/pokeidle-hud/blob/main/PRIVACIDADE.md" target="_blank" rel="noreferrer">Saber mais</a></small>
+<div class="r"><button class="nao">Não enviar nada</button><button class="sim" disabled>Enviar o que marquei</button></div></div></div>`;
+    const a = s => raiz.querySelector(s), e = a('.e'), l = a('.l');
+    e.onchange = l.onchange = () => { a('.sim').disabled = !e.checked && !l.checked; };
+    const guarda = async (ev, x, y) => { if (!ev.isTrusted) return; try { await chrome.storage.local.set({perguntou: true, enviar: x, ligar: y, ...(x || y ? {aviso: 2} : {})}); } catch {} tiraP(); };
+    a('.nao').onclick = ev => guarda(ev, false, false);
+    a('.sim').onclick = ev => guarda(ev, e.checked, l.checked);
+    for (const t of ['keydown', 'keyup', 'keypress']) caixaP.addEventListener(t, ev => ev.stopPropagation());
+    document.body.append(caixaP); a('h2').focus({preventScroll: true});
+  } catch {}
+};
+const relP = setInterval(pergunta, 3000);
+// Respondeu em outra aba ou no ícone da extensão: some daqui também.
+try { chrome.storage.onChanged.addListener(m => { if (m.perguntou || m.enviar || m.ligar) { tiraP(); clearInterval(relP); } }); } catch {}

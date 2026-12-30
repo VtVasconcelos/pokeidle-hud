@@ -1,0 +1,71 @@
+/* Moldura do Multi (página de fora): barra e cabeçalhos finos, na cor do tema do painel. Só aparência: os botões continuam sendo os do jogo. */
+@media(min-width:721px){
+html body.pagina-multi{--m-f:#d9eef5;--m-c:#fff;--m-t:#0f2b3a;--m-d:#4b6573;--m-l:#b9d5e0;--m-a:#1f64ad;--m-at:#fff;
+--mad-linha:var(--m-l);--mad-base:transparent;--mad-luz2:var(--m-l);--vao:var(--m-f);--vao2:var(--m-c);--vao-dim:var(--m-d);--sobre-mad:var(--m-t);--sobre-mad-dim:var(--m-d);--rx:var(--m-a);--rx-rosa:var(--m-a);--ouro-texto:#d18b00;
+--mt-convite:38px;--mt-coluna:clamp(300px,24.6%,640px);--mt-faixa:clamp(190px,31.6%,440px);background:var(--m-f);color:var(--m-t);font-family:Barlow,"Segoe UI",system-ui,sans-serif}
+html .pagina-multi .mt-barra{gap:8px;height:34px;padding:0 6px;background:none;box-shadow:none}
+html .pagina-multi .mt-marca{gap:5px;color:var(--m-t)}
+html .pagina-multi .mt-marca img{width:18px;height:18px}
+html .pagina-multi :is(.mt-marca b,.mt-janela h1,.mt-aviso-caixa h1){color:var(--m-t);text-shadow:none;letter-spacing:0;font-family:inherit}
+html .pagina-multi .mt-marca b{font-size:16px}
+html .pagina-multi .mt-bt{min-height:26px;padding:0 10px;border-radius:7px;background:var(--m-c);color:var(--m-t);text-shadow:none;letter-spacing:0;font:600 13px/1 Barlow,"Segoe UI",system-ui,sans-serif;box-shadow:inset 0 0 0 1px var(--m-l)}
+html .pagina-multi .mt-bt[aria-pressed="true"]{background:var(--m-a);color:var(--m-at);box-shadow:none}
+html .pagina-multi .mt-arranjos{gap:3px}
+html .pagina-multi .mt-arranjos .mt-bt{padding:0 7px}
+html .pagina-multi :is(.mt-bt,.mt-mini) svg{fill:currentColor;filter:none}
+html .pagina-multi .mt-bt svg{width:19px;height:14px}
+html .pagina-multi :is(.mt-traco,.mt-ondas,.mt-mudo){fill:none;stroke:currentColor}
+html .pagina-multi .mt-ajuda{min-width:28px;padding:0}
+html .pagina-multi .mt-aba{min-height:26px;border-radius:7px;background:var(--m-c);color:var(--m-t);font:600 13px/1 Barlow,"Segoe UI",system-ui,sans-serif;box-shadow:inset 0 0 0 1px var(--m-l)}
+html .pagina-multi .mt-aba[aria-current="true"]{background:var(--m-a);color:var(--m-at);box-shadow:none}
+html .pagina-multi .mt-palco{gap:5px;padding:0 5px 5px}
+html .pagina-multi .mt-vaga{border-radius:9px;background:var(--m-c);box-shadow:0 0 0 1px var(--m-l)}
+html .pagina-multi .mt-vaga.em-foco{box-shadow:0 0 0 1px var(--m-a)}
+html .pagina-multi .mt-vaga.mini.usada:hover{box-shadow:0 0 0 2px var(--m-a)}
+html .pagina-multi .mt-cabeca,html .pagina-multi .mt-vaga.em-foco .mt-cabeca{height:25px;gap:1px;padding:0 3px 0 0;background:var(--m-c)}
+html .pagina-multi .mt-nome{gap:6px;padding:0 6px;color:var(--m-t);font:500 13px/1.4 Barlow,"Segoe UI",system-ui,sans-serif}
+html .pagina-multi .mt-nick{font-size:14px;font-weight:700}
+html .pagina-multi .mt-num{width:17px;height:17px;font:700 11px/1 Barlow,"Segoe UI",system-ui,sans-serif;background:var(--m-l);color:var(--m-t);box-shadow:none}
+html .pagina-multi :is(.em-foco,[aria-current="true"]) .mt-num{background:var(--m-a);color:var(--m-at)}
+html .pagina-multi .mt-mini,html .pagina-multi .mt-mini:not([aria-pressed="true"]){width:25px;height:21px;border-radius:5px;background:none;color:var(--m-d);box-shadow:none;text-shadow:none}
+html .pagina-multi .mt-mini svg{width:14px;height:14px}
+html .pagina-multi .mt-mini:hover{background:var(--m-f);color:var(--m-t);filter:none}
+html .pagina-multi .mt-convite{flex-direction:row;gap:9px;padding:2px 10px;background:none;box-shadow:none}
+html .pagina-multi .mt-recado{margin:0 5px 5px;padding:6px 12px 6px 16px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--m-l),inset 5px 0 0 var(--m-a)}
+html .pagina-multi .mt-recado.ruim{background:#fdeceb;color:#7d1d17;box-shadow:inset 0 0 0 1px #e3aaa5,inset 5px 0 0 #b3261e}
+html .pagina-multi :is(.mt-janela,.mt-aviso-caixa){color:var(--m-t);background:var(--m-c);border-radius:12px;box-shadow:0 0 0 1px var(--m-l),0 16px 50px #0006}
+html .pagina-multi .mt-vao{background:var(--m-f);box-shadow:none;border-radius:9px}
+html .pagina-multi .mt-vao h2{color:var(--m-t);text-transform:none;letter-spacing:0;font-family:inherit}
+html .pagina-multi :is(.mt-janela,.mt-aviso-caixa) .mt-bt{min-height:34px}
+html .pagina-multi .mt-convite-texto b{color:var(--m-t);font-family:inherit}
+#pjf{display:flex;justify-content:center;gap:6px;flex:1 1 auto;min-width:0;margin-left:8px;overflow:hidden;font:500 13px/1 Barlow,"Segoe UI",system-ui,sans-serif;color:var(--m-d);white-space:nowrap}
+#pjf .gr{display:flex;align-items:center;gap:12px;height:26px;padding:0 11px;border-radius:7px;background:var(--m-c);box-shadow:inset 0 0 0 1px var(--m-l);cursor:default}
+#pjf .no{font-weight:700;color:var(--m-t)}
+#pjf .it{display:flex;align-items:center;gap:4px}
+#pjf .it b{font-size:15px;font-weight:700;color:var(--m-t)}
+#pjf i{font-style:normal}
+#pjf .ze{opacity:.6}
+#pjf img{width:18px;height:18px;object-fit:contain}
+#pjf .ge{padding-left:11px;border-left:1px solid var(--m-l)}
+#pjf .ge b{color:var(--m-t)}
+#pjf .zr{appearance:none;flex:none;display:grid;place-items:center;min-width:28px;height:26px;padding:0 6px;border:0;border-radius:7px;background:var(--m-c);color:var(--m-t);font:600 13px/1 Barlow,"Segoe UI",system-ui,sans-serif;box-shadow:inset 0 0 0 1px var(--m-l);cursor:pointer}
+#pjf .zr:hover{background:var(--m-f)}
+#pjf .zr:focus-visible{outline:2px solid var(--m-a);outline-offset:-2px}
+#pjf .zr svg{width:15px;height:15px}
+html .pagina-multi .mt-economia{margin-left:0}
+/* Barra solta: some quando o mouse sai e volta quando ele encosta no topo. */
+#pjb{flex:none;width:28px;padding:0}
+#pjb svg{width:15px;height:15px}
+#pjz{display:none}
+body.pj-solta #pjz{display:block;position:fixed;z-index:19;left:0;right:0;top:0;height:8px;cursor:pointer}
+body.pj-solta #pjz::after{content:"";position:absolute;left:50%;top:2px;width:64px;height:4px;margin-left:-32px;border-radius:3px;background:var(--m-l)}
+html body.pj-solta .mt-barra{position:fixed;z-index:20;left:0;right:0;top:0;height:38px;background:var(--m-f);box-shadow:0 1px 0 var(--m-l),0 10px 24px #0007;transform:translateY(calc(-100% - 2px));visibility:hidden;transition:transform .18s cubic-bezier(.2,.8,.2,1),visibility 0s .18s}
+html body.pj-solta :is(.mt-barra.pj-ve,.mt-barra:focus-within){transform:none;visibility:visible;transition-delay:0s}
+html body.pj-solta .mt-palco{padding-top:8px}
+@media(prefers-reduced-motion:reduce){html body.pj-solta .mt-barra{transition:none}}
+[data-arranjo="um"] #pjf{flex:none}
+[data-arranjo="um"] #pjf .im i,#pjf.ic .im i{display:none}
+[data-arranjo="um"] #pjf .gr,#pjf.ic .gr{gap:10px}
+}
+@media(min-width:721px) and (max-width:1250px){#pjf .ge{display:none}}
+@media(max-width:1000px){#pjf{display:none}}

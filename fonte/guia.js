@@ -37,6 +37,8 @@ const menu=(m,t)=>abre(t,primeiro(`.menu-topo [data-modal="${m}"]`));
 const abreAuto=()=>{const b=['#btn-auto-abrir','#btn-auto-toggle'].map(q).find(vis);if(b)return abre('Abra as Automações',b);const c=q('#pkp-cfau');return vis(c)?['Agora clique em Automações',c]:vis(q('#cfg-corpo'))?['Procure Automações nesta janela',q('#cfg-corpo')]:abre('Abra as Configurações, no menu da esquerda',primeiro('#btn-config'))};
 const sacAte=()=>q('.tr-ativo.sac-ativo')?.title||'';
 const GUIAS={
+  ficha:['Abrir a ficha',o=>{let viu=false;try{viu=!!JSON.parse(localStorage.getItem('pkp-nasceu')||'{}')[o.id]}catch{}if(viu)return[`Pronto: ficha de ${o.nome} lida`,null,true,true];
+    const e=q(`#time .eq-linha[data-id="${String(o.id).replace(/\\D/g,'')}"]`);return vis(e)?abre(`Clique em ${o.nome}, na sua equipe`,e):[`Procure ${o.nome} na sua equipe, na coluna da esquerda`,vis(q('#p-equipe'))?q('#p-equipe'):null]}],
   loja:['Comprar na loja',(I,M)=>{for(const c of todos('#mk-corpo .mk-pal').filter(vis)){const n=lim(c.querySelector('.mk-nome')?.textContent),v=+c.querySelector('.mk-tem')?.dataset.tem;if(v>=0)M[n]=v}
     const it=I.find(i=>i.nome?Math.max(estoque(i.nome),M[lim(i.nome)]||0)<i.alvo*.9:semCura());if(!it)return['Pronto: estoque reposto',null,true,true];
     const cats=todos('#mk-corpo .mk-cat');if(!cats.some(vis)){const aba=q('#modal [data-aba="compra"]');return vis(aba)?['Abra a aba de compra',aba]:menu('market','Clique em Market')}

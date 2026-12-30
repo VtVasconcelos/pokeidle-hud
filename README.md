@@ -33,6 +33,7 @@ Extensão gratuita e aberta que deixa o [pokeidle.io](https://pokeidle.io) do se
 | 📖 **Cada pokémon explicado** | Força, fraqueza, o que ele deixa cair e a chance de shiny. |
 | 🎨 **Temas** | Claro, escuro e outros, com cores para ajustar. Dá para copiar o seu e trocar com outras pessoas. |
 | 🌳 **Cena nova, de extra** | A caça redesenhada em pixel art na tela toda. É só visual. |
+| 🖥️ **Multi** | Várias contas na mesma aba: as pequenas viram um resumo com nível, XP, lucro e estoque, e a barra de cima soma shiny e itens de Outland. |
 
 **Visão geral**
 
@@ -99,7 +100,7 @@ Todas as versões estão em [Versões](https://github.com/VtVasconcelos/pokeidle
 
 ## 📤 Enviar dados (opcional)
 
-Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir e a sua equipe. São duas opções, e as duas vêm **desmarcadas**. Para ligar, desligar ou apagar o que enviou, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
+Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir e a sua equipe. São duas opções, e as duas vêm **desmarcadas**. O painel pergunta uma vez, na primeira vez que você abre o jogo com ele, e nada sai sem você marcar. Para ligar, desligar ou apagar o que enviou, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
 
 ## 💬 Pedir algo ou ajudar
 
@@ -129,6 +130,7 @@ Os números de caça e as datas são estimativas. Se o jogo mudar, parte do pain
 | `fonte/leitura.js`, `tela.js` | leitura da tela do jogo |
 | `fonte/guia.js` | o destaque do "Mostrar onde" |
 | `fonte/fichas.js` | leitura da ficha aberta e da equipe |
+| `fonte/multi.js`, `extensao/moldura.*` | o resumo das contas pequenas e a barra de cima do Multi |
 | `extensao/` | a extensão, a leitura do mapa e a permissão de envio |
 | `servidor/fichas.sql` | tabelas que recebem os dados |
 

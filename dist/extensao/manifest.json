@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PokeIdle HUD",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Temas, dicas e metas dentro do pokeidle.io. Só lê a tela: não joga por você.",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],
@@ -9,8 +9,9 @@
   "background": {"service_worker": "fundo.js", "type": "module"},
   "action": {"default_popup": "permissao.html", "default_title": "PokeIdle HUD"},
   "content_scripts": [
-    {"matches": ["https://pokeidle.io/*"], "js": ["ponte.js"], "run_at": "document_start"},
-    {"matches": ["https://pokeidle.io/*"], "js": ["painel.js"], "run_at": "document_idle", "world": "MAIN"}
+    {"matches": ["https://pokeidle.io/multi*"], "css": ["moldura.css"], "js": ["moldura.js"], "run_at": "document_end"},
+    {"matches": ["https://pokeidle.io/*"], "exclude_matches": ["https://pokeidle.io/multi*"], "all_frames": true, "js": ["ponte.js"], "run_at": "document_start"},
+    {"matches": ["https://pokeidle.io/*"], "exclude_matches": ["https://pokeidle.io/multi*"], "all_frames": true, "js": ["painel.js"], "run_at": "document_idle", "world": "MAIN"}
   ],
   "icons": {"16": "icone16.png", "48": "icone48.png", "128": "icone128.png"}
 }

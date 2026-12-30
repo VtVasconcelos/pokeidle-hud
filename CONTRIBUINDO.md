@@ -23,7 +23,7 @@ Mudança grande? Abra um pedido antes, para combinar e não perder trabalho.
 
 ## Regras
 
-1. **Seguir as regras do jogo, sempre.** Nada que clique, compre, capture, negocie ou jogue sozinho. O projeto só lê a tela.
+1. **Seguir as regras do jogo, sempre.** Nenhuma automação: nada que clique, compre, capture, negocie ou jogue sozinho. O projeto só lê a tela. Pedido ou código que quebre as regras é recusado, sem exceção.
 2. **Respeitar a privacidade.** Nada de senha, login, nick ou saldo. Dado novo só pode ser enviado com permissão da pessoa e escrito em [PRIVACIDADE.md](PRIVACIDADE.md).
 3. **Escrever para iniciante.** Palavras simples, sem sigla solta.
 4. **Um assunto por PR.** Fica mais fácil de revisar.

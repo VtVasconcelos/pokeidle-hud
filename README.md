@@ -8,7 +8,14 @@ Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://
 - **Seu ritmo:** XP e lucro por hora, e quanto tempo dura o estoque.
 - **Temas:** claro, escuro e outros, com cores para ajustar.
 
-**Só lê a tela.** Não clica, não compra, não captura e não joga por você.
+## Nosso compromisso
+
+**Este projeto sempre vai seguir as regras do jogo.**
+
+- **Sem automação, de nenhum tipo.** Não clica, não compra, não captura e não joga por você.
+- **Só lê a tela** e mostra dicas. Quem decide e joga é sempre você.
+- **Se uma regra do jogo mudar**, o projeto muda junto. O que deixar de ser permitido sai.
+- **Pedidos e códigos que quebrem as regras são recusados**, sem exceção.
 
 ## Instalar (Chrome, Edge ou Brave no computador)
 
@@ -41,7 +48,7 @@ Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas
 | `extensao/` | a extensão e a permissão de envio |
 | `servidor/fichas.sql` | tabela que recebe as fichas |
 
-Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede. Mudanças que automatizam o jogo não serão aceitas.
+Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede.
 
 Os números de caça e as datas são estimativas. Se o jogo mudar, parte do painel pode falhar: [avise aqui](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose) com uma foto, sem mostrar seu nick.
 

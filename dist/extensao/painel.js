@@ -7035,7 +7035,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
       const C = AMB.__pkpCena;
       if (!C?.opcao || C.opcao('boneco') === undefined) return '';
       const so = !!C.bonecoSo?.();
-      return liT('Boneco na cena', so ? 'Esta skin só tem o desenho original do jogo.' : 'O seu treinador na cena da caça.', so ? '' : opT('boneco', C.opcao('boneco'), [[true, 'Estilo da cena'], [false, 'Original do jogo']]));
+      return liT('Boneco na cena', so ? 'Esta skin só tem o desenho original do jogo.' : 'O seu treinador na cena da caça.', so ? '' : opT('boneco', C.opcao('boneco'), [[false, 'Original do jogo'], [true, 'Estilo da cena']]));
     },
     htmlTM = () => `<div class="tm-g" role="group" aria-label="Escolha o tema">${TMS.map(([id, n]) => `<button type="button" data-tk="c" data-tv="${id}" aria-pressed="${tmOn(id)}">${miniT(id)}<span>${n}${id === 'meu' ? ' ✎' : ''}</span></button>`).join('')}</div>${tmOn('meu') ? liT('Cor do Meu tema', 'Arraste até achar a cor que você gosta.', `<span class="tm-m"><input type="range" min="0" max="359" value="${TM.m}" aria-label="Cor do seu tema">${opT('cl', TM.cl, [[false, 'Escuro'], [true, 'Claro']])}</span>`) : ''}
       ${bonT()}${liT('Cor de destaque', 'Pinta a aba aberta e o que está escolhido.', `<span class="tm-c" role="group" aria-label="Cor de destaque">${DEST.map(([c, n]) => `<button type="button" data-tk="ac" data-tv="${c}" aria-pressed="${TM.ac === c}" aria-label="${n}" title="${n}" style="--c:${c || coresT(tmJa())[5]}${c ? '' : `;color:${lumT(coresT(tmJa())[5]) > .18 ? '#10131a' : '#fff'}`}">${c ? '' : 'Do tema'}</button>`).join('')}</span>`)}

@@ -50,6 +50,7 @@ const GUIAS={
     const b=am(f);if(b){const aba=q(`[data-am-id="${f[0]}"]`),ch=q('#am [data-am-chave]');if(vis(aba))return aba.getAttribute('aria-selected')==='true'&&vis(ch)?['Ligue a chave',ch,true]:[`Abra "${f[1]}"`,aba];
       if(vis(b))return abre(`Abra "${f[1]}" em Automações`,b);return abreAuto()}
     const e=q('#'+f[0]),l=e?.closest('label')||e;return vis(l)?[`Marque "${f[1]}"`,l,true]:abreAuto()}],
+  voto:['Votar',()=>{const b=q('#btn-votar');return vis(b)?['Clique na urna. O jogo mostra o resto',b,true]:['Procurando a urna',null]}],
   passe:['Prêmio do Passe',()=>{const b=q('#ps-resgatar');if(vis(b))return['Clique em Resgatar',b,true];
     if(!q('#btn-passe.tem-premio'))return['Pronto: nada a resgatar',null,true,true];const w=todos('#modal .ps-resgatar').find(vis);if(w)return['Aguarde o jogo confirmar',w];return abre('Abra o Passe',primeiro('#btn-passe'))}],
   sac:['Sacrifício',(o,M)=>{const ate=sacAte();M.s0??=ate;if(ate&&ate!==M.s0)return['Pronto: bônus renovado',null,true,true];

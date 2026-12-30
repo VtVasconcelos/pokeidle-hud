@@ -20,4 +20,4 @@ Doar é opcional e não libera nada a mais. No jogo, o gold aparece com o nome d
 - **Nível 10:** é o mínimo para usar a lista de amigos. Quem recebe também precisa ter nível 10.
 - **Só gold.** Não envie dinheiro de verdade, e nunca passe sua senha a ninguém.
 
-*Passo a passo conferido em 30/12/2026. Se o jogo mudar, [avise aqui](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose).*
+*Passo a passo conferido em 30/12/2026. Se o jogo mudar, [avise aqui](https://github.com/VtVasconcelos/pokeidle-hud/issues/new/choose).*

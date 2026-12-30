@@ -4,8 +4,8 @@ Pode pedir, avisar de problema ou mandar código. Não precisa saber programar p
 
 ## Quero pedir ou avisar algo
 
-1. Veja se [já existe um pedido igual](https://github.com/VtVasconcelos/pokeidle-guia/issues). Se existir, deixe um 👍 nele.
-2. Se não existir, [abra um novo](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose) e preencha o modelo.
+1. Veja se [já existe um pedido igual](https://github.com/VtVasconcelos/pokeidle-hud/issues). Se existir, deixe um 👍 nele.
+2. Se não existir, [abra um novo](https://github.com/VtVasconcelos/pokeidle-hud/issues/new/choose) e preencha o modelo.
 
 Um assunto por pedido. Nas fotos, esconda seu nick e seu saldo.
 

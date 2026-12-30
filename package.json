@@ -1,1 +1,1 @@
-{"name":"guia-pokeidle","version":"0.3.0","private":true,"type":"module","license":"MIT","scripts":{"montar":"node montar.mjs","teste":"node testes/envio.mjs"}}
+{"name":"pokeidle-hud","version":"0.4.0","private":true,"type":"module","license":"MIT","scripts":{"montar":"node montar.mjs","teste":"node testes/envio.mjs"}}

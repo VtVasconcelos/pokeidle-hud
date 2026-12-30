@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Guia PokeIdle",
-  "version": "0.3.0",
-  "description": "Temas e dicas para quem está começando no pokeidle.io. Só lê a tela: não joga por você.",
+  "name": "PokeIdle HUD",
+  "version": "0.4.0",
+  "description": "Temas, dicas e metas dentro do pokeidle.io. Só lê a tela: não joga por você.",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],
   "host_permissions": ["https://sleymiaozxcueotdcigc.supabase.co/*"],
   "background": {"service_worker": "fundo.js", "type": "module"},
-  "action": {"default_popup": "permissao.html", "default_title": "Guia PokeIdle"},
+  "action": {"default_popup": "permissao.html", "default_title": "PokeIdle HUD"},
   "content_scripts": [
     {"matches": ["https://pokeidle.io/*"], "js": ["ponte.js"], "run_at": "document_start"},
     {"matches": ["https://pokeidle.io/*"], "js": ["painel.js"], "run_at": "document_idle", "world": "MAIN"}

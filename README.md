@@ -1,4 +1,4 @@
-<p align="center"><img src="imagens/capa.jpg" alt="Guia PokeIdle: saiba onde caçar, o que fazer agora e quanto falta para a sua meta" width="100%"></p>
+<p align="center"><img src="imagens/capa.jpg" alt="PokeIdle HUD: temas, dicas e metas, dentro do próprio jogo" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-69e39b?style=flat-square"></a>
@@ -11,14 +11,14 @@
   <a href="#-instalar">Instalar</a> ·
   <a href="#-o-que-ele-mostra">O que ele mostra</a> ·
   <a href="#-nosso-compromisso">Compromisso</a> ·
-  <a href="https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose">Fazer um pedido</a> ·
+  <a href="https://github.com/VtVasconcelos/pokeidle-hud/issues/new/choose">Fazer um pedido</a> ·
   <a href="CONTRIBUINDO.md">Contribuir</a> ·
   <a href="DOAR.md">Doar gold</a>
 </p>
 
-Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://pokeidle.io) e não quer ficar perdido. O painel aparece dentro do próprio jogo.
+Extensão gratuita e aberta que deixa o [pokeidle.io](https://pokeidle.io) do seu jeito: temas, dicas e metas em um painel dentro do próprio jogo.
 
-<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-guia/raw/main/video/apresentacao.mp4"><img src="video/apresentacao.webp" alt="Vídeo de apresentação do painel" width="800"></a><br><sub>Clique para baixar o vídeo em alta qualidade.</sub></p>
+<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/raw/main/video/apresentacao.mp4"><img src="video/apresentacao.webp" alt="Vídeo de apresentação do painel" width="800"></a><br><sub>Clique para baixar o vídeo em alta qualidade.</sub></p>
 
 ## 🧭 O que ele mostra
 
@@ -60,28 +60,28 @@ Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://
 
 ## 📥 Instalar
 
-<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-guia/releases/latest/download/guia-pokeidle.zip"><img alt="Baixar a extensão" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20A%20EXTENS%C3%83O-2ea86b?style=for-the-badge" height="44"></a></p>
+<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/releases/latest/download/pokeidle-hud.zip"><img alt="Baixar a extensão" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20A%20EXTENS%C3%83O-2ea86b?style=for-the-badge" height="44"></a></p>
 
 No computador, com Chrome, Edge ou Brave:
 
 1. **Baixe** no botão acima e **extraia** o arquivo.
 2. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor**.
-3. Clique em **Carregar sem compactação** e escolha a pasta `guia-pokeidle`.
+3. Clique em **Carregar sem compactação** e escolha a pasta `pokeidle-hud`.
 4. Abra o jogo e ligue o **Modo Economia**. O painel aparece no lugar da cena.
 
 Ficou com dúvida? Veja o **[passo a passo detalhado](INSTALAR.md)**, com solução para os problemas mais comuns.
 
 **Saiu versão nova?** A própria extensão avisa dentro do jogo, com o botão de baixar.
 
-Todas as versões estão em [Versões](https://github.com/VtVasconcelos/pokeidle-guia/releases).
+Todas as versões estão em [Versões](https://github.com/VtVasconcelos/pokeidle-hud/releases).
 
-## 📤 Enviar fichas (opcional)
+## 📤 Enviar dados (opcional)
 
-Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir. A opção vem **desmarcada**. Para ligar ou desligar, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
+Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir e a sua equipe. São duas opções, e as duas vêm **desmarcadas**. Para ligar, desligar ou apagar o que enviou, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
 
 ## 💬 Pedir algo ou ajudar
 
-- **Tem uma ideia ou achou um problema?** [Abra um pedido](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose).
+- **Tem uma ideia ou achou um problema?** [Abra um pedido](https://github.com/VtVasconcelos/pokeidle-hud/issues/new/choose).
 - **Quer mandar código?** PRs são bem-vindos. Leia antes as [regras](CONTRIBUINDO.md).
 - **Quer falar comigo?** No jogo, procure por **`_victor`**.
 
@@ -105,9 +105,9 @@ Os números de caça e as datas são estimativas. Se o jogo mudar, parte do pain
 | `fonte/calculo.js`, `contas.js` | conta das melhores caças e das previsões |
 | `fonte/leitura.js`, `tela.js` | leitura da tela do jogo |
 | `fonte/guia.js` | o destaque do "Mostrar onde" |
-| `fonte/fichas.js` | leitura da ficha aberta |
+| `fonte/fichas.js` | leitura da ficha aberta e da equipe |
 | `extensao/` | a extensão e a permissão de envio |
-| `servidor/fichas.sql` | tabela que recebe as fichas |
+| `servidor/fichas.sql` | tabelas que recebem os dados |
 
 Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede.
 

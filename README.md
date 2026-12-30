@@ -17,6 +17,8 @@
 
 Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://pokeidle.io) e não quer ficar perdido. O painel aparece dentro do próprio jogo.
 
+<p align="center"><a href="video/apresentacao.mp4"><img src="video/apresentacao.webp" alt="Vídeo de apresentação do painel" width="800"></a><br><sub>Clique para ver o vídeo em alta qualidade.</sub></p>
+
 ## 🧭 O que ele mostra
 
 | | |

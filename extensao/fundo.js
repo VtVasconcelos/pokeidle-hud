@@ -1,6 +1,5 @@
 import {BANCO} from './config.js';
-// Primeira vez: abre a página que explica tudo. O envio começa desligado.
-chrome.runtime.onInstalled.addListener(({reason}) => { if (reason === 'install') chrome.tabs.create({url: 'permissao.html'}); });
+// O envio começa desligado. A página das opções só abre no clique do ícone da extensão.
 
 const manda = (caminho, corpo) => fetch(`${BANCO.url}/rest/v1/${caminho}`, {
   method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',

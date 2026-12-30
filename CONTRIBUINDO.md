@@ -15,7 +15,7 @@ Pode abrir *pull request* (PR) à vontade.
 
 1. Faça um *fork* e crie um ramo com um nome claro, como `corrige-card-xp`.
 2. Edite em `fonte/` ou `extensao/`. A pasta `dist/` é gerada: não edite nela.
-3. Rode `node montar.mjs` e `node testes/envio.mjs`. Os dois precisam passar.
+3. Rode `npm install` (só na primeira vez), `node montar.mjs` e `npm run teste`. Tudo precisa passar.
 4. Teste com o jogo aberto.
 5. Abra o PR e preencha o modelo.
 

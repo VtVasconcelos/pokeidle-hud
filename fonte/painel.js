@@ -686,7 +686,7 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 #pkp .vz{flex:1;display:flex;align-items:center;gap:9px;color:var(--p-dim)}#pkp .vz .ic{width:22px;height:22px;opacity:.5}
 /* selo de força e aba Time */
 :is(#pkp,#pkp-dica) .slf{display:inline-flex;align-items:center;gap:3px;height:16px;padding:0 6px 0 4px;border-radius:8px;font:700 11px/16px Barlow,"Segoe UI",sans-serif;white-space:nowrap;color:var(--p-dim);background:var(--p-tri)}
-#pkp .tm>div{position:relative}
+#pkp .tm>div{position:relative}#pkp .tm .slf{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:1;height:auto;line-height:12px;padding:2px 5px;gap:2px;text-align:center}#pkp .tm .pk{padding-top:30px}#pkp .slf .ic{width:9px;height:9px;color:inherit}#pkp .slf.ok{color:var(--p-ok);background:color-mix(in srgb,var(--p-ok) 17%,var(--p-card))}#pkp .slf.av1{color:var(--p-av);background:color-mix(in srgb,var(--p-av) 17%,var(--p-card))}#pkp .slf.ruim{color:var(--p-ruim);background:color-mix(in srgb,var(--p-ruim) 17%,var(--p-card))}#pkp .eqp{--cor:var(--p-roxo)}#pkp .eqp .tm{margin-top:4px}#pkp .eqp .n small{margin:0}#pkp .eqp .tm .n{font-size:14px}#pkp .eqv{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 12px}#pkp .eqv h4{grid-column:1}#pkp .eq-a{grid-column:1;grid-row:2;min-height:0;display:flex;flex-direction:column}#pkp .eq-b{grid-column:2;grid-row:1/3;min-width:0;min-height:0;display:flex;flex-direction:column}#pkp .eq-r{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#pkp .eq-r img{height:52px;width:auto}#pkp .eq-r .n{font-size:26px}#pkp .eq-r .n small{margin-left:3px}#pkp .eq-v .t{font-size:12px;color:var(--p-dim)}#pkp .eq-v p{display:flex;align-items:center;justify-content:space-between;margin:2px 0 4px;font-size:11px;line-height:1.2;text-align:right;color:var(--p-dim)}#pkp .eq-v .n{font-size:22px}#pkp .eqv .bar{display:block;height:6px}#pkp .eq-h{display:flex;justify-content:space-between;margin:0;font-size:12px;color:var(--p-dim)}#pkp .eq-m{margin-top:7px;font-size:12px}#pkp .eq-m p{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;color:var(--p-dim);white-space:nowrap}#pkp .eq-m b{color:var(--p-txt)}#pkp .eq-m b.o{color:var(--p-ouro)}#pkp .eq-b>.d{margin-top:7px}#pkp .eq-u u{width:22px;height:1px;background:currentColor;opacity:.6;align-self:center}#pkp .eq-u{margin-top:5px;font-size:11px;color:var(--p-dim)}#pkp .eq-u p{display:flex;gap:7px;margin:0 0 3px}#pkp .eq-u p b{color:var(--p-txt);margin-right:auto}#pkp .eq-u>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}#pkp .eq-u i{font:700 10.5px/18px Barlow,"Segoe UI",sans-serif;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--p-ok) 24%,var(--p-card));color:var(--p-ok)}#pkp .eq-u i.d{background:color-mix(in srgb,var(--p-ruim) 24%,var(--p-card));color:var(--p-ruim)}
 #pkp .ge1,#pkp .ge4{flex:0 0 auto}#pkp .ge4 h4 .tri{margin-left:auto}#pkp .ge2{flex:1.12 0 240px}#pkp .ge3{flex:1.2 0 238px}
 #pkp .oqs{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;margin-top:6px}#pkp .oqs>div{flex:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:36px;padding:2px 8px;border-radius:9px;background:var(--p-alto)}#pkp .num{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--p-linha);color:var(--p-txt)}#pkp .oqs .tr{display:flex;gap:2px}#pkp .nmo{flex:1;font-size:14px}#pkp .oqs .n{font-size:17px;white-space:nowrap;margin-left:8px}#pkp .oqs .n small{margin:0 0 0 3px;font-size:11px}#pkp .oqs .tod{background:color-mix(in srgb,var(--p-ok) 13%,var(--p-card))}
 #pkp .cam{flex:1;display:flex;flex-direction:column;gap:7px;margin-top:5px;min-height:0}#pkp .cam small{margin:0}#pkp .cam b.av1{color:var(--p-av)}
@@ -4608,10 +4608,20 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
 ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédia das vendas desta sessão. As últimas:\n' + l.ult.slice(0, 6).map(a => `${a.nome}, ${hm(a.em).replace(':', 'h')}: ${pt(a.vendido)} de ouro`).join('\n'))}><b>${g(l.media)}</b> cada venda</span>` : ''}<span ${dc(`Cada bola lançada\n${l.porBola < 0 ? 'Perde' : 'Sobra'}: ${pt(Math.abs(l.porBola))} de ouro\nCapturas nesta sessão: ${pt(l.capturas)}`)}><b>${pt(Math.abs(l.porBola))}</b> ${l.porBola < 0 ? 'perde' : 'sobra'} por bola</span><span class="lu-cp"><b>${pt(l.capturas)}</b> ${l.capturas === 1 ? 'captura' : 'capturas'}</span></div>${ouroH(l)}` : ouroT(l)}`);
       }
     });
+    let eqp = null,
+      eqB = null;
+    cd('equipe', () => {
+      eqp = cartaoE();
+      if (eqp && !prT()) {
+        eqB = eqp;
+        eqB.q = 5;
+        eqp = null;
+      }
+    });
     o.push(fila('2 gs2', [d && !junta ? null : rit, ...({
-      ouro: [luc, null, cac, prx],
-      raro: [outC, null, cac, luc]
-    }[fo] || [cac, prx, luc, null])]));
+      ouro: eqp ? [eqp, luc, cac] : [luc, cac, prx],
+      raro: [outC, cac, luc, eqp]
+    }[fo] || (eqp ? [eqp, luc, cac] : [cac, prx, luc]))]));
     const S = (d?.passos || []).filter(a => !(dd && /tipo do dia/i.test(a[0])));
     let pas = null;
     cd('agenda', () => {
@@ -4764,11 +4774,11 @@ ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédi
         p: 6,
         q: 10
       } : null;
-      return [topo, d ? '' : o.find(h => h.includes('data-k="esp"')) || '', fila('4 g4c', oG), fila('2 gs2', [null, rit, luc]), fila(3, ps1 ? [ps1, pas, dura] : [dd, pas, dura, ven])].join('');
+      return [topo, d ? '' : o.find(h => h.includes('data-k="esp"')) || '', fila('4 g4c', oG), fila('2 gs2', [eqp, rit, luc]), fila(3, ps1 ? [ps1, pas, dura, eqB] : [dd, pas, dura, ven, eqB])].join('');
     }
     if (pss.n) {
       for (const [c, q] of [[dd, 1.75], [pas, pas?.q || 6.4], [dura, 3.6], [ven, 2.4], [ac, 3.9]]) if (c) c.q = q;
-      const meio = [rit, luc, pCaca ? null : cac, prx];
+      const meio = eqp ? [eqp, rit, luc] : [rit, luc, pCaca ? null : cac, prx];
       if (rit) rit.p = rit.q = 4;
       return [topo, d ? '' : o.find(h => h.includes('data-k="esp"')) || '', fila('1 s1', [{
         ...pss,
@@ -4780,11 +4790,11 @@ ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédi
       } : meta && {
         ...meta,
         q: 4.6
-      }]), fila('2 gs2 s2', junta ? meio.filter(c => c !== rit) : meio), fila(3, [dd, pas, dura, ven, ac])].join('');
+      }]), fila('2 gs2 s2', junta ? meio.filter(c => c !== rit) : meio), fila(3, [dd, pas, dura, ven, eqB, ac])].join('');
     }
     if (pss.h) o.splice(1, 0, pss.h);
     for (const [c, q] of [[dd, 1.75], [pas, pas?.q || 6.4], [dura, 3.6], [ven, 2.4], [ac, 3.9]]) if (c) c.q = q;
-    o.push(fila(3, [dd, pas, dura, ven, ac]));
+    o.push(fila(3, [dd, pas, dura, ven, eqB, ac]));
     return o.join('');
   };
   const tpL = a => a.map(i => CA.tp[i]),
@@ -5391,8 +5401,9 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
       if (!a || q('#pkp-cls')) return;
       const f = leCru();
       if (!f) return;
-      const cl = classe(f.b, f),
-        g = {
+      const cl = classe(f.b, f);
+      js(() => guardaCls(f, cl));
+      const g = {
           d: cl.d,
           r: cl.r,
           t: cl.n,
@@ -5428,6 +5439,101 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
       e.innerHTML = `<span class="s ${s[1]}">${ic(s[0])}<b>${s[2]}</b></span>${comoQ(f) !== 'comum' ? `<span class="fu" style="flex:0 0 auto">entre os ${comoQ(f)}</span>` : ''}${ln('Dano', g.d)}${ln('Golpe físico', cl.fi)}${ln('Golpe especial', cl.es)}<span class="fu">${fun}</span>${PF.length ? `<span class="pf">Ponto fraco: <b>${PF.map(z => `${z[0]} (IV ${f.iv[z[1]]} de 32)`).join(', ')}</b></span>` : ''}`;
       a.before(e);
     };
+  // Cartão da equipe. A classificação vem da ficha: cada ficha da equipe aberta uma vez fica guardada neste navegador.
+  const NAS = 'pkp-nasceu',
+    guardaCls = (f, cl) => {
+      const id = ([...document.querySelectorAll('#ficha-corpo .txt-num')].map(T).find(t => /^#\d{3,}$/.test(t)) || '').slice(1);
+      if (!id || !q(`#time .eq-linha[data-id="${id}"]`) && !le(EQP(), []).some(a => a.id === id)) return;
+      const o = le(NAS, {}), v = [cl.s, cl.pq];
+      if (JSON.stringify(o[id]) === JSON.stringify(v)) return;
+      delete o[id];
+      guarda(NAS, Object.fromEntries([...Object.entries(o).slice(-59), [id, v]]));
+    },
+    timeE = () => [...document.querySelectorAll('#time .eq-linha[data-id]')].slice(0, 5).map(e => {
+      const n = q('.pl-nome,.ativo-nome', e), l = (e.title || e.dataset.pkpT || '').split('\n'), i = l.findIndex(a => a.includes(' · ')),
+        campo = e.classList.contains('ativo-card'), m = /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(n));
+      return m && { id: e.dataset.id, ap: m[1].trim(), n: i > 0 ? l[0] : campo && q('[title]:not(.pl-colecao-marca)', n)?.title.split('\n')[0] || m[1].trim(), nv: N(m[2]) };
+    }).filter(Boolean),
+    // A equipe de PvP só existe na tela enquanto o PvP do jogo está aberto: lida ali e guardada neste navegador.
+    EQP = () => 'pkp-equipe-pvp:' + contaA,
+    leSlots = () => {
+      const L = contaA ? [...document.querySelectorAll('#modal .pvp-equipe .pvp-slot.cheio[data-pk]')].slice(0, 5) : [];
+      if (!L.length) return;
+      const E = timeE(), v = L.map(e => {
+        const id = e.dataset.pk, m = E.find(a => a.id === id), ap = T(q('.pvp-slot-nome', e)).replace(/^\W*✨\s*/, ''), nv = N((/[\d.]+/.exec(T(q('.pvp-slot-nv', e))) || [''])[0]);
+        return m || { id, ap, n: ap, nv };
+      });
+      if (v.every(a => a.ap && a.nv) && JSON.stringify(v) !== JSON.stringify(le(EQP(), []))) guarda(EQP(), v);
+    },
+    // Resultado das lutas: o jogo mostra o PR na tela, e cada luta soma 9 ou tira 6. Só se lê esse número.
+    LTS = () => 'pkp-lutas:' + contaA,
+    SEM = () => 'pkp-semanas:' + contaA,
+    // A semana fecha no sábado às 23:59 de Brasília, e o mês soma as semanas que fecham nele.
+    sabP = (t = Date.now()) => {
+      const d = new Date(t - 108e5);
+      d.setUTCDate(d.getUTCDate() + 6 - d.getUTCDay());
+      return d.toISOString().slice(0, 10);
+    },
+    mesPR = () => {
+      const s = sabP(), m = s.slice(0, 7), L = [], d = new Date(m + '-01T12:00:00Z'), R = le(SEM(), {});
+      d.setUTCDate(1 + (6 - d.getUTCDay()));
+      while (d.toISOString().slice(0, 7) === m) {
+        L.push(d.toISOString().slice(0, 10));
+        d.setUTCDate(d.getUTCDate() + 7);
+      }
+      const i = L.indexOf(s), nm = new Date(m + '-15T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', timeZone: 'UTC' });
+      return { nm: nm[0].toUpperCase() + nm.slice(1), pts: L.slice(0, i + 1).reduce((a, k) => a + (R[k] || 0), 0), falta: L.slice(0, i).some(k => !R[k]), al: Math.round(31173 / 4 * L.length / 100) * 100, n: L.length, fim: L[L.length - 1].slice(8) + '/' + m.slice(5) };
+    },
+    prT = () => N(T(q('#tr-rank-pr'))) || 0;
+  let prU = null, prO = null, prA = null;
+  const olhaPR = () => {
+      const n = prT();
+      if (!contaA || !n) { prU = null; return; }
+      const R = le(SEM(), {}), sb = sabP();
+      // Na virada, o jogo pode mostrar por instantes o PR da semana que fechou: esse não conta como desta.
+      if (R[sb] !== n && !(R[sb] == null && R[sabP(Date.now() - 6048e5)] === n)) {
+        R[sb] = n;
+        guarda(SEM(), Object.fromEntries(Object.entries(R).sort().slice(-10)));
+      }
+      if (prU && prU[0] === contaA) {
+        const d = n - prU[1];
+        if (d === 9 || d === -6) {
+          const o = le(LTS(), null) || { d: Date.now(), v: 0, x: 0, u: [] };
+          o[d > 0 ? 'v' : 'x']++;
+          o.u = [d > 0 ? 1 : 0, ...o.u].slice(0, 10);
+          guarda(LTS(), o);
+        }
+      }
+      prU = [contaA, n];
+    },
+    ouvePR = () => {
+      const e = q('#tr-rank-pr');
+      if (!e || e === prA) return;
+      prO?.disconnect();
+      prA = e;
+      prO = new MutationObserver(olhaPR);
+      prO.observe(e, { childList: true, characterData: true, subtree: true });
+    },
+    cartaoE = () => {
+      ouvePR();
+      olhaPR();
+      const pr = prT(), EP = pr ? le(EQP(), []) : [], E0 = timeE(), E = EP.length ? EP.map(a => E0.find(b => b.id === a.id) || a) : E0;
+      if (!E.length) return null;
+      const o = le(NAS, {}), L = pr ? le(LTS(), null) : null, tot = L ? L.v + L.x : 0,
+        G3 = { forte: ['forte', 'ok', 'forte'], 'na media': ['medio', 'av1', 'médio'], fraco: ['fraco', 'ruim', 'fraco'] },
+        tm = `<div class="tm" style="grid-template-columns:repeat(${Math.max(3, E.length)},minmax(0,1fr))">${E.map(a => {
+          const c = o[a.id], g = c && G3[c[0]];
+          return `<div style="--tp:${corT(tps(a.n))}" ${dc(`${a.ap}, nível ${pt(a.nv)}\n${g ? `Nasceu ${g[2]}: ${c[1]}.\nComparado com outros da mesma força de nascença. Não muda com o nível.` : 'Ainda sem classificação\nAbra a ficha dele uma vez no jogo. A resposta fica guardada aqui.'}`)}>${g ? `<span class="slf ${g[1]}">${ic(g[0])}<span>nasceu<br>${g[2]}</span></span>` : '<span class="slf">abra a<br>ficha</span>'}${pk(a.n, pr ? 84 : 64, 'vivo')}<span class="e">${x(a.ap)}</span><span class="n"><small>Nv </small>${pt(a.nv)}</span></div>`;
+        }).join('')}</div>`;
+      if (!pr) return card('eqp', 3.6, 'forte', 'Sua equipe', '', tm);
+      const em = q('#tr-rank-emblema')?.getAttribute('src'), M = mesPR(), pc = tot ? Math.round(L.v / tot * 100) : 0, mil = v => g(v);
+      return card('eqp eqv', 6.3, 'espada', 'PvP', '', `<div class="eq-a"><div class="eq-r">${em ? `<img src="${x(em)}" alt="">` : ''}<span class="n" data-ct>${pt(pr)}<small>PR</small></span><span class="d">${x(T(q('#tr-rank-nome')))}</span></div>
+<div class="eq-v" ${dc(tot ? `Suas lutas de PvP\n${L.v} vitórias e ${L.x} derrotas desde ${dma(L.d)}.\nConta só as lutas feitas com o jogo aberto neste navegador.` : 'Suas lutas de PvP\nA conta começa na próxima luta, com o jogo aberto neste navegador.')}><b class="t">Vitórias</b><p><span class="n">${tot ? pc + '%' : '–'}</span><span>${tot ? `${L.v}V ${L.x}D<br>desde ${dma(L.d)}` : 'a partir da<br>próxima luta'}</span></p><span class="bar" style="--cor:var(--p-ok)"><i style="width:${pc}%"></i></span></div></div>
+<div class="eq-b"><p class="eq-h" ${dc(EP.length ? 'Sua equipe de PvP\nLida quando você abriu o PvP do jogo. Se trocar alguém, abra o PvP de novo.' : 'Esta é a equipe de caça\nPara ver a de PvP, abra o PvP do jogo uma vez.')}><b>${EP.length ? 'Equipe de PvP' : 'Equipe de caça'}</b>${EP.length ? '' : '<span>abra o PvP para ver a outra</span>'}</p>${tm}
+<div class="eq-m" ${dc(`${M.nm}: soma do PR das ${M.n} semanas do mês\nVocê tem: ${M.falta ? 'pelo menos ' : ''}${pt(M.pts)} pontos\nTop 2.000: perto de ${pt(M.al)}\nEstimativa: em dezembro de 2026 o 2.000º fez 31.173 pontos em 4 semanas.${M.falta ? '\nA extensão não viu todas as semanas deste mês.' : ''}`)}><p><span>${M.nm}: <b class="o">${M.falta ? 'pelo menos ' : ''}${mil(M.pts)}</b> de <b>~${mil(M.al)}</b> pontos para o Top 2.000</span><span>fecha ${M.fim}</span></p><span class="bar" style="--cor:var(--p-ouro)"><i style="width:${r1(lim(M.pts / M.al * 100, 1, 100))}%"></i></span></div>
+${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u></u><span>mais antiga</span></p><div>${L.u.map(v => `<i class="${v ? 'v' : 'd'}">${v ? '+9' : '−6'}</i>`).join('')}</div></div>` : '<p class="d">Últimas lutas: aparecem aqui depois da próxima.</p>'}</div>`);
+    },
+    dma = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
   let mnE = null,
     mnV = null;
   const fechaMn = () => {
@@ -5588,6 +5694,8 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     clS();
     obC?.disconnect();
     obC = obCe = null;
+    prO?.disconnect();
+    prO = prA = null;
     mnV = null;
     fechaMn();
     document.removeEventListener('contextmenu', abreMn, true);
@@ -7416,6 +7524,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
     };
   let morto = false;
   const passo = () => {
+    js(leSlots);
     if (morto) return;
     veAni();
     pulso();

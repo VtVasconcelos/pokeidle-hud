@@ -36,6 +36,7 @@ const maior = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').m
 chrome.storage.local.get('aba').then(async ({aba}) => { if (aba == null) return; await chrome.storage.local.remove('aba'); await chrome.tabs.reload(aba); }).catch(() => {});
 let olhando = null;
 const versao = async () => {
+  if (chrome.runtime.getManifest().update_url) return null; // instalada pela loja: o navegador já atualiza sozinho
   let {versao: v} = await chrome.storage.local.get('versao');
   if (!v || Date.now() - v.t >= 864e5) {
     let n = v?.n ?? null;

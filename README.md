@@ -12,7 +12,8 @@
   <a href="#-o-que-ele-mostra">O que ele mostra</a> ·
   <a href="#-nosso-compromisso">Compromisso</a> ·
   <a href="https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose">Fazer um pedido</a> ·
-  <a href="CONTRIBUINDO.md">Contribuir</a>
+  <a href="CONTRIBUINDO.md">Contribuir</a> ·
+  <a href="DOAR.md">Doar gold</a>
 </p>
 
 Extensão gratuita e aberta para quem está começando no [pokeidle.io](https://pokeidle.io) e não quer ficar perdido. O painel aparece dentro do próprio jogo.
@@ -83,6 +84,14 @@ Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas
 - **Tem uma ideia ou achou um problema?** [Abra um pedido](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose).
 - **Quer mandar código?** PRs são bem-vindos. Leia antes as [regras](CONTRIBUINDO.md).
 - **Quer falar comigo?** No jogo, procure por **`_victor`**.
+
+## 🪙 Doar gold
+
+O projeto é grátis. Se ele te ajudou e você quiser agradecer, aceito **gold do jogo**: envie para **`_victor`**. É opcional e não libera nada a mais.
+
+**Como enviar:** no jogo, abra **Amigos** > **Adicionar amigo**, procure por `_victor`, clique em **Enviar Coins** e confirme o valor. Veja o [passo a passo completo](DOAR.md).
+
+---
 
 Os números de caça e as datas são estimativas. Se o jogo mudar, parte do painel pode falhar: avise com uma foto, sem mostrar seu nick.
 

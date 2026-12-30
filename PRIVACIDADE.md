@@ -4,7 +4,7 @@ O painel guarda metas, tema e histórico **no seu navegador**. Nada disso sai do
 
 Para mostrar gemas em reais, a extensão consulta a cotação pública do dólar (AwesomeAPI) no máximo uma vez por hora. O pedido não leva nada sobre você ou sua conta; o site vê apenas o seu IP, como em qualquer visita.
 
-Para avisar de versão nova, a extensão pergunta ao GitHub qual é a última, no máximo uma vez por dia. Também não leva nada sobre você: o GitHub vê apenas o seu IP. Ela só avisa, não baixa nem troca nada sozinha.
+Para avisar de versão nova, a extensão instalada por arquivo pergunta ao GitHub qual é a última, no máximo uma vez por dia. Também não leva nada sobre você: o GitHub vê apenas o seu IP. Ela só avisa, não baixa nem troca nada sozinha. A instalada pela loja não faz essa pergunta: quem atualiza é o navegador.
 
 ## Envio de fichas
 

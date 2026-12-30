@@ -70,6 +70,8 @@ No computador, com Chrome, Edge ou Brave:
 
 Ficou com dúvida? Veja o **[passo a passo detalhado](INSTALAR.md)**, com solução para os problemas mais comuns.
 
+**Saiu versão nova?** A própria extensão avisa dentro do jogo, com o botão de baixar.
+
 Todas as versões estão em [Versões](https://github.com/VtVasconcelos/pokeidle-guia/releases).
 
 ## 📤 Enviar fichas (opcional)

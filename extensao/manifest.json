@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Guia PokeIdle",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Temas e dicas para quem está começando no pokeidle.io. Só lê a tela: não joga por você.",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],

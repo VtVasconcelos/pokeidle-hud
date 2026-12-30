@@ -56,9 +56,13 @@ O **Guia PokeIdle** aparece na lista, e uma página abre perguntando se você qu
 
 ## Atualizar
 
-1. [Baixe a versão nova](https://github.com/VtVasconcelos/pokeidle-guia/releases/latest) e extraia **por cima da mesma pasta**.
-2. Na tela de extensões, clique em **Recarregar** no Guia PokeIdle (no Chrome, é uma setinha).
-3. Aperte **F5** no jogo. Suas metas e seu tema continuam salvos.
+Não precisa ficar entrando no GitHub. Quando sai uma versão nova, **a extensão avisa dentro do jogo**.
+
+1. No aviso, clique em **Baixar**.
+2. Extraia **por cima da mesma pasta** e aceite substituir os arquivos.
+3. Volte ao jogo e clique em **Já extraí**. A extensão e a página recarregam sozinhas.
+
+Fechou o aviso? Clique no ícone da extensão, no alto do navegador: ele continua lá. Suas metas e seu tema ficam salvos.
 
 ## Tirar
 

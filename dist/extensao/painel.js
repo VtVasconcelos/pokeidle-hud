@@ -1,4 +1,4 @@
-/* Guia PokeIdle 0.2.0. Gerado por montar.mjs: edite os arquivos em fonte/. */
+/* Guia PokeIdle 0.3.0. Gerado por montar.mjs: edite os arquivos em fonte/. */
 (()=>{
 // ===== inicio =====
 // Começo do painel. Cada arquivo de fonte/ vira parte da mesma função: na página só sobra window.PainelPoke.

@@ -1,0 +1,33 @@
+name: Avisar de um problema
+description: Algo quebrou, travou ou mostra número errado
+title: "[Problema] "
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      placeholder: "Ex.: o card de XP fica vazio quando troco de caça."
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como faço para ver o mesmo problema?
+      placeholder: |
+        1. Abri o jogo
+        2. Cliquei em...
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e versão da extensão
+      placeholder: "Ex.: Chrome, extensão 0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: foto
+    attributes:
+      label: Foto (ajuda muito)
+      description: Arraste a imagem para cá. Esconda seu nick e seu saldo.

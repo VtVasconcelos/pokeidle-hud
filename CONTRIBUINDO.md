@@ -1,0 +1,38 @@
+# Como contribuir
+
+Pode pedir, avisar de problema ou mandar código. Não precisa saber programar para ajudar.
+
+## Quero pedir ou avisar algo
+
+1. Veja se [já existe um pedido igual](https://github.com/VtVasconcelos/pokeidle-guia/issues). Se existir, deixe um 👍 nele.
+2. Se não existir, [abra um novo](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose) e preencha o modelo.
+
+Um assunto por pedido. Nas fotos, esconda seu nick e seu saldo.
+
+## Quero mandar código
+
+Pode abrir *pull request* (PR) à vontade.
+
+1. Faça um *fork* e crie um ramo com um nome claro, como `corrige-card-xp`.
+2. Edite em `fonte/` ou `extensao/`. A pasta `dist/` é gerada: não edite nela.
+3. Rode `node montar.mjs` e `node testes/envio.mjs`. Os dois precisam passar.
+4. Teste com o jogo aberto.
+5. Abra o PR e preencha o modelo.
+
+Mudança grande? Abra um pedido antes, para combinar e não perder trabalho.
+
+## Regras
+
+1. **Seguir as regras do jogo, sempre.** Nada que clique, compre, capture, negocie ou jogue sozinho. O projeto só lê a tela.
+2. **Respeitar a privacidade.** Nada de senha, login, nick ou saldo. Dado novo só pode ser enviado com permissão da pessoa e escrito em [PRIVACIDADE.md](PRIVACIDADE.md).
+3. **Escrever para iniciante.** Palavras simples, sem sigla solta.
+4. **Um assunto por PR.** Fica mais fácil de revisar.
+5. **Sem código escondido ou embaralhado**, e sem carregar programas de fora.
+6. **Só material que você pode usar.** Não copie código ou arte de outros sem permissão.
+7. **Respeito com todo mundo.** Ofensa e propaganda são apagadas.
+
+Todo PR é revisado antes de entrar, e pode receber pedido de ajuste ou ser recusado. O que entrar fica sob a licença [MIT](LICENSE).
+
+## Falar comigo
+
+No jogo, procure por **`_victor`**. Para pedidos e problemas, prefira o GitHub: assim nada se perde. Nunca vou pedir sua senha.

@@ -1,0 +1,31 @@
+name: Pedir uma mudança
+description: Uma ideia nova ou algo que poderia ser melhor
+title: "[Pedido] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O que você quer?
+      description: Explique com suas palavras. Um pedido por vez.
+    validations:
+      required: true
+  - type: textarea
+    id: ajuda
+    attributes:
+      label: Como isso ajudaria?
+      placeholder: "Ex.: hoje eu não sei quando trocar de caça."
+    validations:
+      required: true
+  - type: textarea
+    id: foto
+    attributes:
+      label: Foto ou desenho (opcional)
+      description: Arraste a imagem para cá. Esconda seu nick e seu saldo.
+  - type: checkboxes
+    id: regra
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: O pedido não automatiza o jogo (clicar, comprar, capturar ou jogar sozinho).
+          required: true

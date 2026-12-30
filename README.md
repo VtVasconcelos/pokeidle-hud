@@ -23,6 +23,12 @@ Para tirar, remova a extensão em `chrome://extensions`.
 
 Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir. A opção vem **desmarcada**. Para ligar ou desligar, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
 
+## Pedir algo ou ajudar
+
+- **Tem uma ideia ou achou um problema?** [Abra um pedido](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose).
+- **Quer mandar código?** PRs são bem-vindos. Leia antes as [regras](CONTRIBUINDO.md).
+- **Quer falar comigo?** No jogo, procure por **`_victor`**.
+
 ## Para quem quer mexer
 
 | Pasta | O que tem |
@@ -37,7 +43,7 @@ Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas
 
 Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede. Mudanças que automatizam o jogo não serão aceitas.
 
-Os números de caça e as datas são estimativas. Se o jogo mudar, parte do painel pode falhar: abra uma *issue* com uma foto, sem mostrar seu nick.
+Os números de caça e as datas são estimativas. Se o jogo mudar, parte do painel pode falhar: [avise aqui](https://github.com/VtVasconcelos/pokeidle-guia/issues/new/choose) com uma foto, sem mostrar seu nick.
 
 ## Aviso
 

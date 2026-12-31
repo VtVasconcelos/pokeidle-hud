@@ -103,6 +103,7 @@ AMB.__pkp = (() => {
     bolsa: '<image href="/img/itens/mochila.png" width="16" height="16"/>',
     pocao: '<image href="/img/itens/golden-potion.png" width="16" height="16"/>',
     cadeado: '<path d="M8 1a4 4 0 0 0-4 4v2H2.500v8h11V7H12V5a4 4 0 0 0-4-4m0 1.700A2.300 2.300 0 0 1 10.300 5v2H5.700V5A2.300 2.300 0 0 1 8 2.700"/>',
+    livro: '<path d="M1 2.500c2.600-.8 4.900-.5 6.300.7v10.600C5.800 12.700 3.500 12.500 1 13.200zM15 2.500c-2.600-.8-4.900-.5-6.300.7v10.600c1.500-1.100 3.800-1.300 6.300-.6z"/>',
     mapa: '<image href="/img/itens/melhor-hunt.png" width="16" height="16"/>',
     portal: '<path d="M8 .8C4.700.8 2.500 4 2.500 8s2.200 7.200 5.500 7.200 5.500-3.200 5.500-7.200S11.300.8 8 .8m0 2c1.900 0 3.500 2.200 3.500 5.200S9.900 13.200 8 13.200 4.500 11 4.500 8 6.100 2.800 8 2.800m0 2.400c-1 0-1.700 1.200-1.700 2.800S7 10.800 8 10.800 9.700 9.600 9.700 8 9 5.200 8 5.200"/>',
     toca: '<path d="M3.500 1.500v13L14 8z"/>',
@@ -130,22 +131,40 @@ AMB.__pkp = (() => {
     return lpV;
   };
   const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${P[n] || P.estrela}</svg>`;
+  const UIB = '/assets/site/assets/ui/';
+  // O jogo encolhe a própria página, e aí innerWidth vem maior que a janela. Quem decide o desenho é a medida do CSS.
+  const mqE = matchMedia('(max-width:1100px)'), estreita = () => mqE.matches;
   const SP = new Map();
   let folhas = null,
     avisa = 0;
-  const chN = s => String(s).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  // Falhou ao carregar o desenho: tenta de novo daqui a pouco, no máximo cinco vezes por nome.
+  // O refino vem grudado no nome ("Dragonite+1"): não faz parte da espécie.
+  const semRef = s => String(s).replace(/\s*\+\d+\s*$/, '');
+  const chN = s => semRef(s).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  // Falhou ao carregar o desenho: tenta de novo, cinco vezes seguidas e depois uma por minuto.
+  // O carregador do jogo guarda a imagem que falhou e nunca a pede de novo: cada nova tentativa usa uma cópia nova dele.
+  let folhaV = 0, folhaT = 0;
   const TENT = new Map(), denovo = (M, k, nome) => {
     const c = k + nome, n = (TENT.get(c) || 0) + 1;
     TENT.set(c, n);
-    if (n <= 5) setTimeout(() => {
+    if (n <= 30) setTimeout(() => {
+      if (Date.now() - folhaT > 2500) {
+        folhaT = Date.now();
+        folhaV++;
+        folhas = null;
+      }
       if (!M.get(nome)) M.delete(nome);
       ant.h = '';
       passo();
-    }, 3e3 * n);
+    }, n <= 5 ? 3e3 * n : 6e4);
+  };
+  // Janela estreita: o painel fica embaixo do menu e a janelinha abriria com os botões fora da tela. A página rola até o painel.
+  const trazP = () => {
+    if (!estreita() || !host) return;
+    const y = host.getBoundingClientRect();
+    if (y.top > 60 && y.top + 480 > innerHeight) scrollBy({ top: y.top - 58, behavior: modoP() ? 'auto' : 'smooth' });
   };
   const indice = () => folhas ??= (async () => {
-    const m = await import(location.origin+'/sprites.mjs'),
+    const m = await import(location.origin+'/sprites.mjs'+(folhaV?'?tentativa='+folhaV:'')),
       i = await m.carregarIndice(),
       n = new Map();
     for (const [id, e] of Object.entries(i)) {
@@ -161,7 +180,7 @@ AMB.__pkp = (() => {
     throw e;
   });
   const folha = (n, nome) => {
-    for (let p = chN(nome).replace(/^(mega_.*)_y$/, (a, b) => n.has(a) ? a : b); p; p = p.includes('_') ? p.slice(p.indexOf('_') + 1) : '') {
+    for (let p = ({ nidoranfe: 'nidoran_female', nidoranma: 'nidoran_male' }[chN(nome)] || chN(nome)).replace(/^(mega_.*)_y$/, (a, b) => n.has(a) ? a : b); p; p = p.includes('_') ? p.slice(p.indexOf('_') + 1) : '') {
       const c = n.get(p);
       if (c) return (c.find(a => a[0] < 10000 && /^[A-Z]/.test(a[1])) || c.find(a => a[0] >= 6e4 && a[0] < 9e4) || c[0])[0];
     }
@@ -213,6 +232,7 @@ AMB.__pkp = (() => {
       avisa = setTimeout(() => {
         passo();
         lista(1);
+        listaB(1);
         pinta();
       }, 80);
     } catch {
@@ -317,6 +337,7 @@ AMB.__pkp = (() => {
       avisa = setTimeout(() => {
         passo();
         lista(1);
+        listaB(1);
         pinta();
       }, 80);
     } catch {
@@ -771,6 +792,12 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 @container pkp (min-width:1041px) and (max-width:1540px){#pkp .ag{grid-template-columns:72px minmax(0,1fr) minmax(0,1.5fr)}#pkp .ag-p>*{zoom:.7}#pkp .ag .lc .nm small{display:none}}
 @container outc (max-width:440px){#pkp .ol>div{grid-template-columns:26px minmax(0,1fr) auto;column-gap:8px}#pkp .ol .no{grid-row:1/3}#pkp .ol>div>span:nth-child(2){grid-area:1/2}#pkp .ol>div>span:nth-child(3){grid-area:2/2;font-size:11.5px}#pkp .ol>div>span:nth-child(3){text-align:left}#pkp .ol>div>span:nth-child(4){grid-area:1/3}#pkp .ol>div>span.ot-t{font-size:11.5px;grid-area:2/3}}
 #pkp .mf{display:flex;align-items:center;gap:6px;margin-left:auto}#pkp .mf :is(input,select,button){font:600 12px Barlow,"Segoe UI",sans-serif;height:23px;border-radius:6px;border:1px solid var(--p-linha);background:var(--p-tri);color:var(--p-txt);padding:0 8px;margin:0;outline:0}#pkp .mf select option{background:var(--p-card);color:var(--p-txt)}#pkp .mf input{width:128px;padding-left:24px}#pkp .mf input::placeholder{color:var(--p-dim)}#pkp .mf label{position:relative;display:block}#pkp .mf label .ic{position:absolute;left:7px;top:5px;color:var(--p-dim)}#pkp .mf button{cursor:pointer;color:var(--p-dim)}#pkp .mf button[aria-pressed=true]{background:var(--p-xp);border-color:transparent;color:var(--p-sx,#08131f)}#pkp .mapas :is(input,select,button):focus-visible{box-shadow:0 0 0 2px var(--p-xp)}
+#pkp .bst{flex:1;min-height:0;--cor:var(--p-xp)}#pkp .bst h4{flex-wrap:wrap;gap:6px 8px}#pkp .bst .bq{font-weight:600;font-size:12px}#pkp .bst .mf{flex-wrap:wrap;justify-content:flex-end}#pkp .bst .mf :is(input,select,button){height:26px}#pkp .bst .mf label .ic{top:7px}#pkp .bst .mf :is(input,select,button):focus-visible{box-shadow:0 0 0 2px var(--p-xp)}
+#pkp .bs{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:7px;padding:6px 10px;border-radius:8px;background:var(--p-alto);font-size:13px;line-height:20px}#pkp .bs>span{display:inline-flex;align-items:center;gap:5px}#pkp .bs b{font-variant-numeric:tabular-nums}#pkp .bs .bu{margin-left:auto}#pkp .bs .bv{flex:1 1 260px;align-items:flex-start}#pkp .bs .bv .ic{margin-top:4px;color:var(--p-av)}#pkp .bs .ic{flex:none}
+@container pkp (max-width:780px){#pkp .bst h4{gap:6px}#pkp .bst .mf{margin-left:0;flex:1 1 100%;flex-wrap:nowrap}#pkp .bst .mf label{flex:1 1 90px;min-width:0}#pkp .bst .mf input{width:100%}#pkp .bst .mf select{flex:1 1 110px;width:0;min-width:0;text-overflow:ellipsis}#pkp .bst .mf button{flex:none}#pkp .bs{gap:0 12px;font-size:12.5px;padding:4px 10px}#pkp .bs .bu{margin-left:0}}
+#pkp .bl{flex:1;min-height:0;position:relative;margin-top:8px;border-radius:8px}#pkp .bh{position:relative}#pkp .bk{position:absolute;box-sizing:border-box;padding:8px 10px;border-radius:9px;background:var(--p-alto);box-shadow:inset 3px 0 0 var(--tp);overflow:hidden}#pkp .bk:hover{background:var(--p-linha)}#pkp .bk.aq{box-shadow:inset 3px 0 0 var(--tp),inset 0 0 0 2px var(--p-ok)}
+#pkp .bt1{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;height:60px}#pkp .bt1>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}#pkp .bt1 .e{max-width:100%}#pkp .bt1 b{font-size:14px;line-height:18px}#pkp .bt1 .d{font-size:12.5px;line-height:16px}#pkp .bt1 .d .ic{display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px}#pkp .bk.fe .pk{filter:grayscale(1) opacity(.55)}#pkp .bk.fe b.e{color:var(--p-dim)}
+#pkp .bp{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:18px;margin-top:2px;white-space:nowrap}#pkp .bc{display:inline-flex;align-items:center;gap:4px;font-weight:600}#pkp .bc .ic{width:12px;height:12px}#pkp .bb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;height:16px}#pkp .bb small{margin:0;font-size:11.5px;color:var(--p-dim)}#pkp .bm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px;white-space:nowrap}#pkp .bm>span{display:grid;line-height:15px}#pkp .bm small{margin:0;font-size:11px;color:var(--p-dim)}#pkp .bm b{font-size:12.5px;font-weight:600}#pkp .bm .ok b{color:var(--p-ok)}
 #pkp .mt,#pkp .mr{display:grid;grid-template-columns:28px minmax(90px,1.25fr) 40px 62px 62px minmax(210px,1.7fr) 76px;gap:10px;align-items:center;padding:0 8px 0 4px}#pkp .mt{margin-top:7px;padding-right:16px;font-size:11.5px;color:var(--p-dim);height:18px}#pkp .mt button{all:unset;cursor:pointer;display:flex;align-items:center;gap:3px;border-radius:4px}#pkp .mt button:hover,#pkp .mt button[aria-pressed=true]{color:var(--p-txt);font-weight:700}#pkp .mt button .ic{width:10px;height:10px;visibility:hidden}#pkp .mt button[aria-pressed=true] .ic{visibility:visible;color:var(--p-xp)}#pkp .mt .up .ic{transform:rotate(180deg)}#pkp .mt :is(button,span):nth-child(7){justify-self:end}
 #pkp .ml{flex:1;min-height:0;position:relative;margin-top:2px;border-radius:6px}#pkp .mr{position:absolute;left:0;right:0;height:30px;border-radius:6px}#pkp .mr:nth-child(even){background:color-mix(in srgb,var(--p-alto) 38%,transparent)}#pkp .mr.aq{background:var(--p-alto)}#pkp .mr .nm{display:flex;gap:6px;align-items:center;min-width:0;font-weight:600}#pkp .mr .xp{display:grid;grid-template-columns:minmax(0,1fr) 58px 104px;gap:8px;align-items:center}#pkp .mr .n{font-size:13.5px;text-align:right}#pkp .mr .n small{font-size:11px;font-weight:500}#pkp .mr.fe{color:var(--p-dim)}#pkp .mr.fe .pk{filter:grayscale(1) opacity(.55)}#pkp .mr.fe .tps{opacity:.6}#pkp .mr .fc{grid-column:6/8;display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:12px}
 #pkp .nav{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}#pkp .nav .tri button{height:22px;padding:0 9px}#pkp .nav>div{display:flex;gap:2px;flex-wrap:wrap;padding:3px;border-radius:10px;background:var(--p-card)}#pkp .nav button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;height:26px;padding:0 13px;border-radius:7px;cursor:pointer;font-weight:600;font-size:13px;color:var(--p-dim)}#pkp .nav button:hover{color:var(--p-txt)}#pkp .nav>div{isolation:isolate}#pkp .nav button[aria-selected=true]{color:var(--p-txt)}#pkp .nav button[aria-selected=true] .ic{color:var(--p-roxo)}
@@ -844,7 +871,7 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 #pkp :is(.aj,.rcp-lg,.rcp-ib,.rcp-pr):focus-visible{box-shadow:0 0 0 2px var(--p-xp);outline:0}#pkp .ld.so .n{margin:0 0 2px}#pkp .ld-av{margin:0;text-align:center;font-size:13px;line-height:1.4;color:var(--p-dim)}#pkp .ld>div:only-child{gap:12px;justify-content:center}#pkp .g3 .ld>div:only-child{align-self:center}#pkp .ld>div:only-child .anel{zoom:1.3}#pkp .ld>div:only-child .n{font-size:21px}
 /* na aba Cofre o painel é uma faixa baixa: com janela aberta ele cresce por cima dos itens */
 #pkp.rcp-on{overflow:hidden;min-height:calc(100% - 50px)}#pkp.aperta.rcp-on .rcp-v{background:var(--p-fundo)}#pkp .rcp-v{position:absolute;inset:0;z-index:7;display:flex;padding:12px;background:color-mix(in srgb,var(--p-fundo) 78%,transparent)}#pkp .rcp-v[hidden]{display:none}#pkp .rcp{margin:auto;width:min(1040px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:12px;background:var(--p-fundo);box-shadow:0 0 0 1px var(--p-linha),0 18px 50px #000a;outline:0;overflow:hidden}
-#pkp .oi{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:7px;min-height:0}#pkp .oi>div{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:2px;padding:6px 4px;border-radius:8px;background:var(--p-alto);text-align:center;min-width:0}#pkp .oi>.on{box-shadow:inset 0 0 0 2px var(--p-ok)}#pkp .oi .e{max-width:100%;font-size:13px}#pkp .oi-f{position:relative;display:grid;place-items:center;width:40px;height:36px}#pkp .oi-f img{max-width:36px;max-height:36px;image-rendering:pixelated}#pkp .oi-f i{position:absolute;right:-8px;top:-3px;min-width:18px;padding:0 4px;border-radius:9px;background:var(--p-ok);color:var(--p-sx,#0b2416);font:700 12px/18px inherit;font-style:normal;text-align:center}#pkp .oi-c{font-size:12px;line-height:1.2;color:var(--p-dim)}#pkp .oi-c b{font-size:15px;color:var(--p-txt)}#pkp .oi-v{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 4px}#pkp .oi-v img{width:14px;height:14px}#pkp .oi-v small{margin:0;color:var(--p-dim)}#pkp .oi-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;align-items:center;margin-top:8px}#pkp .oi-p>div{min-width:0}#pkp .oi-p .so-o{width:100%;margin:0}#pkp .oi-p .xo-f{margin:0}#pkp .oi-x{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:12.5px;color:var(--p-dim)}#pkp .oi-x>span:last-child{min-width:0}#pkp .oa-t{align-self:flex-start;height:26px;padding:0 12px;margin:0}#pkp .xo-f{flex:none;display:flex;align-items:center;gap:8px;margin-top:6px;padding:5px 9px;border-radius:7px;background:var(--p-tri);font-size:13px;white-space:nowrap}#pkp .xo-f img{width:15px;height:15px}#pkp .xo-f span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#pkp .xo-f .bt{height:24px;padding:0 10px;font-size:12.5px;margin:0;flex:none}
+#pkp .oi{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:7px;min-height:0}#pkp .oi>div{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:2px;padding:6px 4px;border-radius:8px;background:var(--p-alto);text-align:center;min-width:0}#pkp .oi>.on{box-shadow:inset 0 0 0 2px var(--p-ok)}#pkp .oi .e{max-width:100%;font-size:13px;white-space:normal;line-height:1.15}#pkp .oi-f{position:relative;display:grid;place-items:center;width:40px;height:36px}#pkp .oi-f img{max-width:36px;max-height:36px;image-rendering:pixelated}#pkp .oi-f i{position:absolute;right:-8px;top:-3px;min-width:18px;padding:0 4px;border-radius:9px;background:var(--p-ok);color:var(--p-sx,#0b2416);font:700 12px/18px inherit;font-style:normal;text-align:center}#pkp .oi-c{font-size:12px;line-height:1.2;color:var(--p-dim)}#pkp .oi-c b{font-size:15px;color:var(--p-txt)}#pkp .oi-v{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 4px}#pkp .oi-v img{width:14px;height:14px}#pkp .oi-v small{margin:0;color:var(--p-dim)}#pkp .oi-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;align-items:center;margin-top:8px}#pkp .oi-p>div{min-width:0}#pkp .oi-p .so-o{width:100%;margin:0}#pkp .oi-p .xo-f{margin:0}#pkp .oi-x{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:12.5px;color:var(--p-dim)}#pkp .oi-x>span:last-child{min-width:0}#pkp .oa-t{align-self:flex-start;height:26px;padding:0 12px;margin:0}#pkp .xo-f{flex:none;display:flex;align-items:center;gap:8px;margin-top:6px;padding:5px 9px;border-radius:7px;background:var(--p-tri);font-size:13px;white-space:nowrap}#pkp .xo-f img{width:15px;height:15px}#pkp .xo-f span{flex:1;min-width:0;white-space:normal;line-height:1.15}#pkp .xo-f .bt{height:24px;padding:0 10px;font-size:12.5px;margin:0;flex:none}
 #pkp .rcp.qzj.xoj{width:min(860px,100%)}#pkp .xo{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding:2px 18px 16px;display:grid;gap:12px;align-content:start}#pkp .xo p{margin:0}#pkp .xo-d{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px}#pkp .xo-d small{margin:0;font-size:13px;color:var(--p-dim)}#pkp .xo-d button{all:unset;box-sizing:border-box;cursor:pointer;height:28px;line-height:28px;padding:0 12px;border-radius:7px;font-size:13.5px;font-weight:600;background:var(--p-card);box-shadow:inset 0 0 0 1px var(--p-linha)}#pkp .xo-d button:hover{background:var(--p-alto)}#pkp .xo-d button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--p-ok)}#pkp .xo-d button:focus-visible{outline:2px solid var(--p-xp);outline-offset:1px}
 #pkp .xo-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#pkp .xo-2 section{display:flex;align-items:center;gap:13px;min-width:0;padding:12px 14px;border-radius:10px;background:var(--p-card);border-top:3px solid var(--c)}#pkp .xo-2 section>div{min-width:0;flex:1;display:grid;gap:3px}#pkp .xo h5{margin:0;font-size:14.5px;font-weight:600;color:var(--p-txt)}#pkp .xo-2 p{font-size:13.5px;color:var(--p-dim)}#pkp .xo-2 p b{color:var(--p-txt)}#pkp .xo-2 .xo-n{display:flex;align-items:center;gap:6px;font-size:25px;font-weight:700;line-height:1.15;color:var(--c);white-space:nowrap;font-variant-numeric:tabular-nums}#pkp .xo-n small{margin:0;font-size:13px;font-weight:500;color:var(--p-dim)}#pkp .xo-n img{width:20px;height:20px}
 #pkp .xo .xo-v{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:9px;background:var(--p-alto);font-size:14px;line-height:1.35}#pkp .xo-v .ic{width:19px;height:19px;flex:none;color:var(--p-ok)}#pkp .xo-v.esp .ic{color:var(--p-av)}#pkp .xo-t{display:grid;gap:4px;font-size:14px}#pkp .xo-t>div{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:10px;align-items:center;min-height:42px;box-sizing:border-box;padding:4px 14px;border-radius:8px;background:var(--p-card);font-variant-numeric:tabular-nums}#pkp .xo-t>div:first-child{min-height:0;padding:0 14px;background:none;font-size:12.5px;color:var(--p-dim)}#pkp .xo-t .at{box-shadow:inset 0 0 0 2px var(--p-ok)}#pkp .xo-t span:nth-child(n+2){text-align:right}#pkp .xo-t small{display:block;margin:0;font-size:12.5px;color:var(--p-dim)}#pkp .xo-t img{width:14px;height:14px;margin-right:4px;vertical-align:-2px}#pkp .xo .xo-s{font-size:12.5px;color:var(--p-dim)}
@@ -861,7 +888,7 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 /* ---------- cena ligada: o cabeçalho do Modo Economia por cima do campo. Só estilo nos botões do jogo; nenhum desfoque nem animação sobre o desenho. ---------- */
 ${K} .eco-sair{width:108px;padding:0;text-align:center}${K}:not(.modo-imersivo) .palco{border-radius:8px}
 #pkp-faixa{position:absolute;z-index:1;left:0;right:0;top:0;height:42px;background:color-mix(in srgb,var(--p-fundo) 93%,transparent);box-shadow:0 1px 0 var(--p-fio);pointer-events:none;font:500 13px Barlow,"Segoe UI",system-ui,sans-serif;color:var(--p-txt)}#pkp-faixa *{box-sizing:border-box}.hud-hunt.hidden~#pkp-faixa{display:none}
-#pkp-faixa>div{position:absolute;top:0;height:42px;display:flex;align-items:center;gap:20px;white-space:nowrap}#pkp-faixa .sc{display:none}#pkp-faixa.b{height:70px}#pkp-faixa.b>div{top:38px;height:28px;left:12px!important}#pkp-faixa>.tms{left:auto;right:calc(100% - var(--pkp-nm,60%));gap:2px;pointer-events:auto}#pkp-faixa.b>.tms{left:auto!important;right:10px}#pkp-faixa .tms button{all:unset;box-sizing:border-box;width:26px;height:24px;display:grid;place-items:center;border-radius:7px;cursor:pointer;color:var(--p-dim)}#pkp-faixa .tms button:hover{color:var(--p-txt)}#pkp-faixa .tms button[aria-pressed=true]{background:var(--p-sel);color:var(--p-selt)}#pkp-faixa .tms button:focus-visible{box-shadow:0 0 0 2px var(--p-xp)}#pkp-faixa .tms .ic{color:inherit}#pkp-faixa span{display:flex;align-items:center;gap:6px}#pkp-faixa b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}#pkp-faixa i{font-style:normal;color:var(--p-dim)}#pkp-faixa .ic{width:14px;height:14px;flex:none;color:var(--cor,var(--p-dim))}#pkp-faixa img{width:20px;height:20px;object-fit:contain;image-rendering:pixelated}#pkp-faixa .ruim b{color:var(--p-ruim)}#pkp-faixa .av b{color:var(--p-av)}
+#pkp-faixa>div{position:absolute;top:0;height:42px;display:flex;align-items:center;gap:20px;white-space:nowrap}#pkp-faixa .sc{display:none}#pkp-faixa.b{height:70px}#pkp-faixa.b>div{top:38px;height:28px;left:12px!important}#pkp-faixa>.tms{left:auto;right:calc(100% - var(--pkp-nm,60%));gap:2px;pointer-events:auto}#pkp-faixa.b>.tms{left:auto!important;right:10px}html.mobile #pkp-faixa.b>div:not(.tms){left:58px!important}@media (max-width:1100px){html[data-pkp-on].modo-economia:not(.mobile,.modo-imersivo) .palco-moldura{height:max(calc(94*var(--vh,1vh)),520px)}#pkp#pkp .rcp{margin:0 auto auto}html[data-pkp-on]:not(.mobile) .rodape-fan.rodape-fan{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;padding:4px 80px 5px;background:var(--p-fundo);color:var(--p-dim);opacity:1;text-align:center}}#pkp-faixa .tms button{all:unset;box-sizing:border-box;width:26px;height:24px;display:grid;place-items:center;border-radius:7px;cursor:pointer;color:var(--p-dim)}#pkp-faixa .tms button:hover{color:var(--p-txt)}#pkp-faixa .tms button[aria-pressed=true]{background:var(--p-sel);color:var(--p-selt)}#pkp-faixa .tms button:focus-visible{box-shadow:0 0 0 2px var(--p-xp)}#pkp-faixa .tms .ic{color:inherit}#pkp-faixa span{display:flex;align-items:center;gap:6px}#pkp-faixa b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}#pkp-faixa i{font-style:normal;color:var(--p-dim)}#pkp-faixa .ic{width:14px;height:14px;flex:none;color:var(--cor,var(--p-dim))}#pkp-faixa img{width:20px;height:20px;object-fit:contain;image-rendering:pixelated}#pkp-faixa .ruim b{color:var(--p-ruim)}#pkp-faixa .av b{color:var(--p-av)}
 html[data-pkp-on]{--fx:50px}html[data-pkp-fx~=b]{--fx:78px}${K} #palco .fst-varal{top:calc(var(--fx) - 8px)}
 ${K} #palco .hud-hunt{top:0;left:0;height:42px;z-index:2;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;max-width:var(--pkp-nm,60%);background:none;box-shadow:none;border-radius:8px;font-size:18px;font-weight:700;color:var(--p-txt);white-space:nowrap;overflow:hidden}${K} #palco .hud-hunt.hud-clicavel:not(.hud-torre,.hud-safari)::before{content:"Caçando";flex:none;font-size:13px;font-weight:600;color:var(--p-dim);line-height:28px;padding-right:36px;background:var(--pkp-caca,none) right center/28px 28px no-repeat;image-rendering:pixelated}${K} #palco .hud-hunt.hud-clicavel:hover{color:var(--p-xp);filter:none}
 ${K} #palco :is(.hunt-saida,.arena-saida){top:7px;right:6px;gap:6px;align-items:center;max-width:none}${K} #palco .hunt-saida-acoes{order:0;flex-direction:row;gap:6px;margin-right:16px}${K} #palco .escape-rope{order:1}${K} #palco :is(.hunt-imersivo,.boss-sair){order:2}${K} #palco .hunt-popup{order:3}${K} #palco .hunt-eco{order:9}
@@ -1893,7 +1920,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       day: '2-digit',
       month: '2-digit'
     }),
-    xoFx = z => z ? `<div class="xo-f"><img src="/img/moeda-gema.png" alt=""><span ${dc(`${z.aqui ? 'Ficando' : 'Indo agora para'} a Outland ${z.at[0]}, em média, por dia\n${xoF(z.ja.g, z.dias)} gemas, ou ${xoRS(z.ja.g, z.dias)}\nItem raro é sorte: há dia com quase nada e dia com muito.`)}>${z.aqui ? 'Aqui' : 'Indo agora'}: <b>${xoF(z.ja.g, z.dias)} gemas</b> por dia</span><button type="button" class="bt" data-p="xoAb" ${dc('Compara ficar no XP com ir para a Outland\nMostra o nível e as gemas de cada escolha. Nada muda no jogo.', 'button').replace(' role="button"', '').replace('tabindex="0" ', '')}>Comparar com o XP</button></div>` : '';
+    xoFx = z => z ? `<div class="xo-f"><img src="/img/moeda-gema.png" alt=""><span ${dc(`${z.aqui ? 'Ficando' : 'Indo agora para'} a Outland ${z.at[0]}, em média, por dia\n${xoF(z.ja.g, z.dias)} gemas, ou ${xoRS(z.ja.g, z.dias)}\nItem raro é sorte: há dia com quase nada e dia com muito.`)}>${z.aqui ? 'Aqui' : 'Indo agora'}: <b>${xoF(z.ja.g, z.dias)} gemas</b>/dia</span><button type="button" class="bt" data-p="xoAb" ${dc('Compara ficar no XP com ir para a Outland\nMostra o nível e as gemas de cada escolha. Nada muda no jogo.', 'button').replace(' role="button"', '').replace('tabindex="0" ', '')} aria-label="Comparar com o XP">Comparar</button></div>` : '';
   const xoH = () => {
     const p = js(() => lerP()) || {},
       z = xoC(D, p),
@@ -2596,7 +2623,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       const I = (m[2] ? m[2].split(' · ') : []).map(a => /^(.+) ([\d.]+)$/.exec(a)).filter(Boolean).map(a => ({
         n: a[1],
         q: N(a[2]),
-        i: img,
+        i: { ultra: UIB + 'ball-ultra.png', great: UIB + 'ball-great.png', beast: '/img/ball-beast.png' }[(/^(\w+) ball$/i.exec(a[1])?.[1] || '').toLowerCase()] || img, // cada bola com a foto dela
         z: !N(a[2])
       }));
       L.push(...I);
@@ -3217,6 +3244,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     }
     host.append(v);
     host.classList.add('rcp-on');
+    trazP();
     host.scrollTop = 0;
     pinJ();
     surge(v, e, (tipo === 'metas' ? q('[data-mt]', barra) : tipo === 'autos' ? q('[data-au]', barra) : tipo === 'fora' ? q('[data-fo]', barra) : tipo === 'ficha' || tipo === 'outl' || tipo === 'xo' || tipo === 'diario' || tipo === 'quests' ? null : q('.meta', host))?.getBoundingClientRect());
@@ -3250,6 +3278,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       if (JN.v.parentNode !== host) {
         host.append(JN.v);
         host.classList.add('rcp-on');
+    trazP();
       }
       if (JN.tipo !== 'perg' || eJ) pinJ();
       return;
@@ -4073,6 +4102,8 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       cn = (p.caca || '').split(' · ')[0];
     nivelAg = p.tn || nivelAg;
     cacaAg = cn;
+    // vitórias por hora medidas na sessão; com dois algarismos, para o Bestiário não mudar a cada segundo
+    abAg = p.c?.ms > 6e5 ? +(p.c.abates * 36e5 / p.c.ms).toPrecision(2) : 0;
     contaA = p.conta || contaA;
     ouEst = ouConta(p);
     gasA = gasG(p);
@@ -4625,17 +4656,22 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
         v: xh,
         eu: 1
       } : null,
-      vE = gO && eu ? (mc.L.find(h => h[0] === cn && h[2] === +String(cv).replace(/\./g, '') && mc.reg[h[1]] !== 'outland')?.[4] || 0) * 1e3 : 0,
+      // A caça de agora usa a mesma estimativa das outras: com o XP medido, a comparação e a aba Caça davam números diferentes.
+      hE = eu && mc?.pk === p.pk ? mc.L.find(h => h[0] === cn && h[2] === +String(cv).replace(/\./g, '') && mc.reg[h[1]] !== 'outland') : null,
+      vE = hE ? gO ? (hE[4] || 0) * 1e3 : (hE[3] || 0) * 1e4 : 0,
       C = [...(eu ? [gO ? {
         ...eu,
         v: vE || (lk ? lk.ab / lk.h : 0)
-      } : eu] : []), ...C0.filter(c => c.n !== cn)].slice(0, 4),
+      } : {
+        ...eu,
+        v: vE || xh
+      }] : []), ...C0.filter(c => c.n !== cn)].slice(0, 4),
       mx = Math.max(1, ...C.map(c => c.v));
-    const dq = c => `${c.n}, Nv ${c.nv}\n${g(c.v)} de ${gO ? 'ouro' : 'XP'} por hora, ${c.eu && !vE ? gO || !r?.xpTreinador ? 'média da sessão' : 'medido agora' : 'estimado'}${gO ? '\nOuro dos selvagens, antes de pagar bolas e poções. O que sobra está em Lucro da caça.' : ''}${gO ? '' : SBt(c.v)}${tps(c.n).length ? '\n' + tps(c.n).map(t => NT[t] || t).join(' e ') : ''}`;
+    const dq = c => `${c.n}, Nv ${c.nv}\n${g(c.v)} de ${gO ? 'ouro' : 'XP'} por hora, ${c.eu && !vE ? gO || !r?.xpTreinador ? 'média da sessão' : 'medido agora' : 'estimado'}${c.eu && vE && !gO && xh ? `\nVocê está fazendo ${g(xh)} agora, medido na sessão` : ''}${gO ? '\nOuro dos selvagens, antes de pagar bolas e poções. O que sobra está em Lucro da caça.' : ''}${gO ? '' : SBt(c.v)}${tps(c.n).length ? '\n' + tps(c.n).map(t => NT[t] || t).join(' e ') : ''}`;
     let cac = null;
     const nF = p.pn && p.pn < p.tn * .7 && p.tn - p.pn >= 10 ? `<span class="est" style="color:var(--p-av)">${x(p.pk)} fraco: Nv ${pt(p.pn)}</span>` : '';
     cd('caças', () => {
-      if (C.length) cac = card('cacas', 5.5, 'alvo', 'Melhores caças', nF || (C.some(c => !c.eu) ? EST : ''), `<div class="pod">${C.map(c => `<div class="${c.eu ? 'aq' : ''}" style="--tp:${corT(tps(c.n))}" ${fic(c.n)} ${dc(dq(c))}><div class="tp">${selos(tps(c.n)) || '<span></span>'}${c.eu ? '<small class="cna">Agora</small>' : ''}</div>${pk(c.n, host.clientWidth > 780 && (matchMedia('(max-height:800px)').matches && host.clientWidth <= 1100 || matchMedia('(max-height:750px)').matches && host.clientWidth <= 1300) ? 56 : lim(Math.min(medir('.pod', 400, 150)[1] - 82, (medir('.pod', 400, 150)[0] - 21) / 4 - 16), 44, 132))}<div class="nm"><span class="e">${x(c.n)}</span><span class="d" style="font-weight:500">${x(c.nv)}</span></div><span class="n">${c.v ? nu(c.v) : '–'}<small>${uH}</small></span>${gO ? '' : SB(c.v)}${barra5(c.v, mx)}</div>`).join('')}</div>`, 'lg');
+      if (C.length) cac = card('cacas', 5.5, 'alvo', 'Melhores caças', nF || (vE || C.some(c => !c.eu) ? EST : ''), `<div class="pod">${C.map(c => `<div class="${c.eu ? 'aq' : ''}" style="--tp:${corT(tps(c.n))}" ${fic(c.n)} ${dc(dq(c))}><div class="tp">${selos(tps(c.n)) || '<span></span>'}${c.eu ? '<small class="cna">Agora</small>' : ''}</div>${pk(c.n, host.clientWidth > 780 && (matchMedia('(max-height:800px)').matches && host.clientWidth <= 1100 || matchMedia('(max-height:750px)').matches && host.clientWidth <= 1300) ? 56 : lim(Math.min(medir('.pod', 400, 150)[1] - 82, (medir('.pod', 400, 150)[0] - 21) / 4 - 16), 44, 132))}<div class="nm"><span class="e">${x(c.n)}</span><span class="d" style="font-weight:500">${x(c.nv)}</span></div><span class="n">${c.v ? nu(c.v) : '–'}<small>${uH}</small></span>${gO ? '' : SB(c.v)}${barra5(c.v, mx)}</div>`).join('')}</div>`, 'lg');
     });
     let outC = null;
     cd('Outlands', () => {
@@ -5150,6 +5186,173 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     clearTimeout(paradoT);
     paradoT = setTimeout(() => lista(1), 180);
   };
+  // Bestiário: abates e capturas de cada espécie só existem na janela Pokédex do jogo. Quando a pessoa abre essa janela, o painel anota o que está escrito nela.
+  const BMR = [[25e3, '0,05%'], [5e4, '0,15%'], [1e5, '0,5%']],
+    BF = {
+      r: '',
+      t: '',
+      f: false,
+      o: 'nv',
+      ...le('pkp-bst-f', {})
+    };
+  let bsBusca = '',
+    bsL = [],
+    bsK = '',
+    bsV = null,
+    bsC = '',
+    bsG = '',
+    bsX = 1,
+    abAg = 0,
+    bsT = 0;
+  const bsCh = () => 'pkp-bst:' + contaA.toLowerCase(),
+    bsD = () => {
+      if (bsC !== contaA) {
+        bsC = contaA;
+        bsV = contaA ? le(bsCh(), null) : null;
+        bsG = bsK = '';
+      }
+      return bsV;
+    },
+    bsN = h => bsD()?.e?.[h[7]] || null,
+    bsVale = h => CA.reg[h[1]] !== 'outland' && !FOL.has(h[7] > 1025 ? h[7] % 1000 : +h[7]),
+    bsFalta = h => {
+      const n = bsN(h),
+        d = n && bsVale(h) && BMR.find(a => n[0] < a[0]);
+      return d ? d[0] - n[0] : 1e12;
+    },
+    // vitórias por hora: na caça de agora, a medida; nas outras, a mesma estimativa da aba Caças
+    bsAb = h => h[2] > nivelAg || !h[3] ? 0 : h[0] === cacaAg && abAg || h[3] * 1e4 / (xpA(h[2]) * bsX),
+    bsTempo = h => {
+      const a = bsAb(h);
+      return a ? bsFalta(h) / a : 1e12;
+    },
+    bsH = t => {
+      const u = (n, um, m) => `${n} ${n === 1 ? um : m}`,
+        d = t / 24;
+      return t < 1 ? 'menos de 1 h' : t < 23.5 ? Math.round(t) + ' h' : d < 9.95 ? `${String(Math.round(d * 10) / 10).replace('.', ',')} ${d < 1.95 ? 'dia' : 'dias'}` : d < 45 ? Math.round(d) + ' dias' : d < 350 ? u(Math.round(d / 30.4), 'mês', 'meses') : d < 3650 ? `${String(Math.round(d / 36.5) / 10).replace('.', ',')} ${d < 712 ? 'ano' : 'anos'}` : 'mais de 10 anos';
+    };
+  const leDex = () => {
+    if (!contaA || contaA !== quem() || !CA?.L) return;
+    const g = q('#grade-dex'),
+      l = q('#bst-lista'),
+      R = [],
+      N = s => +String(s || '').replace(/\D/g, '') || 0;
+    if (vis(g)) {
+      const k = 'd' + g.childElementCount + (g.firstElementChild?.title || '') + (g.lastElementChild?.title || '');
+      if (g._pkpL === g.firstElementChild && bsG === k) return;
+      const NM = new Map(CA.L.map(h => [h[0].toLowerCase(), h[7]])),
+        NO = new Set(CA.L.filter(h => CA.reg[h[1]] !== 'outland').map(h => +h[7]));
+      for (const c of g.querySelectorAll('.dex-card')) {
+        const m = /^([\d.]+) derrotas? · ([\d.]+) capturas?$/.exec(c.title),
+          zero = c.classList.contains('desconhecido'),
+          nu0 = /^#0*(\d+)/.exec(T(q('.dx-n', c))),
+          id = nu0 && NO.has(+nu0[1]) ? +nu0[1] : NM.get(T(q('.dx-nome', c)).toLowerCase()) || 0;
+        if (id && (m || zero)) R.push([id, m ? N(m[1]) : 0, m ? N(m[2]) : 0]);
+      }
+      g._pkpL = g.firstElementChild;
+      bsG = k;
+    } else if (vis(l)) {
+      const L = [...l.querySelectorAll('.bst-esp[data-poke]')],
+        k = 'b' + L.length + L.slice(0, 3).map(e => T(q('.bst-n', e))).join();
+      if (bsG === k) return;
+      bsG = k;
+      for (const e of L) if (/\d/.test(T(q('.bst-n', e)))) R.push([+e.dataset.poke, N(T(q('.bst-n', e)))]);
+    } else {
+      bsG = '';
+      return;
+    }
+    if (!R.length) return;
+    const o = bsD() || {
+      e: {}
+    };
+    for (const [id, k, c] of R) o.e[id] = [k, c ?? o.e[id]?.[1] ?? -1];
+    o.em = Date.now();
+    bsV = o;
+    guarda(bsCh(), o);
+    bsK = '';
+  };
+  // os três marcos do bônus e quanto tempo de caça falta para cada um
+  const bsM = (h, n) => {
+    const a = bsAb(h),
+      med = h[0] === cacaAg && abAg;
+    return `<div class="bm" ${dc(`Tempo até cada bônus\n${a ? `${med ? 'Pelo seu ritmo nesta sessão' : `Estimado para o seu ${CA.pk}`}: perto de ${pt(+a.toPrecision(2))} derrotados por hora\n${BMR.map(m => `${g(m[0])} (+${m[1]}): ${n[0] >= m[0] ? 'já conseguiu' : bsH((m[0] - n[0]) / a)}`).join('\n')}\nConta só o tempo caçando este pokémon` : h[2] > nivelAg ? `O tempo aparece quando você chegar ao nível ${pt(h[2])}` : `Seu ${CA.pk} ainda não vence este pokémon`}`)}>${BMR.map(m => `<span class="${n[0] >= m[0] ? 'ok' : ''}"><small>${g(m[0])}</small><b>${n[0] >= m[0] ? 'feito' : a ? bsH((m[0] - n[0]) / a).replace('menos de ', '<').replace('mais de ', '+') : '–'}</b></span>`).join('')}</div>`;
+  };
+  const bestiario = ({
+    p,
+    topo
+  }) => {
+    if (!CA || CA.conta !== p.conta) return topo + `<div class="vz" data-k="esp" style="justify-content:center">${ic('livro')}<span>${AV.erroCaca() || 'Preparando o Bestiário'}</span></div>`;
+    const op = (v, t, s) => `<option value="${v}"${s ? ' selected' : ''}>${x(t)}</option>`;
+    return topo + `<section class="c bst" data-k="bst" data-fixo><h4>${ic('livro')}Bestiário<b class="bq"></b><span class="mf"><label>${ic('lupa')}<input type="text" placeholder="Buscar" aria-label="Buscar pokémon" autocomplete="off" spellcheck="false"></label><select data-b="t" aria-label="Tipo">${op('', 'Todos os tipos')}${CA.tp.map(a => [a, NT[a] || a]).sort((a, b) => a[1].localeCompare(b[1])).map(a => op(...a)).join('')}</select><select data-b="r" aria-label="Região">${op('', 'Todas as regiões')}${CA.reg.map((a, i) => op(i, RG[a] || a)).join('')}</select><select data-b="o" aria-label="Ordem"></select><button type="button" data-bf>Só os que consigo caçar</button></span></h4><div class="bs"></div><div class="bl rol" tabindex="0" role="group" aria-label="Lista de pokémon"><div class="bh"></div></div></section>`;
+  };
+  // Só os cartões à vista existem na página: a lista tem mais de mil pokémon.
+  const listaB = forca => {
+    const c = host && q('.bst', host);
+    if (!c || !CA) return;
+    const bl = q('.bl', c),
+      bh = q('.bh', c),
+      D0 = bsD(),
+      larg = bl.clientWidth - 6,
+      co = Math.max(1, Math.floor((larg + 8) / 236)),
+      lc = Math.floor((larg - (co - 1) * 8) / co),
+      al = (D0 ? 148 : 76) + 8,
+      k = JSON.stringify([BF, bsBusca, nivelAg, CA.em, D0?.em, contaA, cacaAg, abAg]);
+    bsX = (js(() => lerP())?.total || 1) * .95;
+    if (k !== bsK || !bl.dataset.ok) {
+      const de = bsK && bl.dataset.ok ? JSON.parse(bsK) : null;
+      bsK = k;
+      if (!D0 && BF.o !== 'nm') BF.o = 'nv';
+      const so = q('[data-b=o]', c),
+        oh = [['nv', 'Ordem: nível'], ['nm', 'Ordem: nome'], ...(D0 ? [['ab', 'Ordem: mais derrotados'], ['ft', 'Ordem: falta menos para o bônus'], ['tm', 'Ordem: bônus mais rápido']] : [])].map(a => `<option value="${a[0]}">${a[1]}</option>`).join('');
+      if (so._h !== oh) so.innerHTML = so._h = oh;
+      for (const e of c.querySelectorAll('[data-b]')) if (e.value !== String(BF[e.dataset.b])) e.value = BF[e.dataset.b];
+      if (!bl.dataset.ok) q('input', c).value = bsBusca;
+      bl.dataset.ok = 1;
+      const b = bsBusca.trim().toLowerCase(),
+        ti = CA.tp.indexOf(BF.t);
+      bsL = CA.L.filter(h => (BF.r === '' || h[1] === +BF.r) && (!BF.t || h[5].includes(ti)) && (!BF.f || h[2] <= nivelAg && h[3]) && (!b || h[0].toLowerCase().includes(b)));
+      const nv = (a, z) => a[2] - z[2] || a[0].localeCompare(z[0]);
+      bsL.sort(BF.o === 'nm' ? (a, z) => a[0].localeCompare(z[0]) : BF.o === 'ab' ? (a, z) => (bsN(z)?.[0] || 0) - (bsN(a)?.[0] || 0) || nv(a, z) : BF.o === 'ft' ? (a, z) => bsFalta(a) - bsFalta(z) || nv(a, z) : BF.o === 'tm' ? (a, z) => bsTempo(a) - bsTempo(z) || nv(a, z) : nv);
+      if (!de || de[1] !== bsBusca || JSON.stringify(de[0]) !== JSON.stringify(BF)) bl.scrollTop = 0;
+      const f = q('[data-bf]', c);
+      f.setAttribute('aria-pressed', !!BF.f);
+      f.dataset.dica = `Esconde os que o ${CA.pk} ainda não alcança ou não vence`;
+      q('.bq', c).textContent = pt(bsL.length) + ' pokémon';
+      const V = D0 ? CA.L.map(bsN).filter(Boolean) : [],
+        bs = q('.bs', c),
+        h = D0 ? `<span><b>${pt(V.filter(n => n[0] > 0).length)}</b> já derrotados</span>${V.some(n => n[1] >= 0) ? `<span><b>${pt(V.filter(n => n[1] > 0).length)}</b> já capturados</span>` : ''}<span><b>${pt(CA.L.filter(h => bsVale(h) && bsN(h)?.[0] >= 25e3).length)}</b> com bônus de dano</span><span class="d" ${dc('Bônus de dano\nDerrotar muitas vezes o mesmo pokémon deixa você mais forte contra o tipo dele nas caças do Mapa.\n' + BMR.map(a => `${g(a[0])} derrotados: +${a[1]} de dano`).join('\n') + '\nVale o maior dos três. Lendários, Mega e Outland não contam.')}>${ic('estrela')}Como funciona o bônus</span><span class="d bu">Anotado ${new Date(D0.em).toDateString() === new Date().toDateString() ? 'hoje' : 'em ' + new Date(D0.em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${FHM.format(D0.em)}. Abra a Pokédex do jogo para atualizar</span>` : `<span class="bv">${ic('aviso')}Quer ver quantos você já derrotou e capturou? Abra a Pokédex do jogo uma vez e o painel anota.</span><button type="button" class="bt" data-p="passoVer" data-a="${x(JSON.stringify(['pokedex', {}]))}">Mostrar onde</button>`;
+      if (bs._h !== h) bs.innerHTML = bs._h = h;
+    }
+    const li = Math.ceil(bsL.length / co);
+    bh.style.height = Math.max(0, li * al - 8) + 'px';
+    const i0 = Math.max(0, Math.floor(bl.scrollTop / al) - 1) * co,
+      i1 = Math.min(bsL.length, i0 + (Math.ceil((bl.clientHeight || 300) / al) + 3) * co);
+    const s = bsL.slice(i0, i1).map((h, j) => {
+      const i = i0 + j,
+        fe = h[2] > nivelAg,
+        n = bsN(h),
+        px = BMR.find(a => n && n[0] < a[0]),
+        an = px ? BMR[BMR.indexOf(px) - 1]?.[0] || 0 : 0,
+        ja = n && BMR.filter(a => n[0] >= a[0]).pop(),
+        pe = !D0 ? '' : `<div class="bp">${!n ? '<span class="d">ainda sem anotação</span>' : `<span>${n[0] ? `<b>${g(n[0])}</b> ${n[0] === 1 ? 'derrotado' : 'derrotados'}` : '<span class="d">nunca derrotado</span>'}</span>${n[1] > 0 ? `<span class="bc" ${dc(n[1] === 1 ? 'Você já capturou 1' : `Você já capturou ${pt(n[1])}`)}>${ic('bola')}${g(n[1])}</span>` : ''}`}</div>${n && bsVale(h) ? `<div class="bb" ${dc(`${h[0]}: ${pt(n[0])} derrotados\n${ja ? `Já dá +${ja[1]} de dano contra o tipo dele\n` : ''}${px ? `Faltam ${pt(px[0] - n[0])} para +${px[1]}` : 'Bônus completo'}`)}><span class="bar"><i style="width:${px ? r1((n[0] - an) / (px[0] - an) * 100) : 100}%"></i></span><small>${px ? `faltam ${g(px[0] - n[0])}` : 'completo'}</small></div>${bsM(h, n)}` : '<div class="bb"></div>'}`;
+      return `<div class="bk ${fe ? 'fe' : ''} ${h[0] === cacaAg ? 'aq' : ''}" ${fic(h[0])} style="--tp:${corT(tpL(h[5]))};left:${i % co * (lc + 8)}px;top:${Math.floor(i / co) * al}px;width:${lc}px;height:${al - 8}px"><div class="bt1">${pk(h[0], 56, '', forca)}<div><b class="e">${x({ Nidoranfe: 'Nidoran ♀', Nidoranma: 'Nidoran ♂' }[h[0]] || h[0])}</b>${selos(tpL(h[5]))}<span class="d e">${fe ? ic('cadeado') : ''}Nv ${pt(h[2])} · ${x(rg(h[1]))}</span></div></div>${pe}</div>`;
+    }).join('') || `<div class="vz" style="padding:14px 6px">${ic('lupa')}<span>Nenhum pokémon com esse filtro</span></div>`;
+    if (bh._s !== s) {
+      bh._s = s;
+      const t = document.createElement('template');
+      t.innerHTML = s;
+      morfa(bh, t.content);
+    }
+  };
+  const rolouB = () => {
+      listaB(0);
+      clearTimeout(bsT);
+      bsT = setTimeout(() => listaB(1), 180);
+    },
+    filtraB = () => {
+      guarda('pkp-bst-f', BF);
+      listaB(1);
+    };
   const TRO = {
       on: false
     },
@@ -5466,7 +5669,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     e.setAttribute('aria-label', `${f.nome}: ${s[2]}${eC ? ` entre os ${cq}` : ''}. De nascença: ${cl.pq}. ${fu.join(' ')} ${D.map(z => `${z[0]}: ${z[2]} de 100`).join('. ')}.${PF.length ? ` Ponto fraco: ${PF.map(z => `${z[0]} ${f.iv[z[1]]} de 32`).join(', ')}.` : ''}${MT.length ? ` O que mais machuca: ${MT.map(z => `${NT[z[0]]} ${vz(z[1])} vezes`).join(', ')}.` : ''}`);
   };
   const grauR = v => v >= 67 ? 'ok' : v >= 33 ? 'av1' : 'ruim',
-    // Abates do inicial: o jogo só mostra na ficha. Fica guardado o que a ficha mostrou, sem conta por cima.
+    // Abates do inicial: o jogo só mostra na ficha. Entre uma leitura e outra, contaI soma os abates da sessão enquanto ele está em campo.
     leIni = () => {
       const c = q('#ficha-corpo'), b = q('#fi-inicial .fi-ini-n', c);
       if (!b || !/\d/.test(T(b))) return;
@@ -5522,6 +5725,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     };
   // Cartão da equipe. A classificação vem da ficha: cada ficha da equipe aberta uma vez fica guardada neste navegador.
   const ESN = 'pkp-especie', poeEsp = (id, n) => {
+    n = n && semRef(n);
     const o = le(ESN, {});
     if (!id || !n || o[id] === n) return;
     delete o[id];
@@ -5542,7 +5746,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
         campo = e.classList.contains('ativo-card'), m = /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(n));
       const es = i > 0 ? l[0] : campo && q('[title]:not(.pl-colecao-marca)', n)?.title.split('\n')[0];
       if (m && es) poeEsp(e.dataset.id, es);
-      return m && { id: e.dataset.id, ap: m[1].trim(), n: es || le(ESN, {})[e.dataset.id] || m[1].trim(), nv: N(m[2]) };
+      return m && { id: e.dataset.id, ap: m[1].trim(), n: semRef(es || le(ESN, {})[e.dataset.id] || m[1].trim()), nv: N(m[2]) };
     }).filter(Boolean),
     // A equipe de PvP só existe na tela enquanto o PvP do jogo está aberto: lida ali e guardada neste navegador.
     EQP = () => 'pkp-equipe-pvp:' + contaA,
@@ -5551,7 +5755,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
       if (!L.length) return;
       const E = timeE(), v = L.map(e => {
         const id = e.dataset.pk, m = E.find(a => a.id === id), ap = T(q('.pvp-slot-nome', e)).replace(/^\W*✨\s*/, ''), nv = N((/[\d.]+/.exec(T(q('.pvp-slot-nv', e))) || [''])[0]);
-        return m || { id, ap, n: le(ESN, {})[id] || ap, nv };
+        return m || { id, ap, n: semRef(le(ESN, {})[id] || ap), nv };
       });
       if (v.every(a => a.ap && a.nv) && JSON.stringify(v) !== JSON.stringify(le(EQP(), []))) guarda(EQP(), v);
     },
@@ -5607,7 +5811,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     cartaoE = () => {
       ouvePR();
       olhaPR();
-      const pr = prT(), EP = pr ? le(EQP(), []) : [], E0 = timeE(), E = EP.length ? EP.map(a => E0.find(b => b.id === a.id) || { ...a, n: le(ESN, {})[a.id] || a.n }) : E0;
+      const pr = prT(), EP = pr ? le(EQP(), []) : [], E0 = timeE(), E = EP.length ? EP.map(a => E0.find(b => b.id === a.id) || { ...a, n: semRef(le(ESN, {})[a.id] || a.n) }) : E0;
       if (!E.length) return null;
       const o = le(NAS, {}), L = pr ? le(LTS(), null) : null, tot = L ? L.v + L.x : 0,
         G3 = { forte: ['forte', 'ok', 'forte'], 'na media': ['medio', 'av1', 'médio'], fraco: ['fraco', 'ruim', 'fraco'] },
@@ -6050,7 +6254,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
       some();
       clearTimeout(rolA);
       rolA = setTimeout(anima, 90);
-      if (e.target.classList?.contains('ml')) rolou();else if (e.target.classList?.contains('pl')) rolouL();
+      if (e.target.classList?.contains('ml')) rolou();else if (e.target.classList?.contains('bl')) rolouB();else if (e.target.classList?.contains('pl')) rolouL();
     }, {
       passive: true,
       capture: true
@@ -6127,7 +6331,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
     };
   addEventListener('pointerdown', eqD, true);
   addEventListener('pointerup', eqS, true);
-  let eqA = '',
+  let ctI = null, eqA = '',
     eqT = 0,
     eqE = null;
   const eqZ = id => {
@@ -6161,6 +6365,38 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
         um = (al, t, ja) => ja || d.n >= al ? `${t}: liberado` : !d.i ? `${t}: aos ${pt(al)} abates` : `${t}: ${Math.floor(d.n / al * 100)}%, faltam ${pt(al - d.n)} abates`; // sem prazo: o ritmo medido é do pokémon que está caçando, não dele
       return [`Habilidades do ${d.nm}: parado`, `Só conta com o ${d.nm} em campo`, um(15e4, 'AOE', d.i?.a), 'Acerta mais 1 selvagem colado. Não vale na Outland', um(3e5, `Z-Move (TM de ${d.tp})`, d.i?.z), 'Vale na Outland', d.i ? `Lido na ficha: ${diQ(d.i.t)}` : 'O jogo só mostra os abates na ficha dele: abra uma vez no botão i'].filter(Boolean).join('\n');
     },
+    // Soma ao número da ficha os abates novos da sessão, só com o inicial em campo. Buraco de mais de 5 min não entra: ali outro pode ter caçado.
+    contaI = () => {
+      const l = q('#time>#ativo-card') || q('#time .eq-linha.ativo'), id = l?.dataset.id, o = le(INI, {}), i = o[id], p = i && js(() => lerP()), ab = p?.c?.abates;
+      if (!i) ctI = id || ctI;
+      if (!i || !Number.isFinite(ab)) return;
+      const ag = Date.now(), u = i.u;
+      if (ctI !== null && ctI !== id) delete i.u; // acabou de entrar em campo: começa a contar daqui
+      else if (u && ag - u[1] < 3e5 && u[1] >= i.t) i.n += ab >= u[0] ? ab - u[0] : ab;
+      ctI = id;
+      if (!i.u || i.u[0] !== ab || ag - i.u[1] > 6e4) {
+        i.u = [ab, ag];
+        guarda(INI, o);
+      }
+      const w = q('#pkp-ini');
+      if (w && w.dataset.id === id) miolI(w, l);
+    },
+    miolI = (w, l) => { // só os números: o resto da janela e o botão Mega Evoluir ficam onde estão
+      const { i, ph, n } = lerI(l);
+      [[15e4, i?.a], [3e5, i?.z]].forEach(([al, ja], k) => {
+        const h = w.querySelectorAll('.hb')[k], poe = (s, v) => { const e = q(s, h); if (e && T(e) !== v) e.textContent = v; };
+        if (!h || !i) return;
+        if (ja || n >= al) {
+          if (!q('.ok', h)) { q('.n', h).innerHTML = '<span class="ok">liberado</span>'; q('.bar', h)?.remove(); q('.q', h)?.remove(); }
+          return;
+        }
+        if (!q('.bar', h)) return;
+        poe('.n', Math.floor(n / al * 100) + '%');
+        q('.bar i', h).style.width = lim(n / al * 100, 1, 100) + '%';
+        poe('.q span', `${pt(n)} de ${pt(al)} abates`);
+        poe('.q b', ph ? prazoI((al - n) / ph) : '');
+      });
+    },
     abreI = l => {
       const { nm, i, ph, n, fora, tp } = lerI(l),
         hb = (img, t, d, al, ja) => {
@@ -6170,13 +6406,14 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
         foto = l.id === 'ativo-card' ? 'clique na foto dele' : 'clique no botão i dele',
         w = document.createElement('div');
       w.id = 'pkp-ini';
+      w.dataset.id = l.dataset.id;
       w.setAttribute('role', 'dialog');
       w.setAttribute('aria-label', 'Habilidades do ' + nm);
       w.innerHTML = `<h4><span>Habilidades do ${x(nm)}</span><button type="button" class="fx" aria-label="Fechar">×</button></h4>${hb('/img/itens/zmove/aoe-disco.png', 'AOE', `Cada golpe acerta o alvo e mais 1 colado. Não vale na Outland${fora ? ', onde você está' : ''}.`, 15e4, i?.a)}${hb(`/img/itens/tm/${{
         Planta: 'grass',
         Fogo: 'fire',
         'Água': 'water'
-      }[tp]}.png`, `Z-Move (TM de ${tp})`, 'Golpe em área, com metade do dano de um Z-Move de disco. Vale na Outland.', 3e5, i?.z)}<p class="d" style="margin:9px 0 0">${i ? `Lido na ficha: ${diQ(i.t)}. Para atualizar, ${foto}.` : `<b>Falta o número de abates.</b> O jogo só mostra na ficha: ${foto}, uma vez.`}</p>`;
+      }[tp]}.png`, `Z-Move (TM de ${tp})`, 'Golpe em área, com metade do dano de um Z-Move de disco. Vale na Outland.', 3e5, i?.z)}<p class="d" style="margin:9px 0 0">${i ? `Conta sozinho enquanto ele caça. Conferido na ficha: ${diQ(i.t)}.` : `<b>Falta o número de abates.</b> O jogo só mostra na ficha: ${foto}, uma vez.`}</p>`;
       const m = q('#btn-mega');
       if (m && !m.classList.contains('hidden')) {
         w.append(m);
@@ -6281,7 +6518,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
     if (ab) cfgTM();
     const ul = ab && q('#cfg-corpo #cfg-otimizado')?.closest('.cfg-linha');
     if (ul && AMB.__pkpCena?.opcao && !q('#pkp-cftreme')) {
-      const F = [['treme', 'Tremer a tela', 'A tela balança nos golpes fortes e nos super efetivos.'], ['neve', 'Neve caindo', 'Cai neve por cima da cena em qualquer mapa.'], ['borda', 'Bordas desfocadas', 'As pontas da cena ficam embaçadas, para o olho ir para o meio.']],
+      const F = [['folga', 'Cena sem travadas', 'A cena passa cerca de 1 segundo depois do jogo, e os atrasos da internet somem. Seu ganho não muda.'], ['treme', 'Tremer a tela', 'A tela balança nos golpes fortes e nos super efetivos.'], ['neve', 'Neve caindo', 'Cai neve por cima da cena em qualquer mapa.'], ['chuva', 'Chuva de vez em quando', 'Chove uns 5 minutos por hora, em média. Não chove onde tem neve.'], ['bichos', 'Bichinhos', 'Borboletas de dia, vaga-lumes à noite e passarinhos que voam quando você chega perto.'], ['borda', 'Bordas desfocadas', 'As pontas da cena ficam embaçadas, para o olho ir para o meio.'], ['luz', 'Luz e sombras', 'Raios de sol, sombra das nuvens e um clarão em volta do seu pokémon à noite. A cor muda com a hora se a “Iluminação pelo horário” do jogo estiver ligada.']],
         par = () => modoP();
       for (const [k, n, d] of F.reverse()) {
         const e = document.createElement('div'),
@@ -6436,7 +6673,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
     jaV = null;
   const janAt = () => {
       const c = q('#p-chat'),
-        m = innerWidth > 1100 && !H.classList.contains('mobile') && !H.classList.contains('modo-imersivo'),
+        m = !estreita() && !H.classList.contains('mobile') && !H.classList.contains('modo-imersivo'),
         v = c && m && !c.classList.contains('recolhida') ? 'chat' : '';
       if (H.getAttribute('data-pkp-jan') !== v) H.setAttribute('data-pkp-jan', v);
       const n = q('#chat-cnt-rail'),
@@ -6493,7 +6730,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
         m.addEventListener('focusin', e => m.toggleAttribute('data-pkp-fv', e.target.matches(':focus-visible')));
         m.addEventListener('focusout', () => m.removeAttribute('data-pkp-fv'));
       }
-      if (!a || !c || !m || !q('#btn-auto-abrir') || innerWidth <= 1100 || H.classList.contains('mobile')) {
+      if (!a || !c || !m || !q('#btn-auto-abrir') || estreita() || H.classList.contains('mobile')) {
         tiraJan();
         return;
       }
@@ -6647,7 +6884,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
     barra = document.createElement('div');
     barra.id = 'pkp-barra';
     garD();
-    barra.innerHTML = `<div class="hr" tabindex="0" role="img" hidden></div><div role="group" aria-label="O que mostrar">${[['geral', 'painel', 'Visão geral'], ['cacas', 'mapa', 'Caças'], ['jogo', 'bola', 'Cofre']].map(b => `<button type="button" data-v="${b[0]}" aria-label="${b[0] === 'jogo' ? 'Capturas e cofre' : b[2]}">${ic(b[1])}<span>${b[2]}</span></button>`).join('')}</div><div><button type="button" class="mts" data-mt aria-haspopup="dialog">${ic('meta')}<span>Metas</span></button><button type="button" class="so" data-fo aria-haspopup="dialog" aria-label="Enquanto você esteve fora" data-dica="Enquanto você esteve fora\nMostra o que mudou na última vez que você ficou 1 hora ou mais sem mexer nesta página.">${ic('sono')}</button></div>${temasH()}`;
+    barra.innerHTML = `<div class="hr" tabindex="0" role="img" hidden></div><div role="group" aria-label="O que mostrar">${[['geral', 'painel', 'Visão geral'], ['cacas', 'mapa', 'Caças'], ['bestiario', 'livro', 'Bestiário'], ['jogo', 'bola', 'Cofre']].map(b => `<button type="button" data-v="${b[0]}" aria-label="${b[0] === 'jogo' ? 'Capturas e cofre' : b[2]}">${ic(b[1])}<span>${b[2]}</span></button>`).join('')}</div><div><button type="button" class="mts" data-mt aria-haspopup="dialog">${ic('meta')}<span>Metas</span></button><button type="button" class="so" data-fo aria-haspopup="dialog" aria-label="Enquanto você esteve fora" data-dica="Enquanto você esteve fora\nMostra o que mudou na última vez que você ficou 1 hora ou mais sem mexer nesta página.">${ic('sono')}</button></div>${temasH()}`;
     barra.onclick = e => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -6719,19 +6956,30 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
         fichaJ(fj.dataset.poke);
         return;
       }
+      if (e.target.closest('[data-bf]')) {
+        BF.f = !BF.f;
+        filtraB();
+        return;
+      }
       const b = e.target.closest('.mapas :is([data-o],[data-f])');
       if (!b) return clicou(e);
       if (b.dataset.o) MF.o = b.dataset.o;else MF.f = !MF.f;
       filtra();
     });
     host.addEventListener('change', e => {
-      if (e.target.dataset.in) entrou(e);else if (e.target.matches('.mapas select')) {
+      if (e.target.dataset.in) entrou(e);else if (e.target.dataset.b) {
+        BF[e.target.dataset.b] = e.target.value;
+        filtraB();
+      } else if (e.target.matches('.mapas select')) {
         MF.r = e.target.value;
         filtra();
       }
     });
     host.addEventListener('input', e => {
-      if (e.target.matches('input[data-in]')) entrou(e);else if (e.target.matches('.mapas input')) {
+      if (e.target.matches('input[data-in]')) entrou(e);else if (e.target.matches('.bst input')) {
+        bsBusca = e.target.value;
+        rolouB();
+      } else if (e.target.matches('.mapas input')) {
         busq = e.target.value;
         rolou();
       }
@@ -7392,7 +7640,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       ab = c0.abates || 0,
       bo = Object.values(p.bolas || {}).reduce((a, v) => a + v, 0),
       nO = olN(p),
-      ol = !!nO && H.hasAttribute('data-pkp-tela'),
+      ol = !!nO && H.hasAttribute('data-pkp-tela') && !H.classList.contains('mobile'),
       rt = bo && hs > .2 ? 24e3 / (bo / hs) : 0,
       ex = nO ? '' : `<span class="sc shi" style="--cor:var(--p-ouro)" data-dica="Shiny nesta sessão\nApareceram: ${c0.shiniesVistos || 0}\nVocê pegou: ${c0.shinies || 0}">${ic('estrela')}<b>${c0.shiniesVistos || 0}</b><i>${c0.shiniesVistos === 1 ? 'visto' : 'vistos'}</i><b>${c0.shinies || 0}</b><i>${c0.shinies === 1 ? 'pego' : 'pegos'}</i></span>`,
       ey = nO ? '' : `<span class="sc shj" data-dica="Chance de aparecer um shiny\nBolas lançadas: ${pt(bo)}\nMédia do jogo: 1 shiny a cada 24.000${rt ? `\n24.000 bolas levam: ${rt < 48 ? pt(Math.max(1, rt)) + ' horas' : pt(rt / 24) + ' dias'}` : ''}\n@nao É sorte: pode vir antes ou depois"><b>${bo < 1e3 ? pt(bo) : (bo / 1e3).toLocaleString('pt-BR', {
@@ -7445,7 +7693,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       li = (R - z.left) / E;
     poeV(P, '--pkp-nm', Math.max(120, Math.round(li - 14)) + 'px');
     const a = vis(n) ? (n.getBoundingClientRect().right - z.left) / E + 22 : 12,
-      b = a + faixa.firstChild.offsetWidth + 104 > li;
+      b = H.classList.contains('mobile') || a + faixa.firstChild.offsetWidth + 104 > li;
     for (const e of faixa.lastChild.children) e.setAttribute('aria-pressed', e.dataset.t === tmJa());
     if (faixa.classList.contains('b') !== b) {
       faixa.classList.toggle('b', b);
@@ -7664,6 +7912,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       try {} catch {}
       if (document.hidden) return;
       const k = H.classList.contains('mobile') && window !== top ? null : q('#eco-cofre');
+      js(leDex);
       js(ouveC); // com a cena ligada e nas contas pequenas do Multi a ficha também é lida
       if (!k || !vis(k)) {
         if (host?.isConnected && barra?.isConnected && !H.classList.contains('modo-economia') && !H.classList.contains('mobile')) dorme();else if (host) {
@@ -7729,7 +7978,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
           host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();
           host.classList.toggle('aperta', ar.h - fx < (m.av.length ? 605 : 570));
           for (let i = 0, z = 0; i < 2 && z < 12; i++, z++) {
-            const c = vA === 'cacas' ? cacas(m) : geral(m, fora),
+            const c = vA === 'cacas' ? cacas(m) : vA === 'bestiario' ? bestiario(m) : geral(m, fora),
               h = (Object.keys(ERC).length ? '<div data-k="erro" role="alert" style="flex:none;font-size:12.5px;line-height:1.3;text-align:center;color:var(--p-av)"><b>Uma parte desta aba deu erro.</b> O resto continua funcionando.</div>' : '') + rs(grade(c));
             if (h === ant.h) {
               if (cabe(vA)) {
@@ -7745,7 +7994,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
             morfa(host, t.content);
             if (cabe(vA)) i = -1;else if (!novo) break;
           }
-          if (vA === 'cacas') lista(1);
+          if (vA === 'cacas') lista(1);else if (vA === 'bestiario') listaB(1);
         }
       } catch (e) {
         falha = String(e?.stack || e);
@@ -8082,7 +8331,7 @@ ${TR.length || S.bu.length ? `<section><h5>${TR.length ? 'Trocas de caça' : 'O 
         sesU();
       }
     },
-    sesI = setInterval(sesL, 2e3),
+    sesI = setInterval(() => { sesL(); js(contaI); }, 2e3),
     sesF = () => {
       clearInterval(sesI);
       sesO?.disconnect();

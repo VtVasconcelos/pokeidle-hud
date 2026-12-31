@@ -4,7 +4,8 @@ const pinta=()=>{for(const q of document.querySelectorAll('.mt-quadro iframe')){
   const s=q.contentWindow.getComputedStyle(e),v=k=>s.getPropertyValue('--p-'+k).trim();if(!v('card')||!v('txt'))continue;
   const o=Object.entries(COR).map(([k,n])=>[k,v(n)]),j=o.join();if(j===ant)return;ant=j;
   for(const[k,c]of o)if(c)document.body.style.setProperty('--m-'+k,c);
-  document.body.style.setProperty('--m-l',`color-mix(in srgb,${v('dim')} 32%,${v('card')})`);document.body.style.setProperty('--m-at',v('card'));return}};
+  document.body.style.setProperty('--m-l',`color-mix(in srgb,${v('dim')} 32%,${v('card')})`);document.body.style.setProperty('--m-at',v('card'));
+  try{localStorage.setItem('pj-multi-cor',JSON.stringify({...Object.fromEntries(o.filter(a=>a[1])),l:`color-mix(in srgb,${v('dim')} 32%,${v('card')})`,at:v('card')}))}catch{}return}};
 // ---------- Total das contas abertas na barra de cima: shiny e raros de Outland. Cada conta escreve o seu; aqui só soma. ----------
 const IT=[['Token','Boss Token','boss-token'],['Chave','Fragmento de Chave','fragmento-chave'],['Shiny Stone','Fragmento de Shiny Stone','fragmento-shiny-stone'],['Bicicleta','Fragmento de Bicicleta','fragmento-bicicleta'],['Osso','Osso do Sacrifício','rare-bone']];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},nu=v=>Number.isFinite(+v)?+v:0,pt=v=>nu(v).toLocaleString('pt-BR',{maximumFractionDigits:0}),dt=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'';

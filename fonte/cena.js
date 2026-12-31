@@ -254,6 +254,12 @@ AMB.__pkpCena=(()=>{
     copia=(velha,e,s)=>Object.assign(velha&&Object.getPrototypeOf(velha)===e?velha:Object.create(e),s),
     iguala=()=>{FA=[];GF=[];avisoEm=0;C.mobs=new Map([...R.mobs].map(([k,e])=>[k,copia(null,e,retrato(e,0))]));C.heroi=R.heroi?copia(null,R.heroi,retrato(R.heroi,0)):null;C.treinador=R.treinador?copia(null,R.treinador,retrato(R.treinador,0)):null;C.alvo=R.alvo},
     toca=agora=>{let foi=false;while(FA.length&&FA[0].t<=agora){FA.shift().f();foi=true}for(let i=0;i<GF.length;)if(GF[i].t<=agora){GF.splice(i,1)[0].f();foi=true}else i++;if(foi)suja=true},
+    // Trava contra pokémon fantasma: o que a cópia tem a mais que o jogo só pode durar o tempo da folga. Passou disso, vale a lista do jogo.
+    difere=new Map,confere=p=>{for(const[k,c]of C.mobs){const e=R.mobs.get(k);if(e&&Object.getPrototypeOf(c)===e&&!!c.morto===!!e.morto){difere.delete(k);continue}const d=difere.get(k);if(FA.length&&d==null){difere.set(k,p);continue}if(FA.length&&p-d<FOLGA+300)continue;difere.delete(k);if(e)C.mobs.set(k,copia(null,e,retrato(e,0)));else C.mobs.delete(k);suja=true}
+      for(const k of difere.keys())if(!C.mobs.has(k))difere.delete(k);if(!FA.length)for(const[k,e]of R.mobs)if(!C.mobs.has(k)){C.mobs.set(k,copia(null,e,retrato(e,0)));suja=true}},
+    // Limite do que vai para a tela, para um acúmulo nunca virar mais lag: os vivos mais perto (e o alvo sempre), as últimas derrotas e as últimas bolas.
+    VIVOS=20,CAIDOS=4,BOLAS=5,cabem=()=>{const L=[],D=[];for(const m of C.mobs.values())(m.morto?D:L).push(m);const h=C.heroi;if(L.length>VIVOS&&h){const d=m=>m.slot===C.alvo?-1:m.shiny?0:Math.hypot(m.cx-h.cx,m.cy-h.cy);L.sort((a,b)=>d(a)-d(b));L.length=VIVOS}if(D.length>CAIDOS){D.sort((a,b)=>!!b.shiny-!!a.shiny||(b.morreuEm||0)-(a.morreuEm||0));D.length=CAIDOS}return L.concat(D)},
+    poucasBolas=p=>{const B=C.bolas;for(let i=B.length-1;i>=0;i--)if(p-B[i].t0>(B[i].sucesso==null?15e3:5e3))B.splice(i,1);for(let i=0;B.length>BOLAS&&i<B.length;)if(B[i].sucesso===true&&B.some(b=>b.sucesso!==true))i++;else B.splice(i,1)},
     // quanto este aviso demorou a mais que os mais rápidos do último minuto
     mede=ts=>{const p=performance.now(),v=Date.now()-ts;if(!(ts>0))return;if(baseT==null||v<baseT||v-baseT>3e4)baseT=v;else baseT+=Math.min((p-baseEm)*.0005,v-baseT);baseEm=p;tarde=v-baseT;for(const g of GF)if(!g.ok){g.ok=1;if(p-g.em<150)g.t=g.em+g.D-Math.min(tarde,g.D)}},
     guardaF=(L,f,D)=>{const p=performance.now(),t=p+D-Math.min(tarde,D);if(L.length>400){iguala();return}L.push({em:p,D,t:L===FA&&FA.length?Math.max(FA.at(-1).t,t):t,f});if(!D)toca(p)},
@@ -386,7 +392,7 @@ AMB.__pkpCena=(()=>{
   const desenha=dt=>{const g=cx,ef=efe(),agora=C.agora,pn=performance.now();let vivo=false;const L=[],sumido=new Set,hp_=C.heroi?onde(C.heroi):null;for(const b of C.bolas)if(b.sucesso!==false&&pn-b.t0>(ef?680:620)||b.sucesso&&pn-b.t0>(ef?680:420))sumido.add(b.slot);
     const bolaDe=new Map(C.bolas.map(b=>[b.slot,b]));
     const poe=(e,h)=>{if(!e||e.desenhar)return;const p=onde(e);if(!p||!e.sprite&&h!==2)return;let x=rnd((p.tx-M.x0)*B+8)+ex,y=rnd((p.ty-M.y0)*B+14)+ey;if(h===2&&hp_){const s=est(e);if(p.andando&&hp_.andando){s.gx=prende((p.tx-hp_.tx)*B,s.gx);s.gy=prende((p.ty-hp_.ty)*B,s.gy);x=rnd((hp_.tx-M.x0)*B+8)+ex+s.gx;y=rnd((hp_.ty-M.y0)*B+14)+ey+s.gy}else s.gx=s.gy=null}if(x<-24||x>W+24||y<-8||y>A+40){est(e).novo=0;return}L.push({e,p,x,y,h})};
-    for(const m of C.mobs.values())if(!sumido.has(m.slot))poe(m,0);poe(C.treinador,2);poe(C.heroi,1);L.sort((a,b)=>a.y-b.y||a.h-b.h);if(ef){repete();deBici();for(const o of L)if(o.h&&o.p.andando)levanta(o,est(o.e));pegadas(g);if(poeira(g))vivo=true}else po.length=pg.length=0;
+    for(const m of cabem())if(!sumido.has(m.slot))poe(m,0);poe(C.treinador,2);poe(C.heroi,1);L.sort((a,b)=>a.y-b.y||a.h-b.h);if(ef){repete();deBici();for(const o of L)if(o.h&&o.p.andando)levanta(o,est(o.e));pegadas(g);if(poeira(g))vivo=true}else po.length=pg.length=0;
     for(const o of L){const e=o.e,s=est(e),p=o.p;let f,dx=0,dy=0,al=1,cai=0,enc=0;const dir=p.dir??e.dir??3;
       const t0=o.h===2?veste(e):null,tv=t0&&(OP.boneco||!e.sprite)?t0:null,vi=tv?.e||e;if(tv?.b){const Q=tv.b[dir]||tv.b[3];f=Q[p.andando?Math.floor(p.fase*2+(Math.round(p.tx+p.ty)&1)*2)%4:0];f.pe=f.alto=f.height;if(p.andando)vivo=true}
       else{const Qs=vi.sprite.byDir[dir]||vi.sprite.byDir[3]||Object.values(vi.sprite.byDir)[0];if(!Qs?.length)continue;let i=0,cor='';if(p.andando){vivo=true;if(Qs.length>1)i=1+Math.min(Qs.length-2,Math.floor(p.fase*(Qs.length-1)))}
@@ -490,7 +496,7 @@ html[data-pkp-tela] #pkp-canto{display:none!important}
   const limM=m=>{const l=m.limites;return[l.x0,l.y0,l.x1,l.y1].join()};let mpV=null,veu=false;
   // chão liso no lugar da cena antiga, só enquanto o mapa novo é montado
   const poeVeu=()=>{if(caixa.classList.contains('on'))return;if(!medidas())return;cx.fillStyle='#7cc466';cx.fillRect(0,0,W,A);mostra(true);veu=true};let semMp=0,tapa=false,deu=null,falhou=null;const quadro=function(t){
-    if(!on||!C)return;try{const pv=performance.now();toca(pv);if(R.heroi&&!C.heroi)iguala();if(visto&&pv-visto>250&&!document.hidden)anota('sem quadro',Math.round(pv-visto));if(M&&pv-visto>1e3)velho();visto=pv;
+    if(!on||!C)return;try{const pv=performance.now();if(visto&&pv-visto>400)iguala();toca(pv);if(R.heroi&&!C.heroi)iguala();confere(pv);poucasBolas(pv);if(visto&&pv-visto>250&&!document.hidden)anota('sem quadro',Math.round(pv-visto));if(M&&pv-visto>1e3)velho();visto=pv;
       if(t-olhou>400||C.mapa!==mpV){olhou=t;mpV=C.mapa;const cz=jogoPar();arranjo();encurta();if(cz!==calmo){calmo=cz;parts=[];folhas.length=0;suja=true}if(bot&&!bot.isConnected)poeBot();poeFx();if(C.mapa)semMp=0;else if(M)semMp||=t;
         // logo depois de ligar a cena o jogo ainda está trazendo o mapa: fica o último quadro no lugar, sem piscar
         if(M&&!C.mapa&&t-semMp<6e3&&quer&&!C.centro&&!vis(q('#arena-saida')))deu=null;else if(!serve()||vis(q('#arena-saida'))){if(M)solta();mostra(false);deu=null}else{deu=C.mapa;horaJa()}

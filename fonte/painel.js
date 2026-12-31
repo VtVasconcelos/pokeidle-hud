@@ -1303,7 +1303,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     venda: 8.5,
     achado: 8.7,
     dia: 5.7,
-    pss: 18,
     meta: 14,
     eqp: 10.2,
     eqv: 17
@@ -2771,7 +2770,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       return r;
     },
     NOG = n => /ball$/i.test(n) ? ['As bolas', 'acabam'] : /revive$/i.test(n) ? ['Os revives', 'acabam'] : ['As poções', 'acabam'],
-    noiteH = (p, CH, parB, pI, ag) => {
+    noiteH = (p, CH, parB, ag) => {
       if (!p.caca || /^Centro /.test(p.caca)) return '';
       const L = (im, cl, a, b, d) => `<div class="noi n-${cl}" data-k="noi" ${dc(d)}>${im ? `<img src="${x(im)}" alt="">` : ic(cl === 'ok' ? 'lua' : cl === 'md' ? 'tempo' : 'aviso')}<span><b>${a}</b><small>${b}</small></span></div>`,
         am = new Date(ag).getHours() >= 9 ? 'amanhã às 9h' : 'as 9h',
@@ -2820,7 +2819,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
           pas = z.h >= r.H,
           t = ja ? `${s} acabaram` : pas ? `${s} podem faltar perto das 9h` : `${s} ${v} às ${hr(ag + z.h * 36e5)}`,
           A = r.cabe ? r.C : r.P;
-        return L(z.i, 'av', t, r.C.every(a => pI.includes(a.n)) ? 'a compra está em O que melhorar agora' : repT() ? 'veja se o Repor itens do jogo compra' : !A.length ? z.preco ? 'seu ouro livre não paga mais' : `compre ${co(r.C)}` : `compre ${co(A)}: <i>${g(r.tot)}${oI}</i>${r.cabe ? '' : ` · dura até ${hr(r.ate)}`}`, `${cb}\n${A.length ? `Comprar: ${A.map(b => `${pt(b.qt)} ${b.n}`).join(', ')} = ${pt(r.tot)} de ouro\n${r.cabe ? 'Com um quarto a mais, por segurança.' : 'É o que o seu ouro livre paga.'}${A.some(b => b.qt > 9999) ? '\nA loja vende até 9.999 por vez.' : ''}\n` : ''}A compra é sua: o painel não compra isto.${pe}`);
+        return L(z.i, 'av', t, repT() ? 'o Repor itens do jogo está ligado' : !A.length ? z.preco ? 'seu ouro livre não paga mais' : `compre ${co(r.C)}` : `compre ${co(A)}: <i>${g(r.tot)}${oI}</i>${r.cabe ? '' : ` · dura até ${hr(r.ate)}`}`, `${cb}\n${A.length ? `Comprar: ${A.map(b => `${pt(b.qt)} ${b.n}`).join(', ')} = ${pt(r.tot)} de ouro\n${r.cabe ? 'Com um quarto a mais, por segurança.' : 'É o que o seu ouro livre paga.'}${A.some(b => b.qt > 9999) ? '\nA loja vende até 9.999 por vez.' : ''}\n` : ''}A compra é sua: o painel não compra isto.${pe}`);
       }
       const m = r.M.filter(a => a.h < 48).sort((a, b) => a.h - b.h)[0],
         s = m || it[0];
@@ -2835,7 +2834,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       n = Object.values(p.bolas || {}).reduce((a, v) => a + v, 0);
     return `<div class="bo2 jg ${on ? '' : 'off'}" data-k="bo2" ${dc(`Bola automática do jogo\nQuem lança é o próprio jogo. Para mudar, abra Configurações > Automações > Pokebola.\n${e.title}\nBolas na sessão: ${pt(n)}\nCapturas: ${pt(c.capturas)}`)}><b class="${on ? '' : 'av1'}">Bola do jogo ${on ? 'ligada' : e.dataset.luz === 'pausa' ? 'parada' : 'desligada'}</b>${on ? `<span><b>${pt(c.capturas)}</b> ${c.capturas === 1 ? 'captura' : 'capturas'}${c.capturas && n ? `<small>1 a cada ${pt(Math.round(n / c.capturas))}</small>` : ''}</span>` : ''}</div>`;
   };
-  const bolaB = (b1, b2, p) => bolaJ(p);
   const FOC = [['xp', 'raio', 'Subir de nível'], ['ouro', 'moeda', 'Juntar ouro'], ['raro', 'portal', 'Itens raros', 'nas Outlands']].filter(a => true);
   const PQ = () => ['foco', 'nivel', 'tema'],
     TQ = {
@@ -2927,9 +2925,8 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
         fe = sm && (typeof sm.fecha === 'number' ? sm.fecha : Date.parse(String(sm.fecha).replace(' ', 'T'))),
         va = sm && fe > ag && z.em >= semIni();
     }
-    const P = PSSm && PSSm.conta === p.conta && ag - PSSm.em < 6e5 ? PSSm.t.find(a => /^(pausa|estoque|compra|caca|sac):|^auto:.*(potion|revive|hunt|pocao|voltar)/i.test(a.id) && (!/^compra:/.test(a.id) || PSSm.alvo === m?.alvo) && (!/^caca:/.test(a.id) || (G().foco || 'xp') === 'xp')) : null;
     if (!L.length) return '';
-    return `<div class="jm-res" data-k="jm-res">${L.join('')}${P ? `<div class="jm-antes">${ic('rota')}<span><b>Para chegar antes: ${x(P.t)}</b><small>${x(P.ganho)}${P.custo ? ` · ${x(P.custo)}` : ''}</small></span><button type="button" class="bt" data-p="jmVer">Ver</button></div>` : ''}</div>`;
+    return `<div class="jm-res" data-k="jm-res">${L.join('')}</div>`;
   };
   const PRECO_0 = {
       t: new Date(2026, 11, 28, 19).getTime(),
@@ -3313,24 +3310,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
   const passoVer = a => {
       const [t, o] = JSON.parse(a);
       AMB.__mostrar?.(t, o);
-    },
-    passoNao = a => {
-      if (!contaA) return;
-      const m = le('pkp-passos-nao', {});
-      m[contaA] = [...new Set([...(m[contaA] || []), a])];
-      guarda('pkp-passos-nao', m);
-      PSSund = {
-        a,
-        conta: contaA,
-        ate: Date.now() + 8000
-      };
-      setTimeout(passoRedo, 8200);
-    },
-    passoVolta = () => {
-      const m = le('pkp-passos-nao', {});
-      m[contaA] = (m[contaA] || []).filter(i => i !== PSSund?.a);
-      guarda('pkp-passos-nao', m);
-      PSSund = null;
     };
   const FAZJ = {
     moAb: () => {
@@ -3384,13 +3363,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       cpN = 24;
       passoRedo();
     },
-    jmVer: () => {
-      fechaJ();
-      aba = 'geral';
-      guarda('pkp-aba', aba);
-      guarda('pkp-cofre', false);
-      host.scrollTop = 0;
-    },
     irCacas: () => {
       aba = 'cacas';
       guarda('pkp-aba', aba);
@@ -3401,8 +3373,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       passo();
     },
     passoVer,
-    passoNao,
-    passoVolta,
     metaAb: () => {
       const p = js(() => lerP()) || {},
         n = G().nivel;
@@ -3752,7 +3722,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       icone: 'meta',
       nivel: px.nivel
     });
-    if (nx && !huntJ() && !px && !PSS.t.some(a => a.ini) && !L.some(a => a.nivel === nx[3])) L.push({
+    if (nx && !huntJ() && !px && !L.some(a => a.nivel === nx[3])) L.push({
       quando: nx[7],
       titulo: 'Trocar para ' + nx[0],
       efeito: '',
@@ -3802,7 +3772,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
         acao: ''
       };
     });
-    if (PSS.t.some(a => a.sac)) for (let i = L.length; i--;) if (/sacrif/i.test(L[i].titulo)) L.splice(i, 1);
     L.sort((a, b) => (a.quando || 9e15) - (b.quando || 9e15));
     if (!L.length) return null;
     for (const a of L) if (a.nivel && a.quando && a.quando < ag + 6e4) a.quando = ag + 6e4;
@@ -4106,7 +4075,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       } = ritmoAgora(p, e),
       _sa = bxT() > .005 && (semA = xh / (1 + bxT()), guarda('pkp-bx', [bxT(), Date.now()])),
       d = D && D.conta === p.conta ? dPk(D, p) : null,
-      av = [],
       cn = (p.caca || '').split(' · ')[0];
     nivelAg = p.tn || nivelAg;
     cacaAg = cn;
@@ -4115,26 +4083,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     contaA = p.conta || contaA;
     ouEst = ouConta(p);
     gasA = gasG(p);
-    av.push(...AV.avisos());
-    if (firme('con', e && !e.conectado && false)) av.push('O leitor de eventos está sem conexão');
-    if (e?.ultima && N(e.ultima) > 90) av.push('Sem combate há ' + dur(N(e.ultima) * 1e3));
-    const u = le('pkp-rotina-ultima:' + quem(), null);
-    if (u?.xpHora && e?.porHora10min && xh < u.xpHora * .8) av.push(`XP por hora caiu de ${g(u.xpHora)} para ${g(xh)}`);
-    const lig = i => {
-        const a = amJ({
-          'auto-potion': 'pocao',
-          'auto-revive': 'revive',
-          'auto-voltar-hunt': 'voltarHunt'
-        }[i]);
-        return a ? a.trava || a.luz !== 'off' : q('#' + i)?.checked !== false;
-      },
-      b1 = null,
-      b2 = null,
-      des = [['auto-potion', 'poções'], ['auto-revive', 'revive'], ['auto-voltar-hunt', 'voltar à hunt']].filter(a => !lig(a[0]) && vontR()['j:' + a[0].slice(5)] !== false).map(a => a[1]);
-    const bN = amJ('pokebola');
-    if (!firme('des', p.c ? des.join() : '')) des.length = 0;
-    if (des.length) av.push('Automação do jogo desligada: ' + des.join(', '));
-    if (d && Date.now() - d.em > 9e6) av.push('Dados das ferramentas parados desde ' + hora(d.em));
     mistG = !r && (HI.conta === p.conta && HI.L || []).some(a => a[3] && cn && a[3] !== cn && a[0] > Date.now() - (p.c?.ms || 0) + 12e4);
     return {
       p,
@@ -4144,22 +4092,11 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       xh,
       troca,
       d,
-      av,
-      des,
-      b1,
-      b2,
       cn,
-      L: serie(p, xh),
-      topo: av.length ? `<div class="av" role="status" data-k="av">${ic('aviso')}${av.map(a => `<span>${x(a)}</span>`).join('')}</div>` : ''
+      L: serie(p, xh)
     };
   };
   const ERC = {};
-  let PSS = {
-      t: [],
-      n: 0
-    },
-    PSSund = null,
-    PSSm = null;
   const amJ = id => {
     const e = q(`[data-am-abrir="${id}"]`);
     return e && {
@@ -4182,315 +4119,6 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       if (v.on && n === nome && (tem ?? 0) >= v.min / 2) return v;
     }
   };
-  const passosC = ({
-    p,
-    d,
-    cn,
-    xh,
-    b1,
-    b2,
-    des
-  }) => {
-    const L = [],
-      ag = Date.now(),
-      fo = G().foco || 'xp',
-      hs = (p.c?.ms || 0) / 36e5,
-      mc = minhaC(),
-      conta = p.conta || contaA;
-    const add = (id, nota, t, ganho, custo, botao, attr, extra) => L.push({
-      id,
-      nota,
-      t,
-      ganho,
-      custo,
-      botao,
-      attr,
-      ...extra
-    });
-    const guia = (tipo, dados) => `data-p="passoVer" data-a="${x(JSON.stringify([tipo, dados]))}"`;
-    const GRP = {
-      bolas: ['#auto-ball-opts', /ball$/i],
-      pocoes: ['#auto-potion-opts', /potion$/i],
-      revives: ['#auto-revive-opts', /revive$/i]
-    };
-    const chips = grupo => {
-      const [sel, re] = GRP[grupo],
-        V = [...document.querySelectorAll(sel + ' .auto-chip')];
-      return V.length ? V.map(b => ({
-        n: (b.title || '').split(' — ')[0].trim(),
-        q: N(T(q('.q', b))),
-        on: b.classList.contains('on')
-      })) : CHP().filter(c => re.test(c.n));
-    };
-    const parou = {};
-    for (const id of ['pocao', 'revive', 'voltarHunt']) {
-      const a = amJ(id);
-      if (a?.luz !== 'pausa') continue;
-      const m = a.motivo.toLowerCase();
-      if (/sem po[cç]|sem itens de cura/.test(m)) parou.pocoes ??= a.motivo;else if (/sem revive/.test(m)) parou.revives = a.motivo;
-    }
-    const coberto = {};
-    if (conta) {
-      const ouro = N(T(q('#tr-gold'))),
-        disp = Math.max(0, ouro - (+G().reserva || 0)),
-        F = [],
-        DV = [],
-        SEM = [];
-      for (const grupo of ['pocoes', 'revives', 'bolas']) {
-        const pa = parou[grupo];
-        if (!pa && (coberto[grupo] || hs <= .2)) continue;
-        const ch = chips(grupo),
-          uso = hs > .2 ? Object.entries(p[grupo] || {}).map(([k, v]) => ({
-            n: p.itens?.[k]?.[0],
-            preco: p.itens?.[k]?.[1],
-            v
-          })).filter(u => u.n && u.v > 0).sort((a, b) => b.v - a.v) : [];
-        const S = ch.filter(c => c.on || uso.some(u => u.n === c.n)),
-          tem = S.reduce((a, c) => a + c.q, 0),
-          taxa = gasA?.g ? uso.reduce((a, u) => a + (gasA.g[u.n] || 0), 0) || 1e-9 : uso.reduce((a, u) => a + u.v, 0) / hs,
-          h = pa ? 0 : tem / taxa,
-          it = uso.find(u => S.some(c => c.n === u.n)) || uso[0];
-        if (!S.length || !it?.preco) {
-          if (pa && disp >= (grupo === 'revives' ? 600 : 50)) SEM.push(grupo);
-          continue;
-        }
-        if (!pa && doJogo(p, it.n, ch.find(c => c.n === it.n)?.q)) continue;
-        if (!pa && repT()) {
-          if (h < 2) DV.push([it.n, h]);
-          continue;
-        }
-        if (pa || h < 2) F.push({
-          grupo,
-          nome: it.n,
-          preco: it.preco,
-          taxa,
-          tem,
-          h,
-          antes: ch.find(c => c.n === it.n)?.q || 0,
-          nomes: S.map(c => c.n)
-        });
-      }
-      const qt = (a, H) => Math.min(9999, Math.max(0, Math.ceil((a.taxa * H - a.tem) / 10) * 10)),
-        custo = H => F.reduce((s, a) => s + qt(a, H) * a.preco, 0);
-      let H = Math.max(8, Math.ceil((h9(Date.now()) - Date.now()) / 36e5 * 2.5) / 2);
-      while (H > .5 && custo(H) > disp) H -= .5;
-      const paga = F.length > 0 && custo(H) <= disp && custo(H) > 0,
-        I = paga ? F.filter(a => qt(a, H) > 0) : [],
-        motivo = Object.values(parou)[0];
-      const jun = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a.at(-1) : a[0],
-        NG = {
-          pocoes: 'poções',
-          revives: 'revives',
-          bolas: 'bolas'
-        };
-      if (DV.length) {
-        const h = Math.min(...DV.map(a => a[1]));
-        add('estoque:repor:' + DV.map(a => a[0]).join(), 95 - h * 10, `${jun(DV.map(a => a[0]))} ${h < 1 / 60 ? DV.length > 1 ? 'acabaram' : 'acabou' : `${DV.length > 1 ? 'acabam' : 'acaba'} em ${dur(h * 36e5)}`}`, 'veja se o Repor itens do jogo compra', '', '', '', {
-          dica: 'O Repor itens do jogo está ligado, mas a lista dele não aparece nesta tela.\nConfira em Automações > Repor itens se este item está marcado.'
-        });
-      }
-      if (motivo || I.length) {
-        const h = I.length ? Math.min(...F.map(a => a.h)) : 0,
-          depois = I.length ? Math.min(...F.map(a => (a.tem + qt(a, H)) / a.taxa)) : 0;
-        const itens = [...I.map(a => ({
-          grupo: a.grupo,
-          nome: a.nome,
-          qtd: qt(a, H),
-          alvo: a.antes + qt(a, H)
-        })), ...SEM.map(grupo => ({
-          grupo
-        }))];
-        if (itens.length) add((motivo ? 'pausa:' : 'estoque:') + itens.map(a => a.grupo).join(), motivo ? 200 : 100 - h * 10, `Comprar ${jun(itens.map(a => a.nome || NG[a.grupo]))}`, motivo ? `a caça parou: ${motivo}` : h < 1 / 60 ? 'acabou: a caça está parada ou sem captura' : `acaba em ${dur(h * 36e5)}; comprando, dura ${dec(Math.floor(depois * 2) / 2)} h`, I.length ? `${I.map(a => `${pt(qt(a, H))} ${a.nome}`).join(' + ')} = ${g(custo(H))} de ouro (você tem ${g(ouro)})` : `na loja do jogo; você tem ${g(ouro)} de ouro`, 'Mostrar onde', guia('loja', itens), {
-          itens: F.flatMap(a => a.nomes),
-          dica: I.length ? (gasA?.g ? 'Estimado pelo uso da última hora, para durar até as 9h.' : 'Estimado pelo uso médio desta sessão.') + '\nA compra é sua: o painel só mostra onde clicar.' : undefined
-        });
-      }
-    }
-    {
-      const C = [],
-        nom = {
-          'poções': ['auto-potion', 'Usar Poções', 'pocoes', 'pocao'],
-          'revive': ['auto-revive', 'Usar Revive', 'revives', 'revive'],
-          'voltar à hunt': ['auto-voltar-hunt', 'Voltar à hunt', null, 'voltarHunt']
-        };
-      const tem = gr => !gr || chips(gr).some(c => c.q);
-      for (const n of des || []) {
-        const a = nom[n];
-        if (!a) continue;
-        const nv = amJ(a[3]),
-          cx = q('#' + a[0]);
-        if ((nv ? nv.luz === 'off' && !nv.trava : cx && !cx.disabled) && tem(a[2])) C.push(nv ? [a[3], {
-          'auto-potion': 'Poção',
-          'auto-revive': 'Revive',
-          'auto-voltar-hunt': 'Voltar à hunt'
-        }[a[0]]] : [a[0], a[1]]);
-      }
-      const bN = amJ('pokebola'),
-        sp = q('#auto-ball-sem-parar'),
-        bolas = Object.values(p.bolas || {}).reduce((a, v) => a + v, 0);
-      if ((bN ? bN.luz === 'off' && !bN.trava : sp && !sp.disabled && !sp.checked && !q('#auto-ball-captura')?.checked) && q('.tr-ativo.vip') && !b1?.ligada && !b2?.ligada && vontB()?.on !== false && firme('pssb', p.conta) && !bolas && !p.c?.capturas && hs >= 1 / 6 && (p.c?.abates || 0) >= 100 && tem('bolas')) C.push(bN ? ['pokebola', 'Pokebola'] : ['auto-ball-sem-parar', 'Lançar sem Parar']);
-      if (C.length) {
-        const bola = C.some(a => /ball|pokebola/.test(a[0])),
-          nova = !!amJ(C[0][0]);
-        add('auto:' + C.map(a => a[0]).join(), 90, `${nova ? 'Ligar' : 'Marcar'} ${C.map(a => a[1]).join(' e ')}`, bola ? `${pt(p.c.abates)} abates na sessão e nenhuma bola lançada` : 'a caça não para quando o pokémon cai', bola ? 'grátis: usa as bolas que você já tem' : 'grátis: usa o que está na mochila', 'Mostrar onde', guia('auto', C.map(a => [a[0], a[1]])), {
-          auto: 1
-        });
-      }
-    }
-    if (vipJ('passe') !== 'on' && q('#btn-passe.tem-premio')) add('passe', 40, 'Pegar o prêmio do Passe', '1 prêmio de hoje', 'grátis, menos de 1 min', 'Mostrar onde', guia('passe', 0));
-    if (conta && fo === 'xp') {
-      const S = le('pkp-sac-fim', {}),
-        b = fimB().find(b => b[3] === 'sacrificio');
-      if (b && S[conta]?.[0] !== b[0]) {
-        S[conta] = [b[0], b[2]];
-        guarda('pkp-sac-fim', S);
-      }
-      const [t, pc1] = b ? [b[0], b[2]] : S[conta] || [];
-      if (t && t - ag < 36e5 && ag - t < 864e5 && !(t > ag && !b)) add('sac:' + new Date(t).toDateString(), 60, t > ag ? 'Renovar o Sacrifício' : 'Refazer o Sacrifício', t > ag ? `mantém +${pc1}% de XP; acaba em ${dur(t - ag)}` : `volta a dar +${pc1}% de XP; acabou há ${dur(ag - t)}`, 'o jogo mostra o custo antes de resgatar', 'Mostrar onde', guia('sac', 0), {
-        sac: 1
-      });
-    }
-    const fraco = p.pn && p.pn < p.tn * .7 && p.tn - p.pn >= 10,
-      [fN, fV] = fraco && [...document.querySelectorAll('.eq-linha')].map(l => /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(q('.pl-nome,.ativo-nome', l)))).filter(Boolean).map(z => [AMB.__nomePk(z[1]), N(z[2])]).filter(([n, v]) => n !== p.pk && v >= Math.max(p.pn * 1.5, p.pn + 10) && v <= p.tn + 5).sort((a, b) => b[1] - a[1])[0] || [],
-      fT = `${p.pk} é Nv ${pt(p.pn)} e você, Nv ${pt(p.tn)}`;
-    if (fN) add('fraco', 97, `Troque para o ${fN}: ${p.pk} está fraco`, fT, `grátis; ${fN} é Nv ${pt(fV)}: clique nele na sua Equipe`, '', '', {
-      av: 1,
-      pk: fN,
-      dica: `${p.pk} está fraco\n${fN} tem nível bem mais alto e deve caçar melhor.\nSó um pokémon da equipe luta por vez.`
-    });
-    const com = p.tn < 150 || fraco,
-      a0 = fo === 'xp' && mc && mc.pk === p.pk ? mc.rota.find(f => f[8] > ag) : null,
-      onde = h => guia('mapa', {
-        nome: h[0],
-        regiao: mc.reg[h[1]]
-      });
-    if (a0 && com && !cn && !huntJ()) add('caca:' + a0[0] + a0[2], fraco ? 96 : 90, fraco ? fN ? `Ou cace ${a0[0]} com o ${p.pk}` : `${p.pk} está fraco: cace ${a0[0]}` : `Comece caçando ${a0[0]}`, fraco ? fT : `${g(a0[5] * 1e4)} de XP por hora (estimado)`, `grátis; Nv ${pt(a0[2])}, ${RG[mc.reg[a0[1]]] || mc.reg[a0[1]]}; ${a0[12] ? 'ele sobe rápido ali' : `fique até o Nv ${pt(a0[4])}`}`, 'Mostrar onde', onde(a0), {
-      caca: 1,
-      pk: a0[0],
-      ini: 'começar',
-      ...(fraco ? {
-        av: 1,
-        dica: `${fT}\n${a0[0]}: ${g(a0[5] * 1e4)} de XP por hora (estimado).\nEle ganha o mesmo XP que você, então alcança o seu nível aos poucos.`
-      } : {})
-    });
-    const nvC = NR((/n[ií]vel\s*([\d.]+)/i.exec(p.caca || '') || [])[1] || ''),
-      col = fo === 'ouro' ? 4 : 3;
-    if (mc && cn && (fo === 'xp' || fo === 'ouro') && mc.pk === p.pk && !huntJ()) {
-      const at = mc.L.find(h => h[0] === cn && h[2] === nvC && mc.reg[h[1]] !== 'outland'),
-        mb = a0 ? mc.L.find(h => h[0] === a0[0] && h[1] === a0[1] && h[2] === a0[2]) : mc.L.filter(h => h[2] <= p.tn && mc.reg[h[1]] !== 'outland' && h[col]).sort((a, b) => b[col] - a[col])[0];
-      const risco = !!at?.[8] && !at[col],
-        ref = risco ? col === 3 && xh ? xh / 1e4 : 0 : at?.[col] && Math.max(at[col], col === 3 && xh ? xh / 1e4 : 0);
-      if (mb?.[col] && (ref ? mb[col] >= ref * 1.1 : risco)) {
-        const gn = ref ? Math.round((mb[col] / ref - 1) * 100) : 0;
-        add('caca:' + mb[0] + mb[2], fraco ? 96 : risco ? 85 : 50 + Math.min(gn, 30), fraco ? fN ? `Ou cace ${mb[0]} com o ${p.pk}` : `${p.pk} está fraco: cace ${mb[0]}` : `Caçar ${mb[0]} em vez de ${cn}`, fraco ? `${fT}${risco ? `; pode desmaiar em ${cn} (estimado)` : ''}` : risco ? `Pode desmaiar em ${cn} (estimado)` : `${gn > 300 ? 'mais de 4x' : '+' + gn + '%'} de ${fo === 'ouro' ? 'ouro' : 'XP'} por hora (estimado)`, `grátis; Nv ${pt(mb[2])}, ${RG[mc.reg[mb[1]]] || mc.reg[mb[1]]}${a0 && com ? a0[12] ? '; ele sobe rápido ali' : `; fique até o Nv ${pt(a0[4])}` : ''}`, 'Mostrar onde', guia('mapa', {
-          nome: mb[0],
-          regiao: mc.reg[mb[1]]
-        }), {
-          caca: 1,
-          pk: mb[0],
-          de: cn,
-          ...(risco || fraco ? {
-            av: 1
-          } : {}),
-          ...(a0 && com ? {
-            ini: 'trocar'
-          } : {}),
-          dica: `Teste 5 minutos e compare o ${fo === 'ouro' ? 'ouro' : 'XP'} por hora.`
-        });
-      }
-    }
-    if (fraco && !fN && !huntJ() && !L.some(a => a.id.startsWith('caca:')) && a0 && cn) add('fraco', 96, `${p.pk} está fraco: ${a0[0] === cn ? `fique em ${cn}` : `cace ${a0[0]}`}`, fT, a0[0] === cn ? 'grátis; é a melhor caça segura para ele' : 'grátis; é a caça segura para ele', 'Mostrar onde', onde(a0), {
-      av: 1,
-      caca: 1,
-      pk: a0[0]
-    });
-    {
-      const c = fo === 'xp' && compraD(p),
-        tenho = b => b.preco <= N(T(q(b.moeda === 'gemas' ? '#tr-gemas' : '#tr-gold'))),
-        e = c ? eqM(d, p, metaN(d, p)) : null,
-        B = c ? c.L.filter(a => a.s >= 10 && tenho(a) && venceE(d, p, c, a, e)) : [],
-        R = B.some(a => a.moeda === 'gemas') ? B.filter(a => a.moeda === 'gemas') : B,
-        mg = Math.max(...R.map(a => a.s)),
-        a = R.filter(a => a.s >= mg - 5).sort((a, b) => a.preco - b.preco)[0];
-      if (a) {
-        const ge = a.moeda === 'gemas',
-          f = a.preco - N(T(q(ge ? '#tr-gemas' : '#tr-gold')));
-        const O = ge ? (c.T || c.L).filter(b => b.moeda === 'ouro' && b.s >= 10 && b.golpe <= 40 && tenho(b) && venceE(d, p, c, b, e)) : [],
-          mo = Math.max(...O.map(b => b.s)),
-          ouA = O.filter(b => b.s >= mo - 5).sort((a, b) => a.preco - b.preco)[0];
-        const alvo = metaN(d, p)?.alvo,
-          fimC = +(Object.keys(a.cam || {}).at(-1) || 0);
-        const ch = (b, nv) => chegaE(d, p, c, b, nv, e),
-          qd = qdC,
-          df = dfC,
-          ref = e ? e[0] : c.de,
-          falta = semE(d, p);
-        const tA = ch(a, alvo),
-          tF = fimC > (alvo || 0) ? ch(a, fimC) : null,
-          tM = [tA, tF].filter(z => z && z.dif >= 864e5),
-          pct = `+${a.s}% de XP por hora até o Nv ${pt(fimC || c.tn)} (estimado)`,
-          gan = tM[0] ? `Nv ${pt(tM[0].nv)} ${df(tM[0].dif)} (estimado)` : pct;
-        const NVt = [[alvo, tA], [fimC, tF]].filter(z => z[1]),
-          cel = (b, nv) => {
-            const z = ch(b, nv),
-              t = z && df(z.dif),
-              k = t.lastIndexOf(' mais ');
-            return `<div><b class="${!t ? '' : z.dif > 0 ? 'ok' : 'ct-n'}">${t ? t.slice(0, k) : 'quase igual'}</b><small>${t ? t.slice(k + 1) + ', ' : ''}${qd(z.novo)}</small></div>`;
-          };
-        const op = b => {
-          const gm = b.moeda === 'gemas',
-            t = N(T(q(gm ? '#tr-gemas' : '#tr-gold'))),
-            f = b.preco - t,
-            v = n => gm ? pt(n) : g(n);
-          return `<div class="cq ${gm ? 'gm' : 'ou'}" ${dc(`${b.nome} Nv ${pt(b.nivel)}\n+${b.s}% de XP por hora até o Nv ${pt(fimC || c.tn)}\nMaior golpe que leva: ${b.golpe}% da vida`)}><div class="cq-p"><img src="${gm ? '/img/moeda-gema.png' : '/assets/site/assets/ui/moeda-ouro.png'}" alt=""><div><b>${v(b.preco)} ${gm ? 'gemas' : 'ouro'}</b><small class="${f > 0 ? 'ct-n' : 'ok'}">${f > 0 ? `faltam ${v(f)}` : 'dá para comprar'}</small></div></div>${NVt.length ? NVt.map(z => cel(b, z[0])).join('') : `<div><b class="ok">+${b.s}%</b><small>de XP por hora</small></div>`}</div>`;
-        };
-        const nvL = (tM[0] || NVt[0]?.[1])?.nv,
-          linha = (b, i) => {
-            const gm = b.moeda === 'gemas',
-              f = b.preco - N(T(q(gm ? '#tr-gemas' : '#tr-gold'))),
-              v = n => gm ? pt(n) + ' gemas' : g(n) + ' ouro',
-              z = nvL && ch(b, nvL),
-              dt = z && df(z.dif),
-              quando = !nvL ? `+${b.s}% de XP por hora` : !dt ? 'quase o mesmo prazo' : (b.nome === a.nome ? 'chega ~' : '~') + dt.replace(' mais cedo', ' antes').replace(' mais tarde', ' depois') + (e ? ' que o ' + e[0] : '');
-            return `<span class="po"><span class="pc-ou">${i ? 'ou' : ''}</span><b class="pc ${gm ? 'gm' : 'ou'}"><img src="${gm ? '/img/moeda-gema.png' : '/assets/site/assets/ui/moeda-ouro.png'}" alt="">${v(b.preco)}</b><span>${b.nome === a.nome ? '' : x(b.nome) + ': '}${quando}</span><em class="pc-t ${f > 0 ? 'falta' : 'tem'}">${f > 0 ? 'faltam ' + v(f) : 'dá para comprar'}</em></span>`;
-          };
-        if (tM[0] || !NVt.length) add('compra:' + a.nome, 45 + Math.min(a.s, 30), e ? `${a.nome} passa do seu ${e[0]}` : `Trocar ${c.de} por ${a.nome}`, gan, `${ge ? pt(a.preco) + ' gemas' : g(a.preco) + ' de ouro'}${f > 0 ? `; faltam ${ge ? pt(f) : g(f)}` : ''}`, 'Ver opções', 'data-p="irCacas"', {
-          um: `<div class="cqs" style="--n:${NVt.length || 1}">${NVt.length ? `<div class="cq-c"><span>Se comprar agora</span>${NVt.map(z => `<span><b>${z[1] === tA ? 'Meta, ' : ''}Nv ${pt(z[0])}</b><small>${e ? 'com o ' + x(e[0]) : 'sem trocar'}, ${qd(z[1].antes)}</small></span>`).join('')}</div>` : ''}${op(a)}${ouA ? op(ouA) : ''}</div>`,
-          ops: linha(a, 0) + (ouA ? linha(ouA, 1) : ''),
-          sub: nvL ? (nvL === alvo ? 'meta ' : '') + 'Nv ' + pt(nvL) : '',
-          pk: a.nome,
-          de: ref,
-          dica: `${a.nome} Nv ${pt(a.nivel)} no lugar do ${ref}\n${e ? `Comparado com o ${e[0]}, o mais rápido que você já tem\n` : ''}Tempo estimado para a compra feita agora.${falta.length ? `\nAinda sem conta para: ${falta.join(', ')}. Compare antes de comprar.` : ''}\nA compra é sua: o painel só mostra o anúncio.`
-        });
-      }
-    }
-    const time = nivs();
-    const nao = le('pkp-passos-nao', {})[conta] || [],
-      V = L.filter(a => !nao.includes(a.id) && !(olN(p) && /^(compra|caca):/.test(a.id))).sort((a, b) => b.nota - a.nota),
-      Tp = V.slice(0, 3);
-    const und = PSSund && PSSund.conta === conta && ag < PSSund.ate ? `<p class="pss-u" role="status">Passo dispensado <button type="button" data-p="passoVolta">Desfazer</button></p>` : '';
-    const IC1 = {
-        pausa: 'pocao',
-        estoque: 'bolsa',
-        auto: 'engre',
-        passe: 'estrela',
-        sac: 'tempo'
-      },
-      li = (a, i) => `<li data-k="ps-${i}" ${a.ops ? 'class="op"' : ''} ${a.dica ? dc(a.dica) : ''}><b class="pss-n">${i + 1}</b>${a.pk ? pk(a.pk, Tp.length < 3 ? 52 : 36) : `<span class="pss-i">${ic(IC1[a.id.split(':')[0]] || 'rota')}</span>`}<div class="pss-t"><b>${x(a.t)}${a.sub ? ` <small>${a.sub}</small>` : ''}</b>${a.ops || `<p><span class="ok" ${a.av || /^(pausa|estoque):/.test(a.id) ? 'style="color:var(--p-av)"' : ''}>${x(a.ganho)}</span><span>${x(a.custo)}</span></p>`}</div>${a.botao ? `<button type="button" class="pss-b" ${a.attr}>${a.botao}</button>` : '<span></span>'}<button type="button" class="pss-x" data-p="passoNao" data-a="${x(a.id)}" aria-label="Dispensar: ${x(a.t)}" title="Não mostrar este passo">×</button></li>`;
-    const um = a => `<div class="pss-1" data-k="ps-0" ${a.dica ? dc(a.dica) : ''}><div class="pss-p">${a.pk ? `${a.de ? `<span class="ant">${pk(a.de, 52)}</span><span class="pss-s" aria-hidden="true">→</span>` : ''}<span class="nov">${pk(a.pk, 84, 'vivo')}</span>` : `<span class="nov">${ic(IC1[a.id.split(':')[0]] || 'rota')}</span>`}</div><div class="pss-t ${a.um ? 'larg' : ''}"><b>${x(a.t)}</b>${a.um || `<p class="gr ${a.av || /^(pausa|estoque):/.test(a.id) ? 'av1' : ''}">${x(a.ganho)}</p><p>${x(a.custo)}</p>`}<div class="pss-a">${a.botao ? `<button type="button" class="pss-b" ${a.attr}>${a.botao}</button>` : ''}<button type="button" class="pss-x" data-p="passoNao" data-a="${x(a.id)}" aria-label="Dispensar: ${x(a.t)}" title="Não mostrar este passo">×</button></div></div></div>`;
-    if (Tp.length === 1) return {
-      t: Tp,
-      n: 1,
-      p: 6.5,
-      h: `<section class="c pss" data-k="pss"><h4>${ic('rota')}O que melhorar agora${und}${!q('.tr-ativo.vip')&&Tp.some(a=>/^(pausa|estoque):/.test(a.id))?`<button type="button" class="aj" style="margin-left:auto" data-p="fora" aria-haspopup="dialog">${ic('tempo')}Vou sair</button>`:''}</h4>${um(Tp[0])}</section>`
-    };
-    return {
-      t: Tp,
-      n: Tp.length,
-      p: 6.5,
-      h: Tp.length ? `<section class="c pss" data-k="pss"><h4>${ic('rota')}O que melhorar agora${und || (V.length > 3 ? `<span>mais ${V.length - 3} depois</span>` : '')}${!q('.tr-ativo.vip')&&Tp.some(a=>/^(pausa|estoque):/.test(a.id))?`<button type="button" class="aj" style="margin-left:auto" data-p="fora" aria-haspopup="dialog">${ic('tempo')}Vou sair</button>`:''}</h4><ol class="pss-l n${Tp.length}">${Tp.map(li).join('')}</ol></section>` : und ? `<section class="pss-ok" data-k="pss">${und}</section>` : ''
-    };
-  };
   const passoRedo = () => {
     ant.h = '';
     setTimeout(passo, 0);
@@ -4503,50 +4131,11 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     xh,
     troca,
     d,
-    av,
-    des,
     cn,
-    L,
-    topo,
-    b1,
-    b2
+    L
   }, so) => {
-    let pss = {
-      t: [],
-      n: 0,
-      h: ''
-    };
-    try {
-      if (!so) pss = passosC({
-        p,
-        d,
-        cn,
-        xh,
-        b1,
-        b2,
-        des
-      });
-      delete ERC.passos;
-    } catch (e) {
-      ERC.passos = String(e?.message || e).slice(0, 120);
-    }
-    PSS = pss;
-    if (!so) PSSm = {
-      t: pss.t,
-      conta: p.conta,
-      em: Date.now(),
-      alvo: metaN(d, p)?.alvo
-    };
-    const pAuto = pss.t.some(a => a.auto),
-      pSac = pss.t.some(a => a.sac),
-      pCaca = pss.t.some(a => a.caca),
-      pItens = pss.t.find(a => a.itens)?.itens || [];
-    if (pAuto) {
-      const A2 = av.filter(a => !/^Automação do jogo desligada/.test(a));
-      topo = A2.length ? `<div class="av" role="status" data-k="av">${ic('aviso')}${A2.map(a => `<span>${x(a)}</span>`).join('')}</div>` : '';
-    }
     const ag = Date.now(),
-      o = [topo],
+      o = [],
       cd = (n, f) => {
         try {
           f();
@@ -4694,14 +4283,14 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     cd('próximas caças', () => {
       const ou = fo === 'ouro',
         PX = ou ? mc ? proxO(p, mc).slice(0, 4) : [] : (mc?.rota || []).filter(f => f[8] > ag).filter((f, i, A) => !i || f[5] > A[0][5]).slice(0, 5);
-      if (PX.length > (ou ? 0 : 1) && fo !== 'raro') prx = card('prx', 3, 'rota', 'Próximas caças', (ou ? '<span class="oq">só as que dão mais ouro</span> ' : '<span class="oq">XP faz subir de nível</span> ') + (ou && autoC()?.on ? '<span class="oq">Trocar sozinho segue o XP</span> ' : '') + (p.pn && p.pn < p.tn * .7 && p.tn - p.pn >= 10 && mc.pk === p.pk ? `<span class="est" style="color:var(--p-av)">${x(p.pk)} está fraco: Nv ${pt(p.pn)}</span>` : (z => z ? `<span class="est">estimado se ${z} agora</span>` : EST)(PSS.t.find(a => a.ini)?.ini)), (() => {
+      if (PX.length > (ou ? 0 : 1) && fo !== 'raro') prx = card('prx', 3, 'rota', 'Próximas caças', (ou ? '<span class="oq">só as que dão mais ouro</span> ' : '<span class="oq">XP faz subir de nível</span> ') + (ou && autoC()?.on ? '<span class="oq">Trocar sozinho segue o XP</span> ' : '') + (p.pn && p.pn < p.tn * .7 && p.tn - p.pn >= 10 && mc.pk === p.pk ? `<span class="est" style="color:var(--p-av)">${x(p.pk)} está fraco: Nv ${pt(p.pn)}</span>` : EST), (() => {
         const [a, ...R] = PX,
           vl = f => nu(ou ? f[6] * 1e3 : f[5] * 1e4),
           un = ou ? MOE + 'ouro/h' : 'XP/h',
           sb = f => ou ? '' : SB(f[5] * 1e4),
           ja = ou && a[3] <= p.tn,
           dq = (f, i) => dc(`${f[0]}, ${rg(f[1])}\n${i ? `${huntJ() ? 'O jogo troca sozinho' : 'Trocar'}: ${f[12] ? `quando ${p.pk} chegar ao Nv ${pt(f[12])}` : `no Nv ${pt(f[3])}`}` : `Ficar: ${R[0]?.[12] ? `até ${p.pk} chegar ao Nv ${pt(R[0][12])}` : `até o Nv ${pt(f[4])}`}`}\n${ou ? `Ouro por hora: ${g(f[6] * 1e3)}` : `XP por hora: ${g(f[5] * 1e4)}${SBt(f[5] * 1e4)}`}`);
-        const rep = !!cac && a[0] === cn || PSS.t.some(a => a.ini);
+        const rep = !!cac && a[0] === cn;
         return `<div class="px ${rep ? 'so' : ''}">${rep ? '' : `<div class="px-a" ${fic(a[0])} ${dq(a, ou && !ja ? 1 : 0)} style="--tp:${corT(tpL(a[9]))}"><span class="px-s">${pk(a[0], 56, 'vivo')}</span><div style="min-width:0"><b class="e">${x(a[0])}</b><div class="n">${vl(a)}<small>${un}</small></div>${sb(a)}<p class="e">${huntJ() ? 'o jogo troca sozinho' : ou ? ja ? 'troque agora' : `troque no Nv ${pt(a[3])}` : R[0]?.[12] ? `até ele ser Nv ${pt(R[0][12])}` : `fica até o Nv ${pt(a[4])}`}</p></div></div>`}<div class="px-r">${R.slice(0, 3).map((f, k) => `<div ${fic(f[0])} ${dq(f, 1)}><span class="px-n">${f[12] ? `ele no Nv ${pt(f[12])}` : `${p.tn < 150 ? 'no ' : ''}Nv ${pt(f[3])}`}</span>${pk(f[0], rep ? 64 : 34)}<b class="e">${x(f[0])}</b><span class="n">${vl(f)}<small>${un}</small></span>${sb(f)}<small class="e">${String(f[12] ? new Date(f[7]).toLocaleDateString('pt-BR', {
           day: '2-digit',
           month: '2-digit'
@@ -4755,21 +4344,20 @@ ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédi
     const CH = CHG(p.conta, chip),
       lido = c => c.t ? `\nLido há ${Math.max(1, Math.round((ag - c.t) / 6e4))} min` : '';
     const ritH = n => gasA?.g ? gasA.g[n] || 0 : hs > .2 ? (uso[n] || 0) / hs : 0,
-      est = CH.filter(c => !c.z && c.q && ritH(c.n) > 0 && c.q / ritH(c.n) < 1e3 && !pItens.includes(c.n)).map(c => ({
+      est = CH.filter(c => !c.z && c.q && ritH(c.n) > 0 && c.q / ritH(c.n) < 1e3).map(c => ({
         ...c,
         h: c.q / ritH(c.n)
       })).sort((a, b) => a.h - b.h).slice(0, 3),
       c2 = 2 * Math.PI * 20;
     let dura = null;
     cd('estoque', () => {
-      if (pItens.length && !est.length) return;
-      const bo = BO(b1, b2, p),
+      const bo = BO(),
         pard = c => bo && !bo.on && /ball$/i.test(c.n),
-        bB = bolaB(b1, b2, p),
-        noi = noiteH(p, CH, !!bo && !bo.on, pItens, ag); // Cada tipo tem o seu lugar: com tempo, só a quantidade, ou "lendo" enquanto o jogo não avisa.
+        bB = bolaJ(p),
+        noi = noiteH(p, CH, !!bo && !bo.on, ag); // Cada tipo tem o seu lugar: com tempo, só a quantidade, ou "lendo" enquanto o jogo não avisa.
       const solto = c => `<div ${dc(`${c.n}\nNa mochila: ${pt(c.q)}${lido(c)}\n${gasA?.g ? 'Quase não foi usado na última hora.' : 'O tempo que dura aparece depois de usar um pouco na caça.'}`)}><span class="anel">${c.i ? `<img src="${x(c.i)}" alt="">` : ic('pocao')}</span><span style="min-width:0"><span class="n">${pt(c.q)}</span><span class="q">${x(c.n)}</span></span></div>`,
         resto = CATE.map(([r, nm]) => {
-          if (est.some(c => r.test(c.n)) || pItens.some(n => r.test(n))) return '';
+          if (est.some(c => r.test(c.n))) return '';
           const c = CH.filter(c => c.q && r.test(c.n)).sort((a, b) => b.q - a.q)[0];
           if (c) return solto(c);
           return CH.some(c => r.test(c.n)) ? '' : `<div class="lendo" ${dc(`${nm}\nAinda lendo: a quantidade aparece quando o jogo avisar, ao usar na caça.`)}><span class="anel">${ic('pocao')}</span><span style="min-width:0"><span class="n d">lendo</span><span class="q">${nm}</span></span></div>`;
@@ -4883,30 +4471,8 @@ ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédi
     if (oG) {
       if (rit) rit.p = rit.q = 6;
       for (const [c, q] of [[dd, 1.75], [pas, pas?.q || 6.4], [dura, 3.6], [ven, 2.4]]) if (c) c.q = q;
-      const ps1 = pss.h ? {
-        ...pss,
-        p: 6,
-        q: 10
-      } : null;
-      return [topo, d ? '' : o.find(h => h.includes('data-k="esp"')) || '', fila('4 g4c oul', oG), fila('2 gs2 oul', [eqp, rit, luc]), fila('3 oul', ps1 ? [ps1, pas, dura, eqB] : [dd, pas, dura, ven, eqB])].join('');
+      return [d ? '' : o.find(h => h.includes('data-k="esp"')) || '', fila('4 g4c oul', oG), fila('2 gs2 oul', [eqp, rit, luc]), fila('3 oul', [dd, pas, dura, ven, eqB])].join('');
     }
-    if (pss.n) {
-      for (const [c, q] of [[dd, 1.75], [pas, pas?.q || 6.4], [dura, 3.6], [ven, 2.4], [ac, 3.9]]) if (c) c.q = q;
-      const meio = eqp ? [eqp, rit, luc] : [rit, luc, pCaca ? null : cac, prx];
-      if (rit) rit.p = rit.q = 4;
-      return [topo, d ? '' : o.find(h => h.includes('data-k="esp"')) || '', fila('1 s1', [{
-        ...pss,
-        q: 10
-      }, junta ? {
-        ...rit,
-        p: 7.2,
-        q: 4.6
-      } : meta && {
-        ...meta,
-        q: 4.6
-      }]), fila('2 gs2 s2', junta ? meio.filter(c => c !== rit) : meio), fila(3, [dd, pas, dura, ven, eqB, ac])].join('');
-    }
-    if (pss.h) o.splice(1, 0, pss.h);
     for (const [c, q] of [[dd, 1.75], [pas, pas?.q || 6.4], [dura, 3.6], [ven, 2.4], [ac, 3.9]]) if (c) c.q = q;
     o.push(fila(3, [dd, pas, dura, ven, eqB, ac]));
     return o.join('');
@@ -5036,16 +4602,15 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
   };
   const cacas = ({
     p,
-    topo,
     cn,
     d
   }) => {
-    if (!CA || CA.conta !== p.conta) return topo + `<div class="vz" data-k="esp" style="justify-content:center">${ic('mapa')}<span>${AV.erroCaca() || 'Calculando as caças'}</span></div>`;
+    if (!CA || CA.conta !== p.conta) return `<div class="vz" data-k="esp" style="justify-content:center">${ic('mapa')}<span>${AV.erroCaca() || 'Calculando as caças'}</span></div>`;
     const tn = p.tn || CA.nv,
       ab = CA.L.filter(h => h[2] <= tn && h[3] && CA.reg[h[1]] !== 'outland').sort((a, b) => G().foco === 'ouro' ? b[4] - a[4] : b[3] - a[3]),
       r = ab[0],
-      o = [topo];
-    if (!r) return topo + `<div class="vz" data-k="esp" style="justify-content:center">${ic('mapa')}<span>${x(CA.aviso || 'Nenhuma caça para mostrar ainda')}</span></div>`;
+      o = [];
+    if (!r) return `<div class="vz" data-k="esp" style="justify-content:center">${ic('mapa')}<span>${x(CA.aviso || 'Nenhuma caça para mostrar ainda')}</span></div>`;
     const oN = olN(p),
       oI = String(CA.reg.indexOf('outland')),
       oT = oN ? cacasO({
@@ -5288,12 +4853,11 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     return `<div class="bm" ${dc(`Tempo até cada bônus\n${a ? `${med ? 'Pelo seu ritmo nesta sessão' : `Estimado para o seu ${CA.pk}`}: perto de ${pt(+a.toPrecision(2))} derrotados por hora\n${BMR.map(m => `${g(m[0])} (+${m[1]}): ${n[0] >= m[0] ? 'já conseguiu' : bsH((m[0] - n[0]) / a)}`).join('\n')}\nConta só o tempo caçando este pokémon` : h[2] > nivelAg ? `O tempo aparece quando você chegar ao nível ${pt(h[2])}` : `Seu ${CA.pk} ainda não vence este pokémon`}`)}>${BMR.map(m => `<span class="${n[0] >= m[0] ? 'ok' : ''}"><small>${g(m[0])}</small><b>${n[0] >= m[0] ? 'feito' : a ? bsH((m[0] - n[0]) / a).replace('menos de ', '<').replace('mais de ', '+') : '–'}</b></span>`).join('')}</div>`;
   };
   const bestiario = ({
-    p,
-    topo
+    p
   }) => {
-    if (!CA || CA.conta !== p.conta) return topo + `<div class="vz" data-k="esp" style="justify-content:center">${ic('livro')}<span>${AV.erroCaca() || 'Preparando o Bestiário'}</span></div>`;
+    if (!CA || CA.conta !== p.conta) return `<div class="vz" data-k="esp" style="justify-content:center">${ic('livro')}<span>${AV.erroCaca() || 'Preparando o Bestiário'}</span></div>`;
     const op = (v, t, s) => `<option value="${v}"${s ? ' selected' : ''}>${x(t)}</option>`;
-    return topo + `<section class="c bst" data-k="bst" data-fixo><h4>${ic('livro')}Bestiário<b class="bq"></b><span class="mf"><label>${ic('lupa')}<input type="text" placeholder="Buscar" aria-label="Buscar pokémon" autocomplete="off" spellcheck="false"></label><select data-b="t" aria-label="Tipo">${op('', 'Todos os tipos')}${CA.tp.map(a => [a, NT[a] || a]).sort((a, b) => a[1].localeCompare(b[1])).map(a => op(...a)).join('')}</select><select data-b="r" aria-label="Região">${op('', 'Todas as regiões')}${CA.reg.map((a, i) => op(i, RG[a] || a)).join('')}</select><select data-b="o" aria-label="Ordem"></select><button type="button" data-bf>Só os que consigo caçar</button></span></h4><div class="bs"></div><div class="bl rol" tabindex="0" role="group" aria-label="Lista de pokémon"><div class="bh"></div></div></section>`;
+    return `<section class="c bst" data-k="bst" data-fixo><h4>${ic('livro')}Bestiário<b class="bq"></b><span class="mf"><label>${ic('lupa')}<input type="text" placeholder="Buscar" aria-label="Buscar pokémon" autocomplete="off" spellcheck="false"></label><select data-b="t" aria-label="Tipo">${op('', 'Todos os tipos')}${CA.tp.map(a => [a, NT[a] || a]).sort((a, b) => a[1].localeCompare(b[1])).map(a => op(...a)).join('')}</select><select data-b="r" aria-label="Região">${op('', 'Todas as regiões')}${CA.reg.map((a, i) => op(i, RG[a] || a)).join('')}</select><select data-b="o" aria-label="Ordem"></select><button type="button" data-bf>Só os que consigo caçar</button></span></h4><div class="bs"></div><div class="bl rol" tabindex="0" role="group" aria-label="Lista de pokémon"><div class="bh"></div></div></section>`;
   };
   // Só os cartões à vista existem na página: a lista tem mais de mil pokémon.
   const listaB = forca => {
@@ -6735,7 +6299,7 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
         window.dispatchEvent(new Event('resize'));
       }
     },
-    poeJan = des => {
+    poeJan = () => {
       ligaE();
       const a = q('#p-auto'),
         c = q('#p-chat'),
@@ -6790,8 +6354,6 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
         const k = q('#btn-amigos');
         if (k && jaB.previousElementSibling !== k) k.after(jaB);
       }
-      a.toggleAttribute('data-pkp-al', !!des.length);
-      q('#btn-config')?.toggleAttribute('data-pkp-al', !!des.length);
       ligaMd();
       janAt();
     };
@@ -7620,7 +7182,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       {
         p
       } = m;
-    poeJan(m.des);
+    poeJan();
     if (H.classList.contains('modo-imersivo') || H.classList.contains('modo-economia')) return;
     if (!faixa?.isConnected) {
       faixa = document.createElement('div');
@@ -7944,7 +7506,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       const fora = aba === 'jogo';
       const ab = fora ? 'topo' : 'tudo';
       if (H.getAttribute('data-pkp-aberto') !== ab) H.setAttribute('data-pkp-aberto', ab);
-      poeJan(ant.des || []);
+      poeJan();
       const P0 = host.offsetParent.getBoundingClientRect(),
         z = P0.width / host.offsetParent.offsetWidth || 1,
         R = s => {
@@ -7993,10 +7555,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
         width: ar.w / zf + 'px',
         height: (ar.h - fx) / zf + 'px'
       });
-      let m = {
-          des: ant.des,
-          av: []
-        },
+      let m,
         vA = abaR(),
         falha = null,
         leu = false;
@@ -8008,13 +7567,12 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
           cofreSelos(m.d);
           poeRS();
         } catch {}
-        ant.des = m.des;
         ouveC();
         vA = abaR();
         leu = true;
         {
           host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();
-          host.classList.toggle('aperta', (ar.h - fx) / zf < (m.av.length ? 605 : 570));
+          host.classList.toggle('aperta', (ar.h - fx) / zf < 570);
           for (let i = 0, z = 0; i < 2 && z < 12; i++, z++) {
             const c = vA === 'cacas' ? cacas(m) : vA === 'bestiario' ? bestiario(m) : geral(m, fora),
               h = (Object.keys(ERC).length ? '<div data-k="erro" role="alert" style="flex:none;font-size:12.5px;line-height:1.3;text-align:center;color:var(--p-av)"><b>Uma parte desta aba deu erro.</b> O resto continua funcionando.</div>' : '') + rs(grade(c));
@@ -8312,7 +7870,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       bon = Object.entries(a.fi || {}).filter(([k, v]) => BN[k] && v[0] > a.t && v[0] <= b.t && !(b.fi?.[k]?.[0] > v[0] + 6e4)),
       p = js(() => lerP()) || {},
       rec = Date.now() - b.t < 36e5,
-      noi = rec ? noiteH(p, CH, false, [], Date.now()) : '';
+      noi = rec ? noiteH(p, CH, false, Date.now()) : '';
     return cab(`${dia(a.t)} ${hm(a.t)} até ${qdo(b.t)} · ${dur(b.t - a.t)}`) + `<div class="fo rol" data-k="fo"><div class="fo-e ${est[0]}">${ic(est[1])}<span><b>${est[2]}</b><small>${est[3]}</small></span></div>
 <div class="fo-g">${bl(ic('pessoa'), 'Treinador', `Nv ${pt(b.tn)}`, nv(dn), `Treinador\nQuando você saiu: Nv ${pt(a.tn)}\nQuando voltou: Nv ${pt(b.tn)}`)}${bl(pk(b.pk, 44), x(b.pk || 'Pokémon'), b.pn ? `Nv ${pt(b.pn)}` : 'não vi', mesmo ? a.pn && b.pn ? nv(dp) : 'não vi o nível de antes' : S.tp?.length ? `entrou ${as(S.tp.at(-1)[0])}, no lugar do ${x(S.tp.at(-1)[1])}` : `antes era o ${x(a.pk || 'outro')}`, mesmo ? `${b.pk}\nQuando você saiu: Nv ${pt(a.pn)}\nQuando voltou: Nv ${pt(b.pn)}` : `Pokémon que estava caçando\n${(S.tp || []).map(t => `Até ${qdo(t[0])}: ${t[1]}, Nv ${pt(t[2])}`).join('\n')}`)}
 ${bl('<img class="fo-m" src="/assets/site/assets/ui/moeda-ouro.png" alt="">', tot < 0 ? 'Ouro: gastou mais do que ganhou' : 'Ouro que sobrou', `<span class="${tot < 0 ? 'ruim' : ''}">${mi && '<small>pelo menos</small> '}${nu(tot)}</span>`, 'já sem bolas e poções', `Ouro da caça\nSelvagens: ${pt(S.g)}\nCapturas vendidas: ${pt(S.v)}\nBolas, poções e revives usados: −${pt(gas)}\nSobrou: ${pt(tot)}${semP.length ? `\nSem preço, fora da conta: ${semP.join(', ')}` : ''}${S.pc ? '\nFaltam capturas na lista do jogo: a venda pode ser maior.' : ''}\n@nao Não é o saldo da conta\nCompras e vendas feitas por você não entram.`)}
@@ -8844,7 +8402,7 @@ ${TR.length || S.bu.length ? `<section><h5>${TR.length ? 'Trocas de caça' : 'O 
     pgSai();
     document.querySelectorAll('[data-pkp-bom]').forEach(e => e.removeAttribute('data-pkp-bom'));
   };
-  return{passo,farm(){const p=js(()=>lerP());if(!p?.conta||!p.tn)return null;const c=p.c||{},ch='pkp-mshiny:'+p.conta,V=+c.shiniesVistos||0,P=+c.shinies||0,ms=c.ms||0;let S=le(ch,null);if(!S)S={v:V,p:P,de:Date.now()-ms};else{const z=ms<S.ms-5e3||V<S.uv||P<S.up;S={...S,v:S.v+(z?V:V-S.uv),p:S.p+(z?P:P-S.up)}}S={...S,uv:V,up:P,ms};const j=JSON.stringify(S);if(!p.c)return null;if(j!==localStorage.getItem(ch))guarda(ch,S);const{L,A}=diTudo(p.conta),T=[...L,...(A?[A]:[])],i=OUK.map((k,n)=>T.reduce((s,a)=>s+(a.i?.[n]||0),0)),g=precoG().p,d=T.map(a=>a.de).filter(Boolean);return{c:p.conta,sv:S.v,sp:S.p,sde:S.de,i,pg:OUK.map(k=>(g[k]||0)*.85),g:i.reduce((s,n,k)=>s+n*(g[OUK[k]]||0),0)*.85,ode:d.length?Math.min(...d):0}},tema:()=>{TM={...TM,...le('pkp-tm',{})};pintaTM(true);poeCor();ant.h='';passo()},resumo(){colhe();const m=leTela();let ps=[];try{ps=passosC(m).t||[]}catch{}const v=f=>{try{return f()}catch{return null}},p=m.p,hs=(p.c?.ms||0)/36e5;return{p,xh:m.xh,l:lucro(p),av:m.av,ps,g,pt,dur,sb:SBn(m.xh),bx:bxT(),mt:v(()=>{const z=m.d&&p.tn?metaN(m.d,p):null;return z?{alvo:z.alvo,t:z.prev?dia(z.prev[1]).replace(/^\S+ (?=\d)/,''):'',h:z.prev&&/^(hoje|amanhã)$/.test(dia(z.prev[1]))?hm(z.prev[1]):'',n:z.titulo||''}:null}),es:v(()=>{const uso={};for(const[k,n]of[...Object.entries(p.bolas||{}),...Object.entries(p.pocoes||{}),...Object.entries(p.revives||{})]){const o=p.itens?.[k]?.[0];if(o)uso[o]=n}const r=n=>gasA?.g?gasA.g[n]||0:hs>.2?(uso[n]||0)/hs:0;return CHG(p.conta,CHP()).filter(c=>!c.z&&c.q&&r(c.n)>0).map(c=>({n:c.n,q:c.q,h:c.q/r(c.n)})).sort((a,b)=>a.h-b.h)[0]||null}),di:v(()=>{const z=q('#eco-dia'),k=[...(q('.tipo',z)?.classList||[])].find(a=>NT[a]);return z&&!z.hidden&&k?{n:NT[k],f:T(q('.eco-dia-tempo',z)).replace(/^.* em /,'')}:null}),ou:v(()=>p.ouro??N(T(q('#tr-gold')))),ge:v(()=>T(q('#tr-gemas'))),xs:p.c?.xpTreinador||0,se:v(()=>{const ag=Date.now(),a=(agenda(m.d,p,ag),AGL).filter(a=>a.quando>ag).sort((a,b)=>a.quando-b.quando)[0];return a?{n:a.titulo,t:dur(a.quando-ag)}:null}),mc:v(()=>{if(G().foco==='ouro')return null;const L=(m.d?.cacas||[]).map(a=>{const z=/^(.*?) \(Nv ([\d.]+)\)$/.exec(a[0]);return{n:z?z[1]:a[0],nv:z?z[2]:'',v:a[1]}}).filter(a=>a.n!==m.cn);return L.sort((a,b)=>b.v-a.v)[0]||null})}},foco:()=>G().foco||'xp',
+  return{passo,farm(){const p=js(()=>lerP());if(!p?.conta||!p.tn)return null;const c=p.c||{},ch='pkp-mshiny:'+p.conta,V=+c.shiniesVistos||0,P=+c.shinies||0,ms=c.ms||0;let S=le(ch,null);if(!S)S={v:V,p:P,de:Date.now()-ms};else{const z=ms<S.ms-5e3||V<S.uv||P<S.up;S={...S,v:S.v+(z?V:V-S.uv),p:S.p+(z?P:P-S.up)}}S={...S,uv:V,up:P,ms};const j=JSON.stringify(S);if(!p.c)return null;if(j!==localStorage.getItem(ch))guarda(ch,S);const{L,A}=diTudo(p.conta),T=[...L,...(A?[A]:[])],i=OUK.map((k,n)=>T.reduce((s,a)=>s+(a.i?.[n]||0),0)),g=precoG().p,d=T.map(a=>a.de).filter(Boolean);return{c:p.conta,sv:S.v,sp:S.p,sde:S.de,i,pg:OUK.map(k=>(g[k]||0)*.85),g:i.reduce((s,n,k)=>s+n*(g[OUK[k]]||0),0)*.85,ode:d.length?Math.min(...d):0}},tema:()=>{TM={...TM,...le('pkp-tm',{})};pintaTM(true);poeCor();ant.h='';passo()},resumo(){colhe();const m=leTela();const v=f=>{try{return f()}catch{return null}},p=m.p,hs=(p.c?.ms||0)/36e5;return{p,xh:m.xh,l:lucro(p),g,pt,dur,sb:SBn(m.xh),bx:bxT(),mt:v(()=>{const z=m.d&&p.tn?metaN(m.d,p):null;return z?{alvo:z.alvo,t:z.prev?dia(z.prev[1]).replace(/^\S+ (?=\d)/,''):'',h:z.prev&&/^(hoje|amanhã)$/.test(dia(z.prev[1]))?hm(z.prev[1]):'',n:z.titulo||''}:null}),es:v(()=>{const uso={};for(const[k,n]of[...Object.entries(p.bolas||{}),...Object.entries(p.pocoes||{}),...Object.entries(p.revives||{})]){const o=p.itens?.[k]?.[0];if(o)uso[o]=n}const r=n=>gasA?.g?gasA.g[n]||0:hs>.2?(uso[n]||0)/hs:0;return CHG(p.conta,CHP()).filter(c=>!c.z&&c.q&&r(c.n)>0).map(c=>({n:c.n,q:c.q,h:c.q/r(c.n)})).sort((a,b)=>a.h-b.h)[0]||null}),di:v(()=>{const z=q('#eco-dia'),k=[...(q('.tipo',z)?.classList||[])].find(a=>NT[a]);return z&&!z.hidden&&k?{n:NT[k],f:T(q('.eco-dia-tempo',z)).replace(/^.* em /,'')}:null}),ou:v(()=>p.ouro??N(T(q('#tr-gold')))),ge:v(()=>T(q('#tr-gemas'))),xs:p.c?.xpTreinador||0,se:v(()=>{const ag=Date.now(),a=(agenda(m.d,p,ag),AGL).filter(a=>a.quando>ag).sort((a,b)=>a.quando-b.quando)[0];return a?{n:a.titulo,t:dur(a.quando-ag)}:null}),mc:v(()=>{if(G().foco==='ouro')return null;const L=(m.d?.cacas||[]).map(a=>{const z=/^(.*?) \(Nv ([\d.]+)\)$/.exec(a[0]);return{n:z?z[1]:a[0],nv:z?z[2]:'',v:a[1]}}).filter(a=>a.n!==m.cn);return L.sort((a,b)=>b.v-a.v)[0]||null})}},foco:()=>G().foco||'xp',
     dados(o) {
       recebe(o);
       passo();

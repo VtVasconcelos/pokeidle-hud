@@ -82,7 +82,7 @@ const avisa = async () => {
 <div role="status"><p style="margin:0"><b></b><span>Baixe, extraia por cima da mesma pasta e clique em Já extraí.</span></p><a href="https://github.com/VtVasconcelos/pokeidle-hud/releases/latest/download/pokeidle-hud.zip" target="_blank" rel="noreferrer">Baixar</a><button class="ja">Já extraí</button><button class="x" aria-label="Fechar o aviso">×</button></div>`;
     raiz.querySelector('b').textContent = `Saiu a versão ${nova} do PokeIdle HUD`;
     raiz.querySelector('.ja').onclick = () => { try { chrome.runtime.sendMessage({recarrega: 1}).catch(() => {}); } catch {} };
-    raiz.querySelector('.x').onclick = () => { caixa.remove(); chrome.storage.local.set({versaoFechada: nova}); };
+    raiz.querySelector('.x').onclick = () => { caixa.remove(); try { chrome.storage.local.set({versaoFechada: nova}).catch(() => {}); } catch {} };
     document.body.append(caixa);
   } catch {}
 };

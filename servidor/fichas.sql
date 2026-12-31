@@ -125,3 +125,18 @@ grant execute on function public.guarda_equipe(text, text, jsonb), public.apaga_
 
 commit;
 -- Dados mandados pelo público podem ser falsos, inclusive o código do treinador: confira antes de usar.
+
+-- 31/12/2026: o mesmo pokémon enviado de novo pelo mesmo navegador atualiza a linha que já existe, em vez de criar outra.
+create index if not exists fichas_chave_pokemon on public.fichas (chave, pokemon_id, recebida_em desc) where chave is not null;
+create or replace function public.ficha_atualiza() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.chave is null then return new; end if;
+  update public.fichas set recebida_em = now(), especie = new.especie, nivel = new.nivel, iv = new.iv, qualidade = new.qualidade,
+    potencia = new.potencia, shiny = new.shiny, treinador = coalesce(new.treinador, treinador)
+  where n = (select f.n from public.fichas f where f.chave = new.chave and f.pokemon_id = new.pokemon_id order by f.recebida_em desc limit 1);
+  if found then return null; end if;
+  return new;
+end $$;
+revoke all on function public.ficha_atualiza() from public, anon, authenticated;
+create trigger ficha_atualiza before insert on public.fichas for each row execute function public.ficha_atualiza();

@@ -549,7 +549,7 @@ html[data-pkp-aberto] #eco-cofre :is(.eco-item,.eco-pk)[data-pkp-p]::before{cont
 #pkp .c.achado.tem-par{display:flex;flex-direction:column}#pkp .c.achado.tem-par>.acd{flex:none}#pkp .cofp{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;height:26px;overflow:hidden;margin-top:4px;font-size:12px;font-weight:600}#pkp .cofp>b{color:var(--p-av)}#pkp .cofp>span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}#pkp .cofp img{width:13px;height:13px;object-fit:contain}#pkp .cofp>span>:first-child{width:22px;height:22px}
 /* coluna direita recolhida: sai da vista mas continua montada e atualizando */
 /* Automações e Chat do jogo: botões no menu de cima; a coluna da direita sai e o chat abre em janela no centro */
-@media (min-width:1101px){html[data-pkp-jan]:not(.mobile,.modo-imersivo) .app{--col-dir:0px;grid-template-columns:288px minmax(0,1fr);transition:none}html[data-pkp-jan]:not(.mobile,.modo-imersivo) .col.dir{position:fixed;left:0;top:0;width:0;height:0;padding:0;overflow:visible}html[data-pkp-jan]:not(.mobile,.modo-imersivo) .palco-moldura{margin-right:0!important}html[data-pkp-jan] .menu-topo>#p-auto#p-auto{all:unset;position:relative;flex:1 1 auto;min-width:0;max-width:190px;height:62px;display:flex;cursor:pointer}html[data-pkp-jan] .menu-topo>#p-auto#p-auto::before,html[data-pkp-jan] .menu-topo>#p-auto#p-auto::after,html[data-pkp-jan] .menu-topo>#p-auto#p-auto>#auto-corpo,html[data-pkp-jan] .menu-topo #btn-auto-toggle,html[data-pkp-jan] .menu-topo>#p-auto#p-auto h3>span:first-child{display:none!important}html[data-pkp-jan] .menu-topo>#p-auto#p-auto .painel-cab{all:unset;display:flex;flex:1;min-width:0}html[data-pkp-jan] .menu-topo>#p-auto#p-auto h3{all:unset;pointer-events:none}html[data-pkp-jan] .menu-topo #btn-auto-abrir{display:flex!important;flex:1 1 auto;width:auto;max-width:none;margin:0}html[data-pkp-jan] .menu-topo :is(#btn-auto-abrir,#pkp-bchat) svg{flex:none;width:20px;height:20px}html[data-pkp-jan] .menu-topo #btn-auto-abrir::after{content:"Automações"}html[data-pkp-jan] .menu-topo #pkp-bchat{position:relative}html[data-pkp-jan] .menu-topo #auto-cnt,#pkp-bchat i{position:absolute;z-index:2;right:5px;top:4px;padding:1px 5px;border-radius:9px;font:700 10.5px/14px Barlow,"Segoe UI",sans-serif;color:var(--p-txt);background:var(--p-alto);text-shadow:none}#pkp-bchat i:empty{display:none}#pkp-bchat i{background:#7a4fb5;color:#fff}html[data-pkp-jan] .menu-topo>#p-auto#p-auto[data-pkp-al] #auto-cnt{background:var(--p-av);color:#1c1300}html[data-pkp-jan] .col.dir>#p-chat{display:none}html[data-pkp-jan=chat] .col.dir>#p-chat{display:flex!important;position:fixed;z-index:39;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 40px));height:min(720px,calc(100% - 60px));margin:0;box-sizing:border-box;box-shadow:0 24px 70px #000c}html[data-pkp-jan=chat] .col.dir{z-index:39!important}html[data-pkp-jan=chat] #chat-ignorados-btn{font-size:0!important}html[data-pkp-jan=chat] #chat-ignorados-btn>*{display:none}html[data-pkp-jan=chat] #chat-ignorados-btn::before{content:"🚫";font-size:12px}#pkp-jan{display:none}html[data-pkp-jan=chat] #pkp-jan{display:block;position:fixed;inset:0;z-index:38;background:#0009}html[data-pkp-jan=chat] #btn-chat-toggle{display:grid;place-items:center;border-radius:6px}html[data-pkp-jan=chat] #btn-chat-toggle>*{display:none!important}html[data-pkp-jan=chat] #btn-chat-toggle::after{content:"×";font:700 20px/1 Barlow,"Segoe UI",sans-serif}}
+@media (min-width:1101px){html[data-pkp-jan]:not(.mobile,.modo-imersivo) .app{--col-dir:0px;grid-template-columns:calc(288px*var(--pkp-zl,1)) minmax(0,1fr);transition:none}html[data-pkp-jan]:not(.mobile,.modo-imersivo) .col.dir{position:fixed;left:0;top:0;width:0;height:0;padding:0;overflow:visible}html[data-pkp-jan]:not(.mobile,.modo-imersivo) .palco-moldura{margin-right:0!important}html[data-pkp-jan] .menu-topo>#p-auto#p-auto{all:unset;position:relative;flex:1 1 auto;min-width:0;max-width:190px;height:62px;display:flex;cursor:pointer}html[data-pkp-jan] .menu-topo>#p-auto#p-auto::before,html[data-pkp-jan] .menu-topo>#p-auto#p-auto::after,html[data-pkp-jan] .menu-topo>#p-auto#p-auto>#auto-corpo,html[data-pkp-jan] .menu-topo #btn-auto-toggle,html[data-pkp-jan] .menu-topo>#p-auto#p-auto h3>span:first-child{display:none!important}html[data-pkp-jan] .menu-topo>#p-auto#p-auto .painel-cab{all:unset;display:flex;flex:1;min-width:0}html[data-pkp-jan] .menu-topo>#p-auto#p-auto h3{all:unset;pointer-events:none}html[data-pkp-jan] .menu-topo #btn-auto-abrir{display:flex!important;flex:1 1 auto;width:auto;max-width:none;margin:0}html[data-pkp-jan] .menu-topo :is(#btn-auto-abrir,#pkp-bchat) svg{flex:none;width:20px;height:20px}html[data-pkp-jan] .menu-topo #btn-auto-abrir::after{content:"Automações"}html[data-pkp-jan] .menu-topo #pkp-bchat{position:relative}html[data-pkp-jan] .menu-topo #auto-cnt,#pkp-bchat i{position:absolute;z-index:2;right:5px;top:4px;padding:1px 5px;border-radius:9px;font:700 10.5px/14px Barlow,"Segoe UI",sans-serif;color:var(--p-txt);background:var(--p-alto);text-shadow:none}#pkp-bchat i:empty{display:none}#pkp-bchat i{background:#7a4fb5;color:#fff}html[data-pkp-jan] .menu-topo>#p-auto#p-auto[data-pkp-al] #auto-cnt{background:var(--p-av);color:#1c1300}html[data-pkp-jan] .col.dir>#p-chat{display:none}html[data-pkp-jan=chat] .col.dir>#p-chat{display:flex!important;position:fixed;z-index:39;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 40px));height:min(720px,calc(100% - 60px));margin:0;box-sizing:border-box;box-shadow:0 24px 70px #000c}html[data-pkp-jan=chat] .col.dir{z-index:39!important}html[data-pkp-jan=chat] #chat-ignorados-btn{font-size:0!important}html[data-pkp-jan=chat] #chat-ignorados-btn>*{display:none}html[data-pkp-jan=chat] #chat-ignorados-btn::before{content:"🚫";font-size:12px}#pkp-jan{display:none}html[data-pkp-jan=chat] #pkp-jan{display:block;position:fixed;inset:0;z-index:38;background:#0009}html[data-pkp-jan=chat] #btn-chat-toggle{display:grid;place-items:center;border-radius:6px}html[data-pkp-jan=chat] #btn-chat-toggle>*{display:none!important}html[data-pkp-jan=chat] #btn-chat-toggle::after{content:"×";font:700 20px/1 Barlow,"Segoe UI",sans-serif}}
 /* Menu de cima: baixo e só com ícones; com o mouse ou o teclado cresce por cima do painel até o tamanho do jogo, e o nome do botão aparece.
    A caixa dele nunca muda de altura: o jogo observa essa altura e recalcularia a página a cada quadro. Só o fundo (::after) e o recorte dos botões animam. Vale mesmo com os efeitos do Windows desligados: pedido do usuário. */
 @media (min-width:1101px) and (hover:hover){html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo{z-index:6;box-sizing:border-box;height:52px;padding:5px 8px;align-items:flex-start;background:none!important;box-shadow:none!important;overflow:visible}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:52px;border-radius:12px;background:var(--p-fundo);box-shadow:var(--p-mold);transition:height .3s cubic-bezier(.22,.8,.3,1)!important;pointer-events:none}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo:is(:hover,[data-pkp-fv])::after{height:82px}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo>button,html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo>#p-auto#p-auto{flex:1 1 0!important;height:67px}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo>#p-auto#p-auto{flex-basis:6px!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo #btn-auto-abrir{height:100%;background:var(--p-bot)!important;color:var(--p-bott)!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button:not(#btn-auto-toggle){clip-path:inset(0 0 25px 0 round 9px);transition:clip-path .3s cubic-bezier(.22,.8,.3,1),background-color .2s!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo:is(:hover,[data-pkp-fv]) button:not(#btn-auto-toggle){clip-path:inset(0 0 0 0 round 9px)}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo #btn-auto-abrir:hover{background:var(--p-both)!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button:not(#btn-auto-toggle){flex-direction:column;justify-content:flex-start;gap:7px;padding:9px 3px 0;font-size:12px}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button:not(#btn-auto-toggle)>:first-child{width:24px!important;height:24px!important;margin:0}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button:not(#btn-auto-toggle)>:first-child>img{width:100%!important;height:100%!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button:not(#btn-auto-toggle)>:first-child{transform:none;transition:transform .3s cubic-bezier(.22,.8,.3,1)!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo:is(:hover,[data-pkp-fv]) button:not(#btn-auto-toggle)>:first-child{transform:translateY(2px)}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button>span,html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo #btn-auto-abrir::after{opacity:0;transform:translateY(8px);transition:opacity .24s ease,transform .3s cubic-bezier(.22,.8,.3,1)!important}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo button:not(#btn-auto-toggle):is(:hover,:focus-visible)>:first-child{transform:translateY(2px) scale(1.25)}html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo:is(:hover,[data-pkp-fv]) button>span,html[data-pkp-jan][data-pkp-on]:not(.mobile) .menu-topo:is(:hover,[data-pkp-fv]) #btn-auto-abrir::after{opacity:1;transform:translateY(2px)}}
@@ -859,6 +859,14 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 /* janela estreita */
 @container pkp (max-width:1040px){#pkp .ax-l{grid-auto-rows:minmax(27px,1fr)}#pkp .g{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));height:auto!important;flex:none!important}#pkp .g .c{min-height:104px}#pkp .g :is(.meta,.ritmo,.passos,.lg,.rota,.mapas,.agora){grid-column:1/-1}#pkp .g.g1{grid-template-columns:var(--cols);height:178px!important}#pkp .g.g1 :is(.meta,.ritmo){grid-column:auto}#pkp .g.g2{grid-template-columns:1fr 1fr}#pkp .g.g3{display:flex;flex-wrap:wrap}#pkp .g3>*{flex:1 1 150px}#pkp .g3>:is(.dura,.eqp){flex:2 1 290px}#pkp .g3>.achado{flex:2 1 318px}#pkp .g3>.venda{flex:1 1 215px}#pkp .g3>.passos{order:-1;flex:1 0 100%}#pkp .g .dia{min-height:104px}#pkp .anel{width:38px;height:38px}#pkp .ld{gap:4px}#pkp .ld>div{gap:6px}#pkp .g.g0{grid-template-columns:var(--cols);flex:1 1 140px!important}#pkp .g.g0 .c{grid-column:auto;min-height:0}#pkp .g :is(.lucro,.cacas){min-height:178px}#pkp .g :is(.agora,.rota){min-height:170px}#pkp .g .mapas{height:330px}}
 @container pkp (min-width:781px) and (max-width:1300px){#pkp .g.g0.tem-ritmo.tem-lucro{grid-template-columns:calc(50% - 4px) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);margin-bottom:-5px}#pkp .g.g0.tem-ritmo.tem-lucro>:is(.ritmo,.lucro){grid-row:1/3}#pkp .g.g0.tem-ritmo.tem-lucro>.dia{grid-column:3;grid-row:1;padding:5px 9px;min-height:0}#pkp .g.g0.tem-ritmo.tem-lucro>.c.achado{grid-column:3;grid-row:2;padding-top:5px;padding-bottom:5px}#pkp .g.g0.tem-ritmo.tem-lucro:not(.tem-achado)>.dia{grid-row:1/3}#pkp .g.g0.tem-ritmo.tem-lucro:not(.tem-dia)>.c.achado{grid-row:1/3}#pkp .g.g0.tem-ritmo.tem-lucro>.dia .co{gap:8px}#pkp .g.g0.tem-ritmo.tem-lucro>.dia .co>img{width:30px;height:30px}#pkp .g.g0.tem-ritmo.tem-lucro>.dia .co>span{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px}#pkp .g.g0.tem-ritmo.tem-lucro>.dia .t{width:100%;margin:0}#pkp .g.g0.tem-ritmo.tem-lucro>.dia .d{margin:0}#pkp .g.g0.tem-ritmo.tem-lucro>.dia .n{font-size:15px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .so-s .sh{gap:9px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .so-s .sh-p{width:44px;height:44px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .sh p{margin-top:0}#pkp .g.g0.tem-ritmo.tem-lucro>.achado h4{margin-bottom:2px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .so-r .rr{gap:1px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .so-r .rr-i{gap:1px 6px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .so-r .rr-i span{font-size:12.5px;gap:4px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .so-r .rr-i img{width:16px;height:16px}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .rr-u p{line-height:1.2}#pkp .g.g0.tem-ritmo.tem-lucro>.achado .acd{margin-top:0}}
+html[data-pkp-larga]:not(.mobile,.modo-imersivo) :is(.col.esq,.menu-topo,.eco-painel){zoom:var(--pkp-zl)}
+@media (min-width:1101px){html[data-pkp-larga]:not(.mobile,.modo-imersivo,[data-pkp-jan]) .app{grid-template-columns:calc(288px*var(--pkp-zl)) minmax(0,1fr) var(--col-dir,54px)}}
+:is(html[data-pkp-quadra],html[data-pkp-larga]) #pkp .ol>div{flex:1 0 auto;max-height:66px}html[data-pkp-quadra] .eco-saida-longo{display:none!important}html[data-pkp-quadra] .eco-saida-curto{display:inline!important}
+html[data-pkp-quadra] #pkp .g2:has(>:nth-child(3):last-child){grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);flex:2.3 1 480px}html[data-pkp-quadra] #pkp .g2:has(>:nth-child(3):last-child)>:first-child{grid-column:1/-1}html[data-pkp-quadra] #pkp .g2:has(>:nth-child(3):last-child)>:nth-child(3){grid-column:2/4}
+#pkp.alta .g.g3:not(.tem-venda):has(>.dia):has(>.dura):has(>.achado){grid-template-columns:repeat(6,minmax(0,1fr))!important}#pkp.alta .g.g3:not(.tem-venda):has(>.dia):has(>.dura):has(>.achado)>*{grid-column:1/-1!important}#pkp.alta .g.g3:not(.tem-venda):has(>.dia):has(>.dura):has(>.achado)>:is(.dia,.dura,.achado){grid-column:span 2!important}
+html[data-pkp-alta][data-pkp-aberto=topo] #eco-placar .eco-kpis{min-height:232px}
+#pkp.alta .g{flex:none}#pkp.alta .g.g1{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(200px,1fr);height:auto!important;flex:2 1 420px!important;max-height:640px}#pkp.alta .g.g2{flex:2 1 500px!important;max-height:760px;grid-template-rows:none;grid-auto-rows:minmax(220px,1fr)}#pkp.alta .g.g3{flex:1 1 300px!important;max-height:460px}#pkp.alta .g.g4c{flex:none!important}#pkp.alta .g5{flex:1 1 auto!important;grid-template-rows:minmax(330px,1fr) auto}#pkp.alta .g .mapas{height:auto}#pkp.alta .eqp .tm{flex:1;height:auto;min-height:130px}
+#pkp .mt.m2{display:none}#pkp .duas .ml{overflow-x:hidden}#pkp .duas>.mt:not(.m2){margin-right:calc(50% + 12px);padding-right:8px}#pkp .duas>.mt.m2{display:grid;margin:-18px 0 0 calc(50% + 3px);padding-right:16px}#pkp .duas .mr:nth-child(even){background:none}#pkp .duas .mr:is(:nth-child(4n+3),:nth-child(4n+4)){background:color-mix(in srgb,var(--p-alto) 38%,transparent)}#pkp .duas .mr.aq{background:var(--p-alto)}
 @container pkp (max-width:780px){#pkp .g.g1{grid-template-columns:1fr;height:auto!important}#pkp .g.g1 .c{min-height:172px}#pkp .g0 .ri-g{display:none}#pkp .meta{grid-template-columns:172px minmax(0,1fr) 120px;gap:10px}}
 @container pkp (max-width:560px){#pkp .g.g0{grid-template-columns:1fr 1fr;flex:none!important}#pkp .g.g0 :is(.ritmo,.lucro){grid-column:1/-1}#pkp .g.g0 .ritmo{min-height:128px}#pkp .g.g0 .lucro{min-height:112px}#pkp .g.g0 .dia{min-height:88px}#pkp .g.g2{grid-template-columns:1fr}#pkp .meta{grid-template-columns:1fr auto}#pkp .me-g{grid-column:1/-1;grid-row:2;height:104px}#pkp .tl{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);row-gap:10px}#pkp .tl>div::before{display:none}#pkp .pod{grid-template-columns:1fr 1fr}#pkp .pod>div{min-height:124px}#pkp .ag{grid-template-columns:80px minmax(0,1fr)}#pkp .ag .lc{grid-column:1/-1}#pkp :is(.mt,.mr){grid-template-columns:28px minmax(80px,1fr) 40px 50px 110px}#pkp :is(.mt,.mr)>:is(:nth-child(4),:nth-child(7)):not(.fc){display:none}#pkp .mr .fc{grid-column:5}#pkp .mr .xp{grid-template-columns:minmax(0,1fr) 58px}#pkp .mr .sb{display:none}#pkp .mapas h4{flex-wrap:wrap}#pkp .mf input{width:96px}}
 @container pkp (max-width:1300px){#pkp .nav button{padding:0 9px}#pkp .fi{gap:5px}#pkp .fi>div{padding:6px}#pkp .sm{gap:10px}#pkp .am>div{grid-template-columns:34px minmax(90px,1.3fr) minmax(0,1fr) 30px 70px}}
@@ -2208,7 +2216,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       r = rotaF().find((r, i) => i && !r[12] && r[3] === nv);
     return o ? 'Abrir a Outland ' + o[0] : r ? 'Caçar ' + r[0] : D?.conta === contaA && D.meta?.alvo === nv && D.meta.titulo || 'Nível ' + pt(nv);
   };
-  const eqL = () => [...document.querySelectorAll('.eq-linha')].map(l => /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(q('.pl-nome,.ativo-nome', l)))).filter(Boolean).map(z => [z[1].trim(), N(z[2])]);
+  const eqL = () => [...document.querySelectorAll('.eq-linha')].map(l => /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(q('.pl-nome,.ativo-nome', l)))).filter(Boolean).map(z => [AMB.__nomePk(z[1]), N(z[2])]);
   const eqM = (d, p, m) => {
     const o = d?.outros;
     if (ouroF() || !o || o.de !== p.pk || o.alvo !== m?.alvo || !m.prev?.[1]) return null;
@@ -4343,7 +4351,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       });
     }
     const fraco = p.pn && p.pn < p.tn * .7 && p.tn - p.pn >= 10,
-      [fN, fV] = fraco && [...document.querySelectorAll('.eq-linha')].map(l => /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(q('.pl-nome,.ativo-nome', l)))).filter(Boolean).map(z => [z[1].trim(), N(z[2])]).filter(([n, v]) => n !== p.pk && v >= Math.max(p.pn * 1.5, p.pn + 10) && v <= p.tn + 5).sort((a, b) => b[1] - a[1])[0] || [],
+      [fN, fV] = fraco && [...document.querySelectorAll('.eq-linha')].map(l => /^(.*?)\s*Nv\s*([\d.]+)/.exec(T(q('.pl-nome,.ativo-nome', l)))).filter(Boolean).map(z => [AMB.__nomePk(z[1]), N(z[2])]).filter(([n, v]) => n !== p.pk && v >= Math.max(p.pn * 1.5, p.pn + 10) && v <= p.tn + 5).sort((a, b) => b[1] - a[1])[0] || [],
       fT = `${p.pk} é Nv ${pt(p.pn)} e você, Nv ${pt(p.tn)}`;
     if (fN) add('fraco', 97, `Troque para o ${fN}: ${p.pk} está fraco`, fT, `grátis; ${fN} é Nv ${pt(fV)}: clique nele na sua Equipe`, '', '', {
       av: 1,
@@ -5117,7 +5125,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     const ot = card('out', 3.6, 'portal', 'Outlands', diTem() ? '<button type="button" class="di-ab" data-p="diAb" data-dica="Diário de raros\nMostra cada ida sua à Outland: o que caiu e quanto era esperado.">Diário de raros</button>' : '<span class="oq">área de itens raros</span>', `${oT ? '' : xoFx(xoC(d, p, 7))}<div class="ol rol" data-k="ol" tabindex="0" role="group" aria-label="Outlands">${CA.out.map(a => `<div class="${a[1] <= tn ? 'ab' : ''} ${a[0] === (oT ? oN : at) ? 'at' : ''}"><span class="no">${a[0]}</span><span>abre no <b>Nv ${pt(a[1])}</b></span><span>raros <b>×${dec(a[2])}</b></span><span>${a[1] <= tn ? oT && a[0] === oN ? 'você está aqui' : a[0] === at ? 'melhor aberta' : 'aberta' : `faltam ${pt(a[1] - tn)}`}</span>${a[1] <= tn ? `<button type="button" class="bt ${a[0] === at ? 'pri' : ''}" data-p="outlAb" data-a="${a[0]}" aria-label="Caçar na Outland ${a[0]}" ${dc(`Escolher o que caçar na Outland ${a[0]}\nAbre a lista dos pokémon, do mais rápido para o mais lento. Nada muda até você confirmar.`)}>Mostrar onde</button>` : tmO(d, a)}</div>`).join('')}</div>`);
     const mp = {
       p: 8.4,
-      h: `<section class="c mapas" data-k="mapas" data-fixo><h4>${ic('mapa')}Mapas<span class="est" style="margin-left:4px">estimado</span><span class="mf"><label>${ic('lupa')}<input type="text" placeholder="Buscar" aria-label="Buscar pokémon" autocomplete="off" spellcheck="false"></label><select aria-label="Região"><option value="">Todas</option>${CA.reg.map((a, i) => `<option value="${i}">${x(RG[a] || a)}</option>`).join('')}</select><button type="button" data-f>Com vantagem</button></span></h4><div class="mt"><span></span><span>Pokémon</span><span>Tipo</span><span>Região</span><button type="button" data-o="nv">Nível${ic('seta')}</button><button type="button" data-o="xp">XP/h com e sem bônus${ic('seta')}</button><button type="button" data-o="ou">Ouro/h${ic('seta')}</button></div><div class="ml rol" tabindex="0" role="group" aria-label="Lista de mapas"><div class="mh" style="position:relative"></div></div></section>`
+      h: `<section class="c mapas" data-k="mapas" data-fixo><h4>${ic('mapa')}Mapas<span class="est" style="margin-left:4px">estimado</span><span class="mf"><label>${ic('lupa')}<input type="text" placeholder="Buscar" aria-label="Buscar pokémon" autocomplete="off" spellcheck="false"></label><select aria-label="Região"><option value="">Todas</option>${CA.reg.map((a, i) => `<option value="${i}">${x(RG[a] || a)}</option>`).join('')}</select><button type="button" data-f>Com vantagem</button></span></h4><div class="mt"><span></span><span>Pokémon</span><span>Tipo</span><span>Região</span><button type="button" data-o="nv">Nível${ic('seta')}</button><button type="button" data-o="xp">XP/h com e sem bônus${ic('seta')}</button><button type="button" data-o="ou">Ouro/h${ic('seta')}</button></div><div class="mt m2" aria-hidden="true"><span></span><span>Pokémon</span><span>Tipo</span><span>Região</span><button type="button" tabindex="-1" data-o="nv">Nível${ic('seta')}</button><button type="button" tabindex="-1" data-o="xp">XP/h com e sem bônus${ic('seta')}</button><button type="button" tabindex="-1" data-o="ou">Ouro/h${ic('seta')}</button></div><div class="ml rol" tabindex="0" role="group" aria-label="Lista de mapas"><div class="mh" style="position:relative"></div></div></section>`
     };
     const cp = oT ? null : compraC(p, d);
     if (cp?.ab) {
@@ -5137,7 +5145,9 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     if (!c || !CA) return;
     const ml = q('.ml', c),
       mh = q('.mh', c),
-      k = JSON.stringify([MF, busq, nivelAg, CA.em]);
+      co = ml.clientWidth >= 1240 ? 2 : 1,
+      k = JSON.stringify([MF, busq, nivelAg, CA.em, co]);
+    c.classList.toggle('duas', co > 1);
     if (k !== mapaK || !ml.dataset.ok) {
       if (!ml.dataset.ok) {
         ml.dataset.ok = 1;
@@ -5152,10 +5162,10 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
         v = h => MF.o === 'xp' ? h[3] : h[4];
       mapaL = CA.L.filter(h => (MF.r === '' ? CA.reg[h[1]] !== 'outland' : h[1] === +MF.r) && (!MF.f || h[6]) && (!b || h[0].toLowerCase().includes(b)));
       mapaL.sort(MF.o === 'nv' ? (a, b) => a[2] - b[2] || a[0].localeCompare(b[0]) : (a, b) => (a[2] > nivelAg) - (b[2] > nivelAg) || (a[2] > nivelAg ? a[2] - b[2] : v(b) - v(a)));
-      mh.style.height = mapaL.length * HL + 'px';
+      mh.style.height = Math.ceil(mapaL.length / co) * HL + 'px';
       if (!antes || antes[1] !== busq || JSON.stringify(antes[0]) !== JSON.stringify(MF)) {
         const i = MF.o === 'nv' && !b ? Math.max(0, mapaL.findIndex(h => h[2] > nivelAg) - 3) : 0;
-        ml.scrollTop = i * HL;
+        ml.scrollTop = Math.floor(i / co) * HL;
       }
       for (const e of c.querySelectorAll('[data-o]')) {
         e.setAttribute('aria-pressed', e.dataset.o === MF.o);
@@ -5165,19 +5175,19 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
       f.setAttribute('aria-pressed', !!MF.f);
       f.dataset.dica = `Mostra só as caças em que o ${CA.pk} bate mais forte`;
     }
-    const i0 = Math.max(0, Math.floor(ml.scrollTop / HL) - 1),
-      i1 = Math.min(mapaL.length, i0 + Math.ceil((ml.clientHeight || 240) / HL) + 3),
+    const i0 = Math.max(0, Math.floor(ml.scrollTop / HL) - 1) * co,
+      i1 = Math.min(mapaL.length, i0 + (Math.ceil((ml.clientHeight || 240) / HL) + 3) * co),
       mx = Math.max(1, ...CA.L.map(h => h[2] <= nivelAg && CA.reg[h[1]] !== 'outland' ? h[3] : 0));
     const s = mapaL.slice(i0, i1).map((h, j) => {
       const fe = h[2] > nivelAg,
         eu = h[0] === cacaAg;
-      return `<div class="mr ${fe ? 'fe' : ''} ${eu ? 'aq' : ''}" ${fic(h[0])} style="top:${(i0 + j) * HL}px">${pk(h[0], 26, '', forca)}<span class="nm"><span class="e">${x(h[0])}</span>${eu ? AQ : ''}</span>${selos(tpL(h[5]))}<span>${x(rg(h[1]))}</span><span class="n" style="text-align:left">${pt(h[2])}</span>${fe ? `<span class="fc">${ic('cadeado')}faltam ${pt(h[2] - nivelAg)} níveis</span>` : h[3] ? `<span class="xp">${barra5(h[3], mx)}<span class="n">${nu(h[3] * 1e4)}</span>${SB(h[3] * 1e4) || '<span></span>'}</span><span class="n">${nu(h[4] * 1e3)}</span>` : `<span class="fc">${h[8] === 2 ? 'nível alto' : h[8] ? 'desmaia' : 'não vence'}</span>`}</div>`;
+      return `<div class="mr ${fe ? 'fe' : ''} ${eu ? 'aq' : ''}" ${fic(h[0])} style="top:${Math.floor((i0 + j) / co) * HL}px${co > 1 ? `;left:${j % 2 ? 'calc(50% + 8px)' : 0};right:${j % 2 ? 0 : 'calc(50% + 8px)'}` : ''}">${pk(h[0], 26, '', forca)}<span class="nm"><span class="e">${x(h[0])}</span>${eu ? AQ : ''}</span>${selos(tpL(h[5]))}<span>${x(rg(h[1]))}</span><span class="n" style="text-align:left">${pt(h[2])}</span>${fe ? `<span class="fc">${ic('cadeado')}faltam ${pt(h[2] - nivelAg)} níveis</span>` : h[3] ? `<span class="xp">${barra5(h[3], mx)}<span class="n">${nu(h[3] * 1e4)}</span>${SB(h[3] * 1e4) || '<span></span>'}</span><span class="n">${nu(h[4] * 1e3)}</span>` : `<span class="fc">${h[8] === 2 ? 'nível alto' : h[8] ? 'desmaia' : 'não vence'}</span>`}</div>`;
     }).join('') || `<div class="vz" style="padding:14px 6px">${ic('lupa')}<span>Nenhum mapa com esse filtro</span></div>`;
-    if (mh.dataset.s !== String(s.length) + i0 + forca + nivelAg || forca) {
+    if (mh.dataset.s !== String(s.length) + i0 + forca + nivelAg + co || forca) {
       const t = document.createElement('template');
       t.innerHTML = s;
       morfa(mh, t.content);
-      mh.dataset.s = String(s.length) + i0 + forca + nivelAg;
+      mh.dataset.s = String(s.length) + i0 + forca + nivelAg + co;
       anima();
     }
   };
@@ -6090,6 +6100,10 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
     const n = T(q('.pl-nome', a)), s = [...a.querySelectorAll('.pk-selos>*')].map(T).filter(Boolean).join(' · ');
     return n ? n.replace(/\s*Nv\s*/, ' Nv ') + (s ? '\n' + s : '') + '\n' : '';
   };
+  // Tela muito larga (ultrawide): letras, fotos e cartões crescem juntos, em vez de o painel só esticar. zf é esse aumento.
+  // zl é o aumento da lateral, do menu e do Cofre, que já são maiores: metade do outro.
+  let zf = 1, zl = 1;
+  const zoomTela = (w, h) => w < 2450 ? 1 : Math.max(1, Math.min(2, Math.floor(Math.min((w - 350) / 1560, (h - 200) / 690) * 4) / 4));
   const pinta = () => {
     const a = alvoDica;
     if (!a || !dica || !a.isConnected) return some();
@@ -6100,18 +6114,19 @@ ${tot ? `<div class="eq-u"><p><b>Últimas lutas</b><span>mais recente</span><u><
     dica.className = fc ? 'fc' : /dk-v|dk-r/.test(h) ? 'rico' : !a.dataset.dica && tt?.e === a && claro(tt.v).startsWith('@largo') ? 'lg' : '';
     dica.innerHTML = h;
     dica.hidden = false;
+    dica.style.zoom = zf === 1 ? '' : zf;
     dica.style.left = '0px';
     const pai = dica.offsetParent,
       P0 = pai.getBoundingClientRect(),
       z = P0.width / pai.offsetWidth || 1,
       R = a.getBoundingClientRect(),
-      w = dica.offsetWidth,
-      al = dica.offsetHeight,
+      w = dica.offsetWidth * zf,
+      al = dica.offsetHeight * zf,
       cx = (R.left + R.width / 2 - P0.left) / z,
       tp = (R.top - P0.top) / z,
       bt = (R.bottom - P0.top) / z;
-    dica.style.left = lim(cx - w / 2, 6, pai.offsetWidth - w - 6) + 'px';
-    dica.style.top = (tp - al - 7 > 4 ? tp - al - 7 : lim(bt + 7, 4, pai.offsetHeight - al - 4)) + 'px';
+    dica.style.left = lim(cx - w / 2, 6, pai.offsetWidth - w - 6) / zf + 'px';
+    dica.style.top = (tp - al - 7 > 4 ? tp - al - 7 : lim(bt + 7, 4, pai.offsetHeight - al - 4)) / zf + 'px';
   };
   const garD = a => {
     if (!dica) {
@@ -7872,8 +7887,9 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       e.dataset.k = t;
       e.innerHTML = `<i></i>${pk(k, 40)}<span><b>${sem ? 'Calculando' : 'Atualizando'} as caças do ${x(k)}</b><small>${sem ? 'Leva cerca de 30 segundos' : 'Esta é a última lista dele, a nova já vem'}</small></span>`;
     }
-    e.style.left = host.offsetLeft + host.offsetWidth / 2 + 'px';
-    e.style.top = host.offsetTop + (sem && aba === 'cacas' ? 90 : host.offsetHeight - e.offsetHeight - 14) + 'px';
+    e.style.zoom = zf === 1 ? '' : zf;
+    e.style.left = parseFloat(host.style.left) + parseFloat(host.style.width) / 2 + 'px';
+    e.style.top = parseFloat(host.style.top) + (sem && aba === 'cacas' ? 90 : parseFloat(host.style.height) - e.offsetHeight - 14) + 'px';
   };
   let sono = false;
   const dorme = () => {
@@ -7949,11 +7965,33 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
           h: Math.round((y1 - y0) / z)
         },
         fx = ant.faixa ? 28 : 0;
+      zf = zoomTela(innerWidth, innerHeight);
+      zl = 1 + (zf - 1) / 2;
+      if (H.hasAttribute('data-pkp-larga') !== zf > 1) {
+        H.toggleAttribute('data-pkp-larga', zf > 1);
+        ant.lg = '';
+        setTimeout(passo);
+      }
+      poeV(H, '--pkp-zl', zf > 1 ? String(zl) : '');
+      zf = fora ? 1 : zf / zl; // o painel fica dentro de .eco-painel, que já cresceu zl
+      const LW = ar.w / zf, AH = innerHeight / (zl * zf);
+      host.classList.toggle('alta', LW <= 1040 && AH >= 1250);
+      if (H.hasAttribute('data-pkp-alta') !== (LW <= 1040 && AH >= 1250)) {
+        H.toggleAttribute('data-pkp-alta', LW <= 1040 && AH >= 1250);
+        setTimeout(passo);
+      }
+      const qd = LW > 1040 && LW < 1700 && AH >= 1120; // metade de uma ultrawide: quase quadrada
+      if (H.hasAttribute('data-pkp-quadra') !== qd) {
+        H.toggleAttribute('data-pkp-quadra', qd);
+        ant.lg = '';
+        setTimeout(passo);
+      }
       Object.assign(host.style, {
-        left: ar.l + 'px',
-        top: ar.t + fx + 'px',
-        width: ar.w + 'px',
-        height: ar.h - fx + 'px'
+        zoom: zf === 1 ? '' : zf,
+        left: ar.l / zf + 'px',
+        top: (ar.t + fx) / zf + 'px',
+        width: ar.w / zf + 'px',
+        height: (ar.h - fx) / zf + 'px'
       });
       let m = {
           des: ant.des,
@@ -7976,7 +8014,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
         leu = true;
         {
           host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();
-          host.classList.toggle('aperta', ar.h - fx < (m.av.length ? 605 : 570));
+          host.classList.toggle('aperta', (ar.h - fx) / zf < (m.av.length ? 605 : 570));
           for (let i = 0, z = 0; i < 2 && z < 12; i++, z++) {
             const c = vA === 'cacas' ? cacas(m) : vA === 'bestiario' ? bestiario(m) : geral(m, fora),
               h = (Object.keys(ERC).length ? '<div data-k="erro" role="alert" style="flex:none;font-size:12.5px;line-height:1.3;text-align:center;color:var(--p-av)"><b>Uma parte desta aba deu erro.</b> O resto continua funcionando.</div>' : '') + rs(grade(c));
@@ -8876,6 +8914,8 @@ ${TR.length || S.bu.length ? `<section><h5>${TR.length ? 'Trocas de caça' : 'O 
       clearInterval(tmH);
       H.removeAttribute('data-pkp-fx');
       H.removeAttribute('data-pkp-lin');
+      for (const k of ['larga', 'quadra', 'alta']) H.removeAttribute('data-pkp-' + k);
+      poeV(H, '--pkp-zl', '');
       poeV(q('.eco-placar-topo'), '--pkp-ac', '');
       tiraJan();
       faixa?.remove();

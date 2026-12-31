@@ -18,7 +18,7 @@ const Calc = (() => {
     return Math.round(s * 10) / 10 * (1 - pot * iv / 3200);
   };
   const dano = (n, p, a, d, stab, ef) => ((2 * n / 5 + 2) * p * a / Math.max(1, d) / 50 + 2) * (stab ? 1.5 : 1) * ef * .925;
-  const stats = l => pk.b.map((b, i) => Math.round((b + 2 * pk.iv) * l / 100 * pk.q ** (i === 0 || i === 5 ? .95 : .8) * POT[pk.p]));
+  const stats = l => pk.b.map((b, i) => Math.round((b + 2 * pk.iv) * l / 100 * pk.q ** (i === 0 || i === 5 ? .95 : .8) * POT[pk.p] * (pk.m || 1)));      // m: shiny tem o triplo de cada atributo
   const LUTA_MAX = 180;
   function lutar(gs, inv, cdi, gap, hps, morto) {
     const dps = gs.reduce((a, g) => a + g[0] / g[1], inv > 0 ? inv / cdi : 0), topo = gs.reduce((a, g) => a + g[0], Math.max(0, inv));

@@ -27,7 +27,7 @@ AMB.__fichasFim=(()=>{
     const nivel=+T(q('.pl-lv',n)).replace(/\D/g,''),qualidade=+((/\d[.,]\d+/.exec(T(q('.pk-selo-q',e)))||[''])[0].replace(',','.')),potencia=+(/P\s*([1-5])/.exec(T(q('.cm-pot',e)))?.[1]||0);
     if(!id||!especie||!nivel||!qualidade||!potencia)return null;
     const z=T(q('.tm-selo:not(.aoe)',campo?e:n)),v=vistos[id]||{};
-    return{id,especie,mega:/(^|_)mega_/.test(cod(nome)),tipos,nivel,qualidade,potencia,shiny:e.classList.contains('pl-caido')?/^\W*✨/.test(T(n)):e.classList.contains('brilho-shiny'),...v,golpe:TP.test(z)?(v.golpe?.tipo===z?v.golpe:{tipo:z}):null}};
+    return{id,especie,mega:/(^|_)mega_/.test(cod(nome)),tipos,nivel,qualidade,potencia,shiny:/^\W*✨/.test(T(n))||e.classList.contains('brilho-shiny'),...v,golpe:TP.test(z)?(v.golpe?.tipo===z?v.golpe:{tipo:z}):null}};
   const leEquipe=()=>{
     const l=[...document.querySelectorAll('#time .eq-linha[data-id]')].map(membro);
     if(!l.length||l.length>5||l.includes(null))return null;

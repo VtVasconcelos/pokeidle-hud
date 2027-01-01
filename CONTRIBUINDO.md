@@ -24,7 +24,7 @@ Mudança grande? Abra um pedido antes, para combinar e não perder trabalho.
 ## Regras
 
 1. **Seguir as regras do jogo, sempre.** Nenhuma automação: nada que clique, compre, capture, negocie ou jogue sozinho. O projeto só lê a tela. Pedido ou código que quebre as regras é recusado, sem exceção.
-2. **Respeitar a privacidade.** A extensão não envia nada sobre a pessoa nem sobre a conta. Código que mande dados para fora é recusado. Veja [PRIVACIDADE.md](PRIVACIDADE.md).
+2. **Respeitar a privacidade.** A extensão não envia nada sobre a pessoa nem sobre a conta. A única coisa que sai é o número sorteado da contagem de quem está com o HUD aberto. Código que mande qualquer outro dado é recusado. Veja [PRIVACIDADE.md](PRIVACIDADE.md).
 3. **Escrever para iniciante.** Palavras simples, sem sigla solta.
 4. **Um assunto por PR.** Fica mais fácil de revisar.
 5. **Sem código escondido ou embaralhado**, e sem carregar programas de fora.

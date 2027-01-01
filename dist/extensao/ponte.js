@@ -1,4 +1,4 @@
-// Liga a página à extensão: mapa da caça, dólar do dia e aviso de versão nova. Não envia nada sobre a pessoa nem sobre a conta.
+// Liga a página à extensão: mapa da caça, dólar do dia, quantos estão com o HUD e aviso de versão nova. Não envia nada sobre a pessoa nem sobre a conta.
 // Mapa da caça, para a cena nova saber onde há árvore, pedra e água. Lê só os arquivos de mapa do próprio pokeidle.io, os mesmos que o jogo já carrega, e não envia nada.
 const lista = async u => { const r = await fetch(new URL(u, location.origin), {credentials: 'omit'}); if (!r.ok) throw Error('mapa'); return r.json(); };
 let trava;
@@ -25,6 +25,18 @@ const cotacao = async () => {
   } catch {}
 };
 cotacao(); setInterval(cotacao, 36e5);
+
+// Quantos estão com o HUD aberto: a ponte pede o número e deixa no navegador, e o painel só mostra. Quem desliga não manda nem vê.
+const online = async () => {
+  try { const o = await chrome.runtime.sendMessage({online: 1}); if (o) localStorage.setItem(chave('pkp-online'), JSON.stringify(o)); } catch {}
+};
+online(); setInterval(online, 3e5);
+addEventListener('message', e => {
+  if (e.source !== window || e.origin !== location.origin || e.data?.pokeidleHud !== 'online' || typeof e.data.liga !== 'boolean') return;
+  try { chrome.storage.local.set({semContagem: !e.data.liga}).catch(() => {}); } catch {}
+});
+// Mudou em uma conta, muda em todas as abertas.
+chrome.storage.onChanged.addListener((m, onde) => { if (onde === 'local' && m.semContagem) online(); });
 
 // Aviso de versão nova, dentro do jogo. Fechado no ×, só volta na versão seguinte.
 const avisa = async () => {

@@ -74,7 +74,7 @@ Ela aparece quando a cena do jogo está ligada, no computador. Prefere a antiga?
 > **Este projeto sempre vai seguir as regras do jogo.**
 
 - **Quem joga é você.** Sem automação de nenhum tipo: não clica, não compra e não captura.
-- **Não envia nada seu.** O painel lê a tela e guarda as suas escolhas no seu navegador. Ele só busca duas informações públicas: a cotação do dólar e se saiu versão nova. Veja a [privacidade](PRIVACIDADE.md).
+- **Não envia nada da sua conta.** O painel lê a tela e guarda as suas escolhas no seu navegador. Ele busca a cotação do dólar e se saiu versão nova. Para contar quantos estão com o HUD aberto, manda só um número sorteado, e dá para desligar. Veja a [privacidade](PRIVACIDADE.md).
 - **Código aberto.** Qualquer pessoa pode conferir o que ele faz.
 - **Se uma regra do jogo mudar**, o projeto muda junto. Pedidos e códigos que quebrem as regras são recusados.
 

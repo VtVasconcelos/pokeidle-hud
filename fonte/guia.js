@@ -69,12 +69,14 @@ const GUIAS={
     const sim=q('#confirmar-sim');if(vis(sim))return['O jogo pede confirmação para sair. Confirme só se quiser trocar',sim,true];
     const l=todos('#ml-corpo .ml-linha').find(b=>lim(b.querySelector('.ml-nome')?.textContent)===n),lista=q('.mapa-modo-bt[data-modo="lista"]'),emLista=q('#mapa-principal')?.classList.contains('modo-lista');
     // Na Outland, o mesmo pokémon existe em todos os níveis: confere a região e o nível antes de mandar clicar nele.
-    if(o.out){const ro=todos('#modal [data-regiao="outland"]').find(vis),so=q('#f-outland');if(ro&&!/(^| )(on|ativo|ativa)( |$)/.test(ro.className)&&ro.getAttribute('aria-selected')!=='true')return['Escolha a região Outland',ro];if(vis(so)&&+so.value!==o.out)return[`Troque para a Outland ${o.out}`,so]}
+    if(o.out){const ro=todos('#modal [data-regiao="outland"]').find(vis),so=q('#f-outland');if(ro&&!/(^| )(on|ativo|ativa)( |$)/.test(ro.className)&&ro.getAttribute('aria-selected')!=='true')return['Escolha a região Outland',ro];if(vis(so)&&nOut(so)!==o.out)return[`Troque para a Outland ${o.out}`,so]}
     if(vis(l))return[`Clique em ${o.nome}`,l,true,false,['#eco-desistir','#desistir-combate'].some(s=>vis(q(s)))?'Em combate? Espere 3 segundos sem luta e clique':''];
     if(vis(lista)&&!emLista)return['Mude o mapa para Lista',lista];
     const r=todos('#modal [data-regiao]').find(b=>lim(b.dataset.regiao)===lim(o.regiao)),busca=q('#f-mapa');
     if(vis(r)&&!/(^| )(on|ativo|ativa)( |$)/.test(r.className)&&r.getAttribute('aria-selected')!=='true')return[`Escolha a região ${o.regiao[0].toUpperCase()+o.regiao.slice(1)}`,r];
     if(vis(busca))return lim(busca.value)===n?[`${o.nome} não apareceu: limpe os filtros do mapa`,primeiro('#ml-limpar')||busca]:[`Digite ${o.nome} na busca`,busca];return menu('mapa','Clique em Mapa')}]};
+// O valor do filtro é o código da zona (Outland 4 = 104): o número vem do nome da opção.
+function nOut(s){const m=/outland\s*(\d+)/i.exec(s.selectedOptions[0]?.textContent||'');return m?+m[1]:s.value%100}
 // Só a parte que aparece: o menu de cima fica recolhido por recorte até o mouse passar.
 const caixa=e=>{const r=e.getBoundingClientRect(),m=/^inset\(([^)]*?)(?: round .*)?\)$/.exec(getComputedStyle(e).clipPath);if(!m)return r;const v=m[1].trim().split(/\s+/).map(parseFloat);if(v.some(n=>!(n>=0))||/%/.test(m[1]))return r;const[c,d=c,b=c,l=d]=v;return new DOMRect(r.left+l,r.top+c,Math.max(1,r.width-l-d),Math.max(1,r.height-c-b))};
 function pinta(){

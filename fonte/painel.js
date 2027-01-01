@@ -708,11 +708,11 @@ ${K} .chat-canais button.on{background:var(--p-alto);color:var(--p-txt)}
 @container pkp (max-width:460px){#pkp .qz-o{grid-template-columns:1fr}}
 /* próximos passos */
 #pkp .passos{--cor:var(--p-xp)}#pkp .tl{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:4px;min-height:0}#pkp .tl>div{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:0 4px}#pkp .tl>div::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--p-linha)}#pkp .tl>div:first-child::before{display:none}
-#pkp .tl .bl{position:relative;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--p-alto);color:var(--p-dim);flex:none}#pkp .tl .n{font-size:14px;margin:4px 0 1px}#pkp .tl p{font-size:11.5px;line-height:1.1;color:var(--p-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pkp .tl>.pr .bl{background:var(--p-xp);color:var(--p-sx,#08131f)}#pkp .tl>.pr p{color:var(--p-txt)}
+#pkp .tl .bl{margin:0;overflow:visible;scrollbar-gutter:auto;position:relative;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--p-alto);color:var(--p-dim);flex:none}#pkp .tl .n{font-size:14px;margin:4px 0 1px}#pkp .tl p{font-size:11.5px;line-height:1.1;color:var(--p-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pkp .tl>.pr .bl{background:var(--p-xp);color:var(--p-sx,#08131f)}#pkp .tl>.pr p{color:var(--p-txt)}
 /* agenda */
 #pkp .ax{flex:1;min-height:0;display:grid;grid-template-columns:178px minmax(0,1fr);gap:14px;margin-top:4px}#pkp .ax.so{grid-template-columns:1fr}
 #pkp .ax-h{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding:6px 10px;border-radius:8px;background:var(--p-alto)}
-#pkp .ax-h .tt{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.15}#pkp .ax-h .bl{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--p-xp);color:var(--p-sx,#08131f)}
+#pkp .ax-h .tt{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.15}#pkp .ax-h .bl{margin:0;overflow:visible;scrollbar-gutter:auto;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--p-xp);color:var(--p-sx,#08131f)}
 #pkp .ax-h .n{font-size:26px;line-height:1.05}#pkp .ax-h .qd{font-size:12px;color:var(--p-dim)}
 #pkp .ax .ef{font-size:12px;line-height:1.2;color:var(--p-dim)}#pkp .ax .ef i{font-style:normal;font-size:9px;margin-right:4px;vertical-align:1px}#pkp .ax .pe{color:var(--p-ruim)}#pkp .ax .ga{color:var(--p-ok)}
 #pkp .ax .fz{padding:1px 7px;border-radius:7px;font-size:11px;font-weight:600;line-height:1.45;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--p-ouro);border:1px solid color-mix(in srgb,var(--p-ouro) 45%,transparent)}
@@ -1985,7 +1985,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       fe = h[2] > nivelAg,
       eu = h[0] === cacaAg,
       mx = Math.max(150, ...(b || []));
-    return cab + `<div class="qz fd"><div class="fd-t" style="--tp:${corT(t)}"><span class="fd-p">${pk(h[0], 104)}</span><div><div class="fd-s">${selos(t, 1)}${eu ? AQ : ''}</div><p>${x(rgF(CA.reg[h[1]]))}, mapa Nv ${pt(h[2])}</p>${fe ? `<p class="fd-c">${ic('cadeado')} faltam ${pt(h[2] - nivelAg)} níveis para abrir</p>` : ''}${h[3] ? `<div class="fd-n"><span><span class="n">${nu(h[3] * 1e4)}<small>XP/h</small></span>${SB(h[3] * 1e4)}</span><span><span class="n">${nu(h[4] * 1e3)}<small>ouro/h</small></span></span></div>` : `<p class="fd-c">${ic('caveira')}${x(CA.pk)} ${h[8] === 2 ? 'tem nível baixo para caçar' : h[8] ? 'pode desmaiar' : 'não vence'} aqui</p>`}</div>${fe || eu ? '' : `<div class="fd-a"><button type="button" class="bt" data-p="cacaF" data-a="${x(h[0])}"  ${dc(diF(h) ? (CA.reg[h[1]] === 'outland' ? `Vai para a Outland ${melO() || 1}, a melhor aberta para você.` : 'Troca para esta caça agora.') + '\nSe estiver em combate, espera a luta acabar. A contagem da sessão recomeça do zero.' : 'Mostra onde clicar no mapa para trocar.')}>Mostrar onde</button>${avF ? `<small>${x(avF)}</small>` : ''}</div>`}</div>
+    return cab + `<div class="qz fd"><div class="fd-t" style="--tp:${corT(t)}"><span class="fd-p">${pk(h[0], 104)}</span><div><div class="fd-s">${selos(t, 1)}${eu ? AQ : ''}</div><p>${x(rgF(CA.reg[h[1]]))}, mapa Nv ${pt(h[2])}</p>${fe ? `<p class="fd-c">${ic('cadeado')} faltam ${pt(h[2] - nivelAg)} níveis para abrir</p>` : ''}${h[3] ? `<div class="fd-n"><span><span class="n">${nu(h[3] * 1e4)}<small>XP/h</small></span>${SB(h[3] * 1e4)}</span><span><span class="n">${nu(h[4] * 1e3)}<small>ouro/h</small></span></span></div>` : CA.falta ? `<p class="fd-c">${ic('aviso')}Ainda sem estimativa para o seu ${x(CA.pk)}</p>` : `<p class="fd-c">${ic('caveira')}${x(CA.pk)} ${h[8] === 2 ? 'tem nível baixo para caçar' : h[8] ? 'pode desmaiar' : 'não vence'} aqui</p>`}</div>${fe || eu ? '' : `<div class="fd-a"><button type="button" class="bt" data-p="cacaF" data-a="${x(h[0])}"  ${dc(diF(h) ? (CA.reg[h[1]] === 'outland' ? `Vai para a Outland ${melO() || 1}, a melhor aberta para você.` : 'Troca para esta caça agora.') + '\nSe estiver em combate, espera a luta acabar. A contagem da sessão recomeça do zero.' : 'Mostra onde clicar no mapa para trocar.')}>Mostrar onde</button>${avF ? `<small>${x(avF)}</small>` : ''}</div>`}</div>
 <div class="fd-v" ${dc(`Quem luta nesta conta\nXP e ouro por hora são do ${CA.pk}, o seu pokémon ativo: quanto ele demora para vencer, com os seus bônus de agora.${jg ? `\nHunt Analyser do jogo: ${g(jg)} de XP por hora, sem bônus\nO jogo faz a mesma conta para qualquer pokémon. Aqui ela usa a força do seu.` : ''}`)}>${pk(CA.pk, 46)}<div><span class="d">conta feita com o seu</span><b>${x(CA.pk)}</b></div><span class="fd-x">contra</span>${pk(h[0], 46)}<div><span class="d">${fe ? 'no nível em que o mapa abre' : 'agora'}</span>${meu ? `<span class="fd-m"><span>golpe de ${selos([meu[0]], 1)}<b class="${meu[1] >= 2 ? 'ok' : meu[1] < 1 ? 'f4' : ''}">${mt(meu[1])}</b></span></span>` : ''}</div></div>
 <div class="fd-g"><div><h5>Atributos base</h5>${b ? ['HP', 'ATK', 'DEF', 'SP.ATK', 'SP.DEF', 'SPEED'].map((n, i) => `<div class="fd-b"><span class="d">${n}</span><span class="bar"><i style="width:${r1(b[i] / mx * 100)}%"></i></span><b>${b[i]}</b></div>`).join('') : '<p class="d">Sem dados desta espécie</p>'}</div>
 <div><h5>O que pode cair <small>por abate, sem bônus</small></h5>${L.length ? L.map(a => `<div class="fd-i"><span class="e">${x(F.i[a[0]])}</span><b>${pcF(a[1])}</b></div>`).join('') + (CA.reg[h[1]] === 'outland' ? '<p class="d">mais os raros da Outland</p>' : '') : '<p class="d">Nenhum item conhecido</p>'}<div class="fd-h">${shF(h)}</div></div></div>
@@ -2180,7 +2180,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
       }
       return L;
     },
-    minhaC = () => CA?.conta === contaA ? CA : null,
+    minhaC = () => CA?.conta === contaA && !CA.falta ? CA : null,
     ouroF = () => G().foco === 'ouro',
     rotaF = () => {
       const c = minhaC();
@@ -4652,7 +4652,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
     cn,
     d
   }) => {
-    if (!CA || CA.conta !== p.conta) return `<div class="vz" data-k="esp" style="justify-content:center">${ic('mapa')}<span>${AV.erroCaca() || 'Calculando as caças'}</span></div>`;
+    if (!CA || CA.conta !== p.conta || CA.falta) return `<div class="vz" data-k="esp" style="justify-content:center">${ic('mapa')}<span>${AV.erroCaca() || 'Calculando as caças'}</span></div>`;
     const tn = p.tn || CA.nv,
       ab = CA.L.filter(h => h[2] <= tn && h[3] && CA.reg[h[1]] !== 'outland').sort((a, b) => G().foco === 'ouro' ? b[4] - a[4] : b[3] - a[3]),
       r = ab[0],
@@ -4901,7 +4901,7 @@ Os dias são estimados, comprando agora`)}>${pk(a.nome, 44)}<div style="min-widt
   const bsM = (h, n) => {
     const a = bsAb(h),
       med = h[0] === cacaAg && abAg;
-    return `<div class="bm" ${dc(`Tempo até cada bônus\n${a ? `${med ? 'Pelo seu ritmo nesta sessão' : `Estimado para o seu ${CA.pk}`}: perto de ${pt(+a.toPrecision(2))} derrotados por hora\n${BMR.map(m => `${g(m[0])} (+${m[1]}): ${n[0] >= m[0] ? 'já conseguiu' : bsH((m[0] - n[0]) / a)}`).join('\n')}\nConta só o tempo caçando este pokémon` : h[2] > nivelAg ? `O tempo aparece quando você chegar ao nível ${pt(h[2])}` : `Seu ${CA.pk} ainda não vence este pokémon`}`)}>${BMR.map(m => `<span class="${n[0] >= m[0] ? 'ok' : ''}"><small>${g(m[0])}</small><b>${n[0] >= m[0] ? 'feito' : a ? bsH((m[0] - n[0]) / a).replace('menos de ', '<').replace('mais de ', '+') : '–'}</b></span>`).join('')}</div>`;
+    return `<div class="bm" ${dc(`Tempo até cada bônus\n${a ? `${med ? 'Pelo seu ritmo nesta sessão' : `Estimado para o seu ${CA.pk}`}: perto de ${pt(+a.toPrecision(2))} derrotados por hora\n${BMR.map(m => `${g(m[0])} (+${m[1]}): ${n[0] >= m[0] ? 'já conseguiu' : bsH((m[0] - n[0]) / a)}`).join('\n')}\nConta só o tempo caçando este pokémon` : h[2] > nivelAg ? `O tempo aparece quando você chegar ao nível ${pt(h[2])}` : CA.falta ? `Ainda sem estimativa para o seu ${CA.pk}` : `Seu ${CA.pk} ainda não vence este pokémon`}`)}>${BMR.map(m => `<span class="${n[0] >= m[0] ? 'ok' : ''}"><small>${g(m[0])}</small><b>${n[0] >= m[0] ? 'feito' : a ? bsH((m[0] - n[0]) / a).replace('menos de ', '<').replace('mais de ', '+') : '–'}</b></span>`).join('')}</div>`;
   };
   const bestiario = ({
     p

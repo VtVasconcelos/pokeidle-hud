@@ -1,4 +1,4 @@
-<p align="center"><img src="imagens/capa.jpg" alt="PokeIdle HUD: cena nova, metas e as melhores caças, dentro do próprio jogo" width="100%"></p>
+<p align="center"><img src="imagens/capa-gameplay.jpg" alt="PokeIdle HUD: cena nova, metas e as melhores caças, dentro do próprio jogo" width="100%"></p>
 
 <h3 align="center">Seu PokeIdle mais bonito, e com as respostas na tela.</h3>
 
@@ -11,7 +11,7 @@
   <img alt="Sem automação" src="https://img.shields.io/badge/automa%C3%A7%C3%A3o-nenhuma-b9a2ff?style=flat-square">
 </p>
 
-<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/raw/main/video/apresentacao.mp4"><img src="video/apresentacao.webp" alt="Vídeo do painel e da cena nova em movimento" width="860"></a><br><sub>Gravado com uma conta de exemplo. Clique para baixar o vídeo em alta qualidade.</sub></p>
+<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/raw/main/video/gameplay.mp4"><img src="video/gameplay.webp" alt="Vídeo do painel e da cena nova em movimento" width="860"></a><br><sub>Gravado com uma conta de exemplo. Clique para baixar o vídeo em alta qualidade.</sub></p>
 
 <p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/releases/latest/download/pokeidle-hud.zip"><img alt="Baixar a extensão" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20A%20EXTENS%C3%83O-2ea86b?style=for-the-badge" height="44"></a></p>
 

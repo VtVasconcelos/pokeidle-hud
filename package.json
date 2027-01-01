@@ -1,1 +1,1 @@
-{"name":"pokeidle-hud","version": "0.6.10","private":true,"type":"module","license":"MIT","scripts":{"montar":"node montar.mjs","teste":"node testes/nomes.mjs && node testes/extensao.mjs"},"devDependencies":{"eslint":"^10.17.0","globals":"^17.15.1"}}
+{"name":"pokeidle-hud","version": "0.6.11","private":true,"type":"module","license":"MIT","scripts":{"montar":"node montar.mjs","teste":"node testes/nomes.mjs && node testes/extensao.mjs"},"devDependencies":{"eslint":"^10.17.0","globals":"^17.15.1"}}

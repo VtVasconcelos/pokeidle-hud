@@ -45,7 +45,7 @@
 <td width="50%"><img src="imagens/tema-claro.jpg" alt="O mesmo painel no tema claro"><br><sub><b>Temas.</b> Claro, escuro e outros, com cores para ajustar e trocar com amigos.</sub></td>
 </tr>
 <tr>
-<td><img src="imagens/bestiario.jpg" alt="Aba Bestiário com os pokémon do jogo"><br><sub><b>Bestiário.</b> Todos os pokémon, com busca por tipo e região.</sub></td>
+<td><img src="imagens/bestiario.jpg" alt="Aba Bestiário com os pokémon do jogo"><br><sub><b>Bestiário.</b> Todos os pokémon, com busca por tipo, passiva e região.</sub></td>
 <td><img src="imagens/ficha.jpg" alt="Ficha de um pokémon com fraquezas e itens"><br><sub><b>Ficha.</b> Fraquezas, o que cai e a chance de shiny.</sub></td>
 </tr>
 </table>

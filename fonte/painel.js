@@ -1298,7 +1298,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     ritmo: 13,
     cacas: 8.5,
     cacasg: 12,
-    prx: 10.5,
+    prx: 16.5,
     agd: 11,
     dura: 9.5,
     venda: 8.5,
@@ -1410,13 +1410,14 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     avF = '';
   const diF = () => false,
     melO = () => (CA?.out || []).filter(a => a[1] <= nivelAg).pop()?.[0] || 0;
-  const cacaF = n => {
+  const cacaF = (n, out) => {
     const h = CA?.L?.find(a => a[0] === n);
     if (!h) return;
     fechaJ();
     AMB.__mostrar?.('mapa', {
       nome: h[0],
-      regiao: CA.reg[h[1]]
+      regiao: CA.reg[h[1]],
+      out: CA.reg[h[1]] === 'outland' ? +out || 0 : 0
     });
   };
   let ouN = 0,
@@ -4363,8 +4364,10 @@ ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédi
     cd('equipe', () => {
       eqp = cartaoE();
       if (eqp && !prT()) {
-        eqB = eqp;
-        eqB.q = eqB.p = 7;
+        // Quinto cartão da linha: em largura média ele espreme a Agenda e o Estoque, e a tela passa a rolar. A equipe já aparece na coluna da esquerda.
+        const w = host.clientWidth;
+        eqB = w > 780 && w < 1400 ? null : eqp;
+        if (eqB) eqB.q = eqB.p = 7;
         eqp = null;
       }
     });
@@ -7573,6 +7576,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       try {} catch {}
       if (document.hidden) return;
       const k = H.classList.contains('mobile') && window !== top ? null : q('#eco-cofre');
+      js(poeOnl); // com a cena ligada ou desligada
       js(leDex);
       js(ouveC); // com a cena ligada e nas contas pequenas do Multi a ficha também é lida
       if (!k || !vis(k)) {
@@ -7654,7 +7658,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
         vA = abaR();
         leu = true;
         {
-          host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();poeOnl();setTimeout(cabeTopo);
+          host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();setTimeout(cabeTopo);
           host.classList.toggle('aperta', (ar.h - fx) / zf < 570);
           for (let i = 0, z = 0; i < 2 && z < 12; i++, z++) {
             const c = vA === 'cacas' ? cacas(m) : vA === 'bestiario' ? bestiario(m) : geral(m, fora),

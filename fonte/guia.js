@@ -65,9 +65,11 @@ const GUIAS={
     if(vis(q('#sac'))){const sim=q('#confirmar-sim');if(vis(sim))return['O jogo pede confirmação: leia antes de confirmar',sim,true];
       const b=q('#sac-resgatar');if(vis(b)&&!b.disabled)return['Clique em Resgatar',b,true];return[`Ainda não dá para resgatar. ${b?.title?b.title+'. ':''}Sacrificar não tem volta: a escolha é sua`,null]}
     const x=todos('#modal .mochila-bolso[data-aba="sacrificio"], #mochila-abas [data-aba="sacrificio"]').find(vis);return x?['Abra o Sacrifício',x]:abre('Abra a Mochila',q('#btn-bolsa'))}],
-  mapa:[()=>[q('#hud-hunt'),q('#eco-onde')].find(vis)?.textContent.trim()?'Trocar de caça':'Começar a caçar',o=>{const n=lim(o.nome),h=lim(q('#hud-hunt')?.textContent);if(h.startsWith(n)&&!/^[a-z]/.test(h.slice(n.length)))return[`Pronto: caçando ${o.nome}`,null,true,true];
+  mapa:[()=>[q('#hud-hunt'),q('#eco-onde')].find(vis)?.textContent.trim()?'Trocar de caça':'Começar a caçar',o=>{const n=lim(o.nome),h=lim(q('#hud-hunt')?.textContent);const on=/outland (\d+)/.exec(['#hud-hunt','#eco-onde'].map(s=>lim(q(s)?.textContent)).join(' '));if(h.startsWith(n)&&!/^[a-z]/.test(h.slice(n.length))&&!(o.out&&on&&+on[1]!==o.out))return[`Pronto: caçando ${o.nome}`,null,true,true];
     const sim=q('#confirmar-sim');if(vis(sim))return['O jogo pede confirmação para sair. Confirme só se quiser trocar',sim,true];
     const l=todos('#ml-corpo .ml-linha').find(b=>lim(b.querySelector('.ml-nome')?.textContent)===n),lista=q('.mapa-modo-bt[data-modo="lista"]'),emLista=q('#mapa-principal')?.classList.contains('modo-lista');
+    // Na Outland, o mesmo pokémon existe em todos os níveis: confere a região e o nível antes de mandar clicar nele.
+    if(o.out){const ro=todos('#modal [data-regiao="outland"]').find(vis),so=q('#f-outland');if(ro&&!/(^| )(on|ativo|ativa)( |$)/.test(ro.className)&&ro.getAttribute('aria-selected')!=='true')return['Escolha a região Outland',ro];if(vis(so)&&+so.value!==o.out)return[`Troque para a Outland ${o.out}`,so]}
     if(vis(l))return[`Clique em ${o.nome}`,l,true,false,['#eco-desistir','#desistir-combate'].some(s=>vis(q(s)))?'Em combate? Espere 3 segundos sem luta e clique':''];
     if(vis(lista)&&!emLista)return['Mude o mapa para Lista',lista];
     const r=todos('#modal [data-regiao]').find(b=>lim(b.dataset.regiao)===lim(o.regiao)),busca=q('#f-mapa');

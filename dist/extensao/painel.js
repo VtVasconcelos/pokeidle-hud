@@ -1,4 +1,4 @@
-/* PokeIdle HUD 0.6.13. Gerado por montar.mjs: edite os arquivos em fonte/. */
+/* PokeIdle HUD 0.6.14. Gerado por montar.mjs: edite os arquivos em fonte/. */
 (()=>{
 // ===== inicio =====
 // Começo do painel. Cada arquivo de fonte/ vira parte da mesma função: na página só sobra window.PainelPoke.
@@ -1498,7 +1498,7 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     ritmo: 13,
     cacas: 8.5,
     cacasg: 12,
-    prx: 10.5,
+    prx: 16.5,
     agd: 11,
     dura: 9.5,
     venda: 8.5,
@@ -1610,13 +1610,14 @@ html[data-pkp-on]:not(.mobile) .modal:not(.hidden,.evo-cena){animation:pjveu .14
     avF = '';
   const diF = () => false,
     melO = () => (CA?.out || []).filter(a => a[1] <= nivelAg).pop()?.[0] || 0;
-  const cacaF = n => {
+  const cacaF = (n, out) => {
     const h = CA?.L?.find(a => a[0] === n);
     if (!h) return;
     fechaJ();
     AMB.__mostrar?.('mapa', {
       nome: h[0],
-      regiao: CA.reg[h[1]]
+      regiao: CA.reg[h[1]],
+      out: CA.reg[h[1]] === 'outland' ? +out || 0 : 0
     });
   };
   let ouN = 0,
@@ -4563,8 +4564,10 @@ ${so ? `<div class="lu-m">${l.n ? `<span ${dc('Quanto cada captura rendeu\nMédi
     cd('equipe', () => {
       eqp = cartaoE();
       if (eqp && !prT()) {
-        eqB = eqp;
-        eqB.q = eqB.p = 7;
+        // Quinto cartão da linha: em largura média ele espreme a Agenda e o Estoque, e a tela passa a rolar. A equipe já aparece na coluna da esquerda.
+        const w = host.clientWidth;
+        eqB = w > 780 && w < 1400 ? null : eqp;
+        if (eqB) eqB.q = eqB.p = 7;
         eqp = null;
       }
     });
@@ -7773,6 +7776,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
       try {} catch {}
       if (document.hidden) return;
       const k = H.classList.contains('mobile') && window !== top ? null : q('#eco-cofre');
+      js(poeOnl); // com a cena ligada ou desligada
       js(leDex);
       js(ouveC); // com a cena ligada e nas contas pequenas do Multi a ficha também é lida
       if (!k || !vis(k)) {
@@ -7854,7 +7858,7 @@ ${li(3, 'Compre o VIP na loja', 'Clique em Shop, no menu de cima, e escolha 30 d
         vA = abaR();
         leu = true;
         {
-          host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();poeOnl();setTimeout(cabeTopo);
+          host.classList.toggle('semvip', !q('.tr-ativo.vip'));poeVip();setTimeout(cabeTopo);
           host.classList.toggle('aperta', (ar.h - fx) / zf < 570);
           for (let i = 0, z = 0; i < 2 && z < 12; i++, z++) {
             const c = vA === 'cacas' ? cacas(m) : vA === 'bestiario' ? bestiario(m) : geral(m, fora),
@@ -9401,9 +9405,11 @@ const GUIAS={
     if(vis(q('#sac'))){const sim=q('#confirmar-sim');if(vis(sim))return['O jogo pede confirmação: leia antes de confirmar',sim,true];
       const b=q('#sac-resgatar');if(vis(b)&&!b.disabled)return['Clique em Resgatar',b,true];return[`Ainda não dá para resgatar. ${b?.title?b.title+'. ':''}Sacrificar não tem volta: a escolha é sua`,null]}
     const x=todos('#modal .mochila-bolso[data-aba="sacrificio"], #mochila-abas [data-aba="sacrificio"]').find(vis);return x?['Abra o Sacrifício',x]:abre('Abra a Mochila',q('#btn-bolsa'))}],
-  mapa:[()=>[q('#hud-hunt'),q('#eco-onde')].find(vis)?.textContent.trim()?'Trocar de caça':'Começar a caçar',o=>{const n=lim(o.nome),h=lim(q('#hud-hunt')?.textContent);if(h.startsWith(n)&&!/^[a-z]/.test(h.slice(n.length)))return[`Pronto: caçando ${o.nome}`,null,true,true];
+  mapa:[()=>[q('#hud-hunt'),q('#eco-onde')].find(vis)?.textContent.trim()?'Trocar de caça':'Começar a caçar',o=>{const n=lim(o.nome),h=lim(q('#hud-hunt')?.textContent);const on=/outland (\d+)/.exec(['#hud-hunt','#eco-onde'].map(s=>lim(q(s)?.textContent)).join(' '));if(h.startsWith(n)&&!/^[a-z]/.test(h.slice(n.length))&&!(o.out&&on&&+on[1]!==o.out))return[`Pronto: caçando ${o.nome}`,null,true,true];
     const sim=q('#confirmar-sim');if(vis(sim))return['O jogo pede confirmação para sair. Confirme só se quiser trocar',sim,true];
     const l=todos('#ml-corpo .ml-linha').find(b=>lim(b.querySelector('.ml-nome')?.textContent)===n),lista=q('.mapa-modo-bt[data-modo="lista"]'),emLista=q('#mapa-principal')?.classList.contains('modo-lista');
+    // Na Outland, o mesmo pokémon existe em todos os níveis: confere a região e o nível antes de mandar clicar nele.
+    if(o.out){const ro=todos('#modal [data-regiao="outland"]').find(vis),so=q('#f-outland');if(ro&&!/(^| )(on|ativo|ativa)( |$)/.test(ro.className)&&ro.getAttribute('aria-selected')!=='true')return['Escolha a região Outland',ro];if(vis(so)&&+so.value!==o.out)return[`Troque para a Outland ${o.out}`,so]}
     if(vis(l))return[`Clique em ${o.nome}`,l,true,false,['#eco-desistir','#desistir-combate'].some(s=>vis(q(s)))?'Em combate? Espere 3 segundos sem luta e clique':''];
     if(vis(lista)&&!emLista)return['Mude o mapa para Lista',lista];
     const r=todos('#modal [data-regiao]').find(b=>lim(b.dataset.regiao)===lim(o.regiao)),busca=q('#f-mapa');

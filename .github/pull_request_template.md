@@ -10,5 +10,5 @@
 
 - [ ] É um assunto só
 - [ ] Não automatiza nada no jogo
-- [ ] Rodei `node montar.mjs` e `node testes/envio.mjs`, sem erro
+- [ ] Rodei `node montar.mjs` e `node testes/extensao.mjs`, sem erro
 - [ ] Testei com o jogo aberto

@@ -1,13 +1,12 @@
 {
   "manifest_version": 3,
   "name": "PokeIdle HUD",
-  "version": "0.6.9",
-  "description": "Temas, dicas e metas dentro do pokeidle.io. Só lê a tela: não joga por você.",
+  "version": "0.6.10",
+  "description": "Cena nova, metas e as melhores caças dentro do pokeidle.io. Só lê a tela: não joga por você.",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],
-  "host_permissions": ["https://sleymiaozxcueotdcigc.supabase.co/*"],
   "background": {"service_worker": "fundo.js", "type": "module"},
-  "action": {"default_popup": "permissao.html", "default_title": "PokeIdle HUD"},
+  "action": {"default_popup": "menu.html", "default_title": "PokeIdle HUD"},
   "content_scripts": [
     {"matches": ["https://pokeidle.io/multi*"], "js": ["moldura-cor.js"], "run_at": "document_start"},
     {"matches": ["https://pokeidle.io/multi*"], "css": ["moldura.css"], "js": ["moldura.js"], "run_at": "document_end"},

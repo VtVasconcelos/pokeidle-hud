@@ -36,7 +36,7 @@ Copie o endereço do seu navegador, cole na barra de cima e aperte **Enter**:
 
 *Exemplo no Edge, com a extensão já instalada.*
 
-O **PokeIdle HUD** aparece na lista, e uma página abre perguntando se você quer enviar fichas. É opcional e vem desmarcado.
+O **PokeIdle HUD** aparece na lista. Pronto: não precisa configurar nada.
 
 ## 5. Use
 

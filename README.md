@@ -1,4 +1,8 @@
-<p align="center"><img src="imagens/capa.jpg" alt="PokeIdle HUD: temas, dicas e metas, dentro do próprio jogo" width="100%"></p>
+<p align="center"><img src="imagens/capa.jpg" alt="PokeIdle HUD: cena nova, metas e as melhores caças, dentro do próprio jogo" width="100%"></p>
+
+<h3 align="center">Seu PokeIdle mais bonito, e com as respostas na tela.</h3>
+
+<p align="center">Uma extensão grátis para o <a href="https://pokeidle.io">pokeidle.io</a>: cena nova em pixel art,<br>onde caçar, quanto falta para a sua meta e quanto você ganha por hora.</p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-69e39b?style=flat-square"></a>
@@ -7,100 +11,83 @@
   <img alt="Sem automação" src="https://img.shields.io/badge/automa%C3%A7%C3%A3o-nenhuma-b9a2ff?style=flat-square">
 </p>
 
+<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/raw/main/video/apresentacao.mp4"><img src="video/apresentacao.webp" alt="Vídeo do painel e da cena nova em movimento" width="860"></a><br><sub>Gravado com uma conta de exemplo. Clique para baixar o vídeo em alta qualidade.</sub></p>
+
+<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/releases/latest/download/pokeidle-hud.zip"><img alt="Baixar a extensão" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20A%20EXTENS%C3%83O-2ea86b?style=for-the-badge" height="44"></a></p>
+
 <p align="center">
-  <a href="#-instalar">Instalar</a> ·
-  <a href="#-o-que-ele-mostra">O que ele mostra</a> ·
+  <a href="#-instalar-em-2-minutos">Instalar</a> ·
+  <a href="#-o-que-ele-responde">O que ele responde</a> ·
+  <a href="#-a-cena-nova">Cena nova</a> ·
   <a href="#-nosso-compromisso">Compromisso</a> ·
   <a href="https://github.com/VtVasconcelos/pokeidle-hud/issues/new/choose">Fazer um pedido</a> ·
-  <a href="CONTRIBUINDO.md">Contribuir</a> ·
   <a href="DOAR.md">Doar gold</a>
 </p>
 
-Extensão gratuita e aberta que deixa o [pokeidle.io](https://pokeidle.io) do seu jeito: temas, dicas e metas em um painel dentro do próprio jogo.
+## 🧭 O que ele responde
 
-<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/raw/main/video/apresentacao.mp4"><img src="video/apresentacao.webp" alt="Vídeo de apresentação do painel" width="800"></a><br><sub>Clique para baixar o vídeo em alta qualidade.</sub></p>
-
-## 🧭 O que ele mostra
-
-| | |
+| Você quer saber | O painel mostra |
 |---|---|
-| 👉 **O que fazer agora** | O próximo passo, com um botão que destaca na tela onde clicar. |
-| 🎯 **Onde caçar** | As melhores caças para o seu nível, e quando trocar. |
-| 🏁 **Quanto falta** | Metas de nível e de ouro, com previsão de data. |
-| 📈 **Seu ritmo** | XP e lucro por hora, e quanto tempo dura o estoque. |
-| 🧮 **Vou sair** | Diga quantas horas vai ficar fora e veja quanto levar de bola, poção e revive. Para contas sem VIP. |
-| 🛡️ **Sua equipe** | Quem nasceu forte, médio ou fraco. Quem joga PvP vê também o PR, as vitórias e as últimas lutas. |
-| 📖 **Cada pokémon explicado** | Força, fraqueza, o que ele deixa cair e a chance de shiny. |
-| 🎨 **Temas** | Claro, escuro e outros, com cores para ajustar. Dá para copiar o seu e trocar com outras pessoas. |
-| 🌳 **Cena nova, de extra** | A caça redesenhada em pixel art na tela toda. É só visual. |
-| 🖥️ **Multi** | Várias contas na mesma aba: as pequenas viram um resumo com nível, XP, lucro e estoque, e a barra de cima soma shiny e itens de Outland. |
+| 🎯 **Onde eu caço agora?** | As melhores caças para o seu nível, em XP ou em ouro, e quando trocar. |
+| 🏁 **Quando chego lá?** | Sua meta de nível ou de ouro, com a data prevista. |
+| 📈 **Estou ganhando bem?** | XP e lucro por hora, já descontando bolas e poções. |
+| 🎒 **Vai faltar bola?** | Quanto tempo dura o estoque. Sem VIP, diga quantas horas vai ficar fora e veja quanto levar. |
+| 🛡️ **Meu pokémon é bom?** | Se ele nasceu forte, médio ou fraco, com força, fraqueza e golpes na ficha. |
+| 🌀 **Vale ir para a Outland?** | O que pode cair, de quanto em quanto tempo, e quanto isso vale. |
+| 📖 **O que falta pegar?** | O Bestiário, com o seu progresso em cada pokémon. |
+| ⚔️ **Como estou no PvP?** | Seu PR, as vitórias e as últimas lutas. |
 
-**Visão geral**
+![Visão geral do painel: meta, XP, melhores caças, lucro e agenda](imagens/visao-geral.jpg)
 
-![Visão geral do painel: meta, XP, melhores caças, lucro e agenda](imagens/visao-geral.png)
+<table>
+<tr>
+<td width="50%"><img src="imagens/cacas.jpg" alt="Aba Caças: a melhor agora, as próximas e a lista de mapas"><br><sub><b>Caças.</b> A melhor agora, as próximas e todos os mapas.</sub></td>
+<td width="50%"><img src="imagens/tema-claro.jpg" alt="O mesmo painel no tema claro"><br><sub><b>Temas.</b> Claro, escuro e outros, com cores para ajustar e trocar com amigos.</sub></td>
+</tr>
+<tr>
+<td><img src="imagens/bestiario.jpg" alt="Aba Bestiário com os pokémon do jogo"><br><sub><b>Bestiário.</b> Todos os pokémon, com busca por tipo e região.</sub></td>
+<td><img src="imagens/ficha.jpg" alt="Ficha de um pokémon com fraquezas e itens"><br><sub><b>Ficha.</b> Fraquezas, o que cai e a chance de shiny.</sub></td>
+</tr>
+</table>
 
-<details>
-<summary><b>Ver mais fotos</b></summary>
-<br>
+**Joga com várias contas?** No Multi, cada conta pequena vira um resumo com nível, XP, lucro e estoque, e a barra de cima soma os shinies e os itens de Outland.
 
-**Caças**
-
-![Tela de caças: a melhor agora, as próximas e a lista de mapas](imagens/cacas.png)
-
-**Tema claro**
-
-![O mesmo painel no tema claro](imagens/tema-claro.png)
-
-</details>
+**Qualquer tela.** Testado em 16 tamanhos, do notebook pequeno ao ultrawide e ao monitor em pé.
 
 ## 🌳 A cena nova
 
-![A cena nova da caça: árvores, trilha e capim em pixel art, com os menus por cima](imagens/cena.png)
+![A cena nova da caça: árvores, trilha e capim em pixel art, com os menus por cima](imagens/cena.jpg)
 
-A cena é um **extra**. Mudamos o visual da caça e acrescentamos estas modificações por cima:
+A caça redesenhada em pixel art, ocupando a tela toda:
 
-- chão, árvores, capim, pedras e neve redesenhados, seguindo o mapa do jogo
-- a caça ocupa a tela toda, com os menus flutuando
+- chão, árvores, capim, pedras e neve, seguindo o mapa do jogo
 - números de dano, com destaque nos golpes fortes
 - vida e nome do alvo, bem legíveis
 - tremer a tela, neve caindo e bordas desfocadas, que você liga ou desliga
-- menus opacos ou transparentes
 
 **É só visual: não muda nada no combate.** Os pokémon e os golpes são os do próprio jogo.
 
 Ela aparece quando a cena do jogo está ligada, no computador. Prefere a antiga? Clique em **Cena original**, perto do zoom. Centro, casa, torre, safari e arenas continuam com a cena do jogo.
 
-As opções ficam em **Configurações**, nas abas **Tema** e **Desempenho**.
-
 ## 🤝 Nosso compromisso
 
 > **Este projeto sempre vai seguir as regras do jogo.**
 
-- **Sem automação, de nenhum tipo.** Não clica, não compra, não captura e não joga por você.
-- **Só lê a tela** e mostra dicas. Quem decide e joga é sempre você.
-- **Se uma regra do jogo mudar**, o projeto muda junto. O que deixar de ser permitido sai.
-- **Pedidos e códigos que quebrem as regras são recusados**, sem exceção.
+- **Quem joga é você.** Sem automação de nenhum tipo: não clica, não compra e não captura.
+- **Não envia nada seu.** O painel lê a tela e guarda as suas escolhas no seu navegador. Ele só busca duas informações públicas: a cotação do dólar e se saiu versão nova. Veja a [privacidade](PRIVACIDADE.md).
+- **Código aberto.** Qualquer pessoa pode conferir o que ele faz.
+- **Se uma regra do jogo mudar**, o projeto muda junto. Pedidos e códigos que quebrem as regras são recusados.
 
-## 📥 Instalar
-
-<p align="center"><a href="https://github.com/VtVasconcelos/pokeidle-hud/releases/latest/download/pokeidle-hud.zip"><img alt="Baixar a extensão" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20A%20EXTENS%C3%83O-2ea86b?style=for-the-badge" height="44"></a></p>
+## 📥 Instalar em 2 minutos
 
 No computador, com Chrome, Edge ou Brave:
 
-1. **Baixe** no botão acima e **extraia** o arquivo.
+1. **[Baixe a extensão](https://github.com/VtVasconcelos/pokeidle-hud/releases/latest/download/pokeidle-hud.zip)** e **extraia** o arquivo.
 2. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação** e escolha a pasta `pokeidle-hud`.
 4. Abra o jogo e ligue o **Modo Economia**. O painel aparece no lugar da cena.
 
-Ficou com dúvida? Veja o **[passo a passo detalhado](INSTALAR.md)**, com solução para os problemas mais comuns.
-
-**Saiu versão nova?** A própria extensão avisa dentro do jogo, com o botão de baixar.
-
-Todas as versões estão em [Versões](https://github.com/VtVasconcelos/pokeidle-hud/releases).
-
-## 📤 Enviar dados (opcional)
-
-Você pode ajudar a criar e melhorar ferramentas sobre o jogo enviando as fichas de pokémon que abrir e a sua equipe. São duas opções, e as duas vêm **desmarcadas**. O painel pergunta uma vez, na primeira vez que você abre o jogo com ele, e nada sai sem você marcar. Para ligar, desligar ou apagar o que enviou, clique no ícone da extensão. Veja [o que é enviado](PRIVACIDADE.md).
+Ficou com dúvida? Veja o **[passo a passo com fotos](INSTALAR.md)**. Saiu versão nova? A extensão avisa dentro do jogo, com o botão de baixar.
 
 ## 💬 Pedir algo ou ajudar
 
@@ -124,17 +111,15 @@ Os números de caça e as datas são estimativas. Se o jogo mudar, parte do pain
 
 | Pasta | O que tem |
 |---|---|
-| `fonte/painel.js` | telas, temas e dicas |
+| `fonte/painel.js` | telas e temas |
 | `fonte/cena.js` | a cena nova da caça |
 | `fonte/calculo.js`, `contas.js` | conta das melhores caças e das previsões |
 | `fonte/leitura.js`, `tela.js` | leitura da tela do jogo |
 | `fonte/guia.js` | o destaque do "Mostrar onde" |
-| `fonte/fichas.js` | leitura da ficha aberta e da equipe |
 | `fonte/multi.js`, `extensao/moldura.*` | o resumo das contas pequenas e a barra de cima do Multi |
-| `extensao/` | a extensão, a leitura do mapa e a permissão de envio |
-| `servidor/fichas.sql` | tabelas que recebem os dados |
+| `extensao/` | a extensão, a leitura do mapa e o aviso de versão nova |
 
-Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/envio.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede.
+Com o [Node](https://nodejs.org) instalado, edite em `fonte/` ou `extensao/`, rode `node montar.mjs` e depois `node testes/extensao.mjs`. A pasta `dist/` é gerada: não edite nela. A montagem **para com erro** se o painel ganhar algo que clique no jogo ou use a rede.
 
 </details>
 
